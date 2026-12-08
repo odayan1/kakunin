@@ -1,0 +1,24 @@
+{
+ "name": "KATE APP 4年 漢字ドリル 5〜52（読み・書き・テスト）",
+ "short_name": "KATE 4年漢字",
+ "description": "漢字ドリル（光村図書4年下準拠）5〜52番の読み・書き・テスト",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#2fbdea",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
