@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>4年 漢字ドリル 5〜52</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<script>
+// スマホの Chrome で「PC版サイト」がオンだと、画面の幅が 980px あつかいになり 字が小さく見える（2026-12-03 まっさんのスマホ）→ 画面の幅に 倍率を合わせる
+(function () {
+  function fit() {
+    var d = document.documentElement, sw = screen.width, z = 1;
+    d.style.zoom = "";
+    if (sw && sw < 760 && innerWidth > sw * 1.3) z = innerWidth / sw;
+    d.style.zoom = z === 1 ? "" : z.toFixed(3); d.style.setProperty("--z", z.toFixed(3));
+    window.APPZ = z;
+  }
+  fit(); addEventListener("resize", fit);
+})();
+</script>
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2b2b;--sub:#7a6f62;--main:#e8603c;--main2:#ffb347;--ok:#2e9e5b;--ng:#d64545;--tri:#e0a100;--line:#eadfcd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:6px 0 2px;font-weight:800}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 0 var(--line)}
+.users{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 16px;font:inherit;font-size:16px;font-weight:800;color:var(--sub)}
+.chip.on{border-color:var(--main);background:var(--main);color:#fff}
+.test{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.test input{font:inherit;padding:6px;border:2px solid var(--line);border-radius:10px}
+.count{font-weight:800;color:var(--main);font-size:18px}
+.tip{background:#fff3d6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.unit{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.unit .no{font-size:12px;color:var(--sub)}
+.unit .tt{font-weight:800;font-size:16px;line-height:1.35}
+.bar{height:8px;background:#f0e6d6;border-radius:9px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.prog{font-size:12px;color:var(--sub);margin-top:6px;display:grid;grid-template-columns:44px 1fr 52px;gap:4px 6px;align-items:center}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:16px;background:var(--main);color:#fff}
+.btn.y{background:#3b82c4}
+.btn.g{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.big{width:100%;padding:16px;font-size:19px;margin-top:10px}
+.btn:disabled{opacity:.4}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top .x{background:none;border:0;font-size:26px;color:var(--sub);padding:0 6px}
+.pbar{flex:1;height:12px;background:#f0e6d6;border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--main2);transition:width .3s}
+.qn{font-size:13px;color:var(--sub);min-width:56px;text-align:right}
+.mode{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:#3b82c4;border-radius:8px;padding:2px 8px}
+.mode.w{background:var(--main)}
+.weak{display:inline-block;font-size:12px;font-weight:800;color:#b45309;background:#fde68a;border-radius:8px;padding:2px 8px;margin-left:6px}
+.sent{font-family:"Klee One",serif;font-weight:600;font-size:28px;line-height:1.9;margin:18px 0 10px;word-break:break-all}
+.sent u{text-decoration:none;border-bottom:4px solid var(--main);color:#b8321a}
+.box{display:inline-block;border:3px solid var(--main);border-radius:8px;padding:0 8px;margin:0 2px;background:#fff;color:#b8321a;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:24px;line-height:1.5}
+.ans{width:100%;font:inherit;font-size:24px;padding:12px;border:3px solid var(--line);border-radius:14px;text-align:center}
+.ans:focus{outline:none;border-color:#3b82c4}
+.link{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:14px;margin-top:10px;display:block;margin-left:auto;margin-right:auto}
+.fb{border-radius:14px;padding:12px;margin-top:12px;font-size:18px;font-weight:800;text-align:center}
+.fb.ok{background:#e3f6ea;color:var(--ok)}
+.fb.ng{background:#fde8e8;color:var(--ng)}
+.fb small{display:block;font-weight:500;color:var(--ink);font-size:15px;margin-top:4px}
+.hint{color:var(--ng);font-size:14px;text-align:center;margin-top:6px}
+.answer{text-align:center;margin:8px 0}
+.answer .k{font-family:"Klee One",serif;font-weight:600;font-size:76px;line-height:1.25;letter-spacing:.06em}
+.answer .k .ok2{color:#8a8a8a}
+.answer .lbl{font-size:13px;color:var(--sub)}
+.wn{background:#fff3d6;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:15px}
+.kc{border:2px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;background:#fff}
+.kc .hd{display:flex;align-items:center;gap:12px}
+.kc .gl{font-family:"Klee One",serif;font-weight:600;font-size:64px;line-height:1;width:84px;height:84px;display:flex;align-items:center;justify-content:center;border:2px dashed #e3c9a8;border-radius:8px;background:#fffdf8}
+.kc .meta{font-size:13px;color:var(--sub)}
+.kc .meta b{color:var(--ink);font-size:16px}
+.kc .wk{color:#b45309;font-weight:800}
+.sv{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.sv svg{width:150px;height:150px;flex:none;background:#fffdf8;border:2px solid #e3c9a8;border-radius:10px}
+.sv .ctl{display:flex;flex-direction:column;gap:6px;flex:1}
+.sv .ctl .btn{font-size:14px;padding:8px}
+.pt{list-style:none;padding:0;margin:8px 0 0}
+.pt li{display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:10px;font-size:15px;line-height:1.5;border:2px solid transparent}
+.pt li::before{content:"★";color:var(--ng)}
+.pt li.tap{cursor:pointer}
+.pt li.sel{border-color:var(--ng);background:#fff1f1}
+.pt li .s{font-size:12px;color:var(--ng);white-space:nowrap}
+.nonote{font-size:13px;color:var(--sub)}
+.grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.grade button{border:0;border-radius:14px;padding:12px 4px;font:inherit;font-weight:800;color:#fff;font-size:15px;line-height:1.3}
+.grade button b{display:block;font-size:30px}
+.g-o{background:var(--ok)}.g-s{background:var(--tri)}.g-x{background:var(--ng)}
+.center{text-align:center}
+.score{font-size:46px;font-weight:800;color:var(--main);margin:6px 0}
+.mlist{list-style:none;padding:0;margin:8px 0;text-align:left}
+.mlist li{padding:8px 0;border-bottom:1px dashed var(--line);font-family:"Klee One",serif;font-weight:600;font-size:18px}
+.mlist li span{font-family:"M PLUS Rounded 1c";font-size:13px;color:var(--sub);margin-left:6px}
+.nbtabs{margin:10px 0 4px}.nbtabs .chip{padding:7px 12px;font-size:15px}
+.nbsum{font-size:15px}.nbsum b{font-size:20px;color:var(--main)}
+.nbmeta{font-family:"M PLUS Rounded 1c";font-size:12px;color:var(--sub);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.nbmeta span{margin-left:0!important;font-size:12px!important}
+.nbok{color:var(--ok)!important;font-weight:800}.nbyet{color:var(--ng)!important;font-weight:800}
+.nbg{font-weight:800;color:var(--ink)!important}
+.nbhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;width:100%;background:none;border:0;font:inherit;text-align:left;padding:0;color:var(--ink)}
+.nbhead small{color:var(--sub);font-size:12px}.nbsc{font-weight:800;color:var(--main);font-size:18px}.nbar{margin-left:auto;color:var(--sub)}
+.nbh{font-weight:800;margin-top:10px;font-size:14px}
+.nbsent{font-family:"M PLUS Rounded 1c";font-weight:400;font-size:13px;color:var(--ink);margin-top:2px}.nbsent u{text-decoration:none;border-bottom:2px solid var(--main)}
+.prep{font-size:64px;text-align:center;margin:10px 0}
+.foot{font-size:11px;color:var(--sub);margin-top:24px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:6px;margin-top:6px}
+/* ---- ホーム：番号えらび（2026-12 5〜52版） ---- */
+.wrap:has(.sbar){padding-bottom:160px}
+.pbtn{display:block;width:100%;margin:10px 0 0;border:2px solid #9bc0e6;background:#eef6ff;color:#1e4f86;border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;text-align:left}
+.ph{font-weight:800;font-size:18px}
+.rng{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:800}
+.rng select{font:inherit;font-size:17px;padding:6px 4px;border:2px solid var(--line);border-radius:10px;background:#fff;min-width:62px}
+.rng .btn{padding:8px 14px}
+.chip:disabled{opacity:.4}
+.ug{margin-top:12px}
+.uh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub);line-height:1.35}
+.uh b{color:var(--ink)}
+.ub{flex:none;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font:inherit;font-size:13px;font-weight:800;color:var(--sub)}
+.ub.on{border-color:var(--main);color:var(--main)}
+.ngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.nc{position:relative;border:3px solid var(--line);background:#fff;border-radius:12px;padding:6px 4px 7px;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.nc b{font-size:22px;line-height:1.1;text-align:center}
+.nc em{position:absolute;top:1px;right:3px;font-style:normal;font-size:12px}
+.nc.on{border-color:var(--main);background:#ffe9df}
+.nc.on b{color:#b8321a}
+.pr{display:block;height:5px;background:#f0e6d6;border-radius:5px;overflow:hidden;margin:0 4px}
+.pr i{display:block;height:100%;background:#3b82c4}
+.pr.w i{background:var(--main)}
+.lg{display:inline-block;width:16px;height:5px;border-radius:5px;vertical-align:middle;margin:0 2px 0 4px;background:#3b82c4}
+.lg.w{background:var(--main)}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,248,236,.97);border-top:2px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.sbin{max-width:560px;margin:0 auto}
+.sr1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sl{font-size:13px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.sl b{font-size:15px}
+.ord{flex:none;display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.ord button{border:0;background:#fff;font:inherit;font-size:12px;font-weight:800;color:var(--sub);padding:6px 8px}
+.ord button.on{background:var(--main);color:#fff}
+.sr2{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;margin-top:6px}
+.sr2 .btn{padding:11px 4px;font-size:17px}
+.btn.tb{background:#7c3aed}
+/* ---- おうちの方へ（案内ツアー） ---- */
+.tov{position:fixed;inset:0;z-index:100}
+.tspot{position:fixed;border-radius:12px;box-shadow:0 0 0 4px #ffcf33,0 0 0 9999px rgba(20,14,6,.58);pointer-events:none;transition:all .2s}
+.tov:has(.tspot.hidden){background:rgba(20,14,6,.58)}
+.tbub{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw / var(--z,1) - 20px));max-height:calc(100svh / var(--z,1) - 20px);overflow:auto;background:#fff;border-radius:16px;padding:14px 14px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.65}
+.tstep{font-size:12px;color:var(--sub)}
+.tt2{font-weight:800;font-size:17px;margin:2px 26px 6px 0;color:#1e4f86}
+.tq{font-weight:800;margin-bottom:6px}
+.tch{display:flex;flex-direction:column;gap:6px}
+.tc{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;font:inherit;font-size:14px;text-align:left;line-height:1.45}
+.tc.ok{border-color:var(--ok);background:#e7f6ec}
+.tc.ng{border-color:var(--ng);background:#fdecec}
+.tfb{margin-top:8px;font-size:13px;color:#5a4a36;min-height:1.6em}
+.tnav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.tnav .btn{flex:1}
+.tx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:24px;color:var(--sub);padding:2px 6px}
+.grade.mock{margin:8px 0}
+.grade.mock span{border-radius:14px;padding:8px 4px;font-weight:800;color:#fff;font-size:13px;line-height:1.3;text-align:center}
+.grade.mock span b{display:block;font-size:24px}
+.hidden{display:none}
+.dsec{font-weight:800;margin:16px 2px 6px;font-size:14px;color:var(--sub)}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dk{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 0 4px;font-family:"Klee One",serif;font-weight:600;font-size:34px;line-height:1.1;color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.dk small{font-family:"M PLUS Rounded 1c";font-size:10px;color:var(--sub);font-weight:500}
+.nr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.nr:last-child{border-bottom:0}
+.nrk{font-family:"Klee One",serif;font-weight:600;font-size:36px;width:44px;text-align:center}
+.dhead{display:flex;gap:14px;align-items:center}
+.dbig{font-family:"Klee One",serif;font-weight:600;font-size:96px;line-height:1;width:120px;height:120px;display:flex;align-items:center;justify-content:center;border:2px dashed #e3c9a8;border-radius:10px;background:#fffdf8;flex:none}
+.dinfo{font-size:17px;line-height:1.8}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:0 6px;margin-right:4px}
+.tag.on{background:#3b82c4}.tag.kun{background:var(--main)}
+.okr{color:#b0a596}
+.dlab{font-weight:800;font-size:13px;color:var(--sub);margin:12px 0 4px}
+.dm{margin:0;padding-left:22px;font-size:15px;line-height:1.7}
+.dj{display:flex;flex-wrap:wrap;gap:6px}
+.dj span{background:#fff3d6;border-radius:8px;padding:4px 10px;font-family:"Klee One",serif;font-weight:600;font-size:18px}
+.dr{font-family:"Klee One",serif;font-weight:600;font-size:18px;padding:4px 0;line-height:1.6}
+.dr u{text-decoration:none;border-bottom:3px solid var(--main);color:#b8321a}
+.dr .sub{font-family:"M PLUS Rounded 1c";margin-left:4px}
+.wk{color:#b45309;font-weight:800}
+.tmr{font-weight:800;font-size:15px;color:#2563eb;background:#e0ecff;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-top{background:linear-gradient(180deg,#fff1c2,#ffe0d1);border-radius:20px;padding:14px 12px 16px;text-align:center;box-shadow:0 3px 0 #f3c9a8;position:relative;overflow:hidden}
+.mark{position:relative;width:230px;height:230px;margin:4px auto 0}
+.hm{position:absolute;inset:0;width:100%;height:100%}
+.seed{position:absolute;inset:0;font-size:110px;line-height:230px;opacity:.35;animation:pop .6s both}
+.sc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:76px;color:#c2410c;text-shadow:0 3px 0 #fff,0 0 12px #fff;font-variant-numeric:tabular-nums}
+.sc small{font-size:24px;margin:28px 0 0 2px}
+.stars{font-size:46px;letter-spacing:6px;margin-top:-6px}
+.st{display:inline-block;color:#e5d6c0;animation:pop .45s both}
+.st.on{color:#f59e0b;text-shadow:0 2px 0 #b45309}
+.rtitle{font-size:30px;font-weight:800;color:#be123c;animation:pop .5s 1.9s both}
+.badge{display:inline-block;margin:6px 4px 0;padding:6px 12px;border-radius:999px;font-weight:800;font-size:15px;animation:pop .5s 2.1s both}
+.b1{background:#fde047;color:#7c2d12}.b2{background:#bae6fd;color:#075985}
+.talk{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;animation:pop .5s 2.3s both}
+.face{font-size:46px}
+.bub{background:#fff;border-radius:16px;padding:10px 12px;font-weight:800;font-size:16px;position:relative;text-align:left;max-width:240px}
+.bub::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:12px}
+.tile{background:#fff;border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.tile span{display:block;font-size:12px;color:var(--sub);font-weight:800}
+.tile b{font-size:30px;color:var(--ink)}.tile small{color:var(--sub)}
+.hist{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:6px}
+.hb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--sub)}
+.hb i{display:block;width:70%;background:#fcd9b6;border-radius:6px 6px 0 0}
+.hb b{font-size:12px;color:var(--ink)}
+.hb.now i{background:var(--main)}.hb.now b{color:var(--main)}
+.cfbox{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.cfbox i{position:absolute;top:-20px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),calc(110vh / var(--z,1))) rotate(var(--rot))}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+.mbtn{display:block;margin:10px auto 0;background:#eef6ff;border:2px solid #bcd7f5;color:#1d4ed8;border-radius:999px;padding:7px 16px;font:inherit;font-weight:800;font-size:15px}
+.shbg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sht{font-weight:800;color:#1d4ed8;font-size:15px}
+.kwe{border-top:1px dashed var(--line);padding:10px 0}
+.kwe:first-of-type{border-top:0}
+.mw{font-family:"Klee One",serif;font-weight:600;font-size:28px}
+.my{color:var(--sub);font-size:14px;font-weight:800}
+.mm{font-size:17px;line-height:1.7;margin-top:2px}
+.tagx{font-size:11px;background:#f1f5f9;color:#475569;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.kw{background:#fff;border-radius:12px;padding:4px 12px;margin-bottom:8px;box-shadow:0 1px 0 var(--line)}
+.kw .mw{font-size:24px}.kw .mm{font-size:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px;font:inherit;font-weight:800;font-size:15px;color:var(--sub)}
+.tabs button.on{border-color:#3b82c4;background:#3b82c4;color:#fff}
+[data-mean]{cursor:pointer}
+.mi{font-style:normal;float:right;font-size:16px;opacity:.75}
+/* ---- 手書きモード（おためし版） ---- */
+.tgsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tgsel button{border:3px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font:inherit;font-weight:800;font-size:15px;color:var(--sub);line-height:1.35}
+.tgsel button.on{border-color:var(--main);background:#fff1ea;color:#b8321a}
+.tgsel button small{display:block;font-size:11px;font-weight:500}
+.slots{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.slot{width:56px;height:56px;border:3px solid var(--line);border-radius:8px;background:#fff;padding:0;position:relative}
+.slot.on{border-color:var(--main);box-shadow:0 0 0 3px #f8d3c4}
+.slot svg{width:100%;height:100%;display:block}
+.slot .q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d8c8b4;font-size:22px;font-weight:800}
+.slot .q.hidden{display:none}
+.kana{font-family:"Klee One",serif;font-weight:600;font-size:30px;color:#8a8a8a;padding:0 2px 8px}
+.okuri{font-family:"Klee One",serif;font-weight:600;font-size:22px;color:#b0a596;padding:0 2px 10px}
+.padwrap{display:flex;flex-direction:column;align-items:center}
+.padlbl{font-size:14px;font-weight:800;margin:4px 0 6px;align-self:flex-start}
+canvas.pad{width:min(100%,clamp(220px,calc(100svh / var(--z,1) - 440px),340px));aspect-ratio:1/1;background:#fff;border:3px solid #e3c9a8;border-radius:8px;touch-action:none;display:block}
+canvas.pad.done{touch-action:auto}
+canvas.pad.tpad{width:min(100%,clamp(180px,calc(100svh / var(--z,1) - 510px),340px))}
+.trow{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:6px;width:100%;max-width:400px;margin:10px auto 0}
+.trow .btn{font-size:14px;padding:12px 4px;line-height:1.25}
+.trow .btn.main{font-size:16px}
+.padctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%;max-width:340px;margin-top:8px}
+.padctl .btn{font-size:14px;padding:10px 4px}
+.cnt{font-size:13px;color:var(--sub);margin-top:4px}
+.jc{border:2px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.jhead{font-weight:800;font-size:16px;margin-bottom:6px}
+.jrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jrow .lbl{font-size:12px;color:var(--sub);margin-bottom:2px}
+.jrow svg{width:100%;aspect-ratio:1/1;background:#fffdf8;border:2px solid #e3c9a8;border-radius:8px;display:block}
+.jl{list-style:none;padding:0;margin:8px 0 0}
+.jl li{display:flex;gap:8px;padding:6px 4px;font-size:15px;line-height:1.5;border-bottom:1px dashed var(--line)}
+.jl li b.m{font-size:18px;min-width:22px;text-align:center}
+.jl li.o b.m{color:var(--ok)} .jl li.s b.m{color:var(--tri)} .jl li.n b.m{color:#b0a596}
+.jl .d{display:block;font-size:13px;color:#8a2a1a}
+.jsum{font-size:19px;font-weight:800;text-align:center;margin:4px 0 6px}
+.jsum.o{color:var(--ok)} .jsum.s{color:var(--tri)}
+.warn{background:#fdecea;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.6;color:#8a2a1a;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="drill.js"></script>
+<script src="dict.js"></script>
+<script src="kotoba.js"></script>
+<script src="notes.js"></script>
+<script src="notes2.js"></script>
+<script src="notes3.js"></script>
+<script src="strokes.js"></script>
+<script src="judge.js"></script>
+<script>
+(() => {
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isKanji = c => /\p{Script=Han}/u.test(c);
+
+// ---- データ（drill.js：ドリルの番号ごとの問題） ----
+// UNITS＝単元（nos＝その単元の番号）、DRILL[番号]＝{ t:題, kind:ページの種類, q:["前|漢字|送りがな|後|読み", ...] }
+const NOS = Object.keys(DRILL).map(Number).sort((a, b) => a - b);
+const unitOf = no => UNITS.find(u => u.nos.includes(no));
+const ITEMS = [];
+for (const no of NOS) DRILL[no].q.forEach((s, i) => {
+  const [pre, k, oku, post, yomi, fl] = s.split("|");  // fl＝"r"：読みだけ（「読み方が新しい漢字」の欄の ことば。書きには 出さない）
+  ITEMS.push({ id: "n" + no + "-" + i, no, unit: unitOf(no).id, pre, k, oku, post, yomi, ro: fl === "r", weak: [...k].some(c => WEAK.includes(c)) });
+});
+const POOL = ITEMS;  // テスト・じてんも 同じ問題から
+const sentOf = it => it.pre + it.k + it.oku + it.post;
+const SAME = {};  // 文まで同じ問題（別の番号に 同じ文が ある）→ 同じ結果を つける
+for (const it of ITEMS) (SAME[sentOf(it) + "|" + it.k] = SAME[sentOf(it) + "|" + it.k] || []).push(it);
+const sameOf = it => SAME[sentOf(it) + "|" + it.k] || [it];
+// えらんだ番号の問題（文まで同じ問題は 1つに。並びは 番号の順→ページの順）
+const itemsOf = nos => { const set = new Set(nos), seen = new Set(); return ITEMS.filter(it => { if (!set.has(it.no)) return false; const k = sentOf(it) + "|" + it.k; if (seen.has(k)) return false; seen.add(k); return true; }); };
+// 番号の並び → 「31〜40」「5・7・12〜14」（30番は 横書きの ページで 入れていないので 29〜31 は つながっているとみなす）
+function rangeLabel(nos) {
+  const idx = [...new Set(nos)].map(n => NOS.indexOf(n)).filter(i => i >= 0).sort((a, b) => a - b), out = [];
+  for (let i = 0; i < idx.length; i++) { let j = i; while (j + 1 < idx.length && idx[j + 1] === idx[j] + 1) j++; out.push(j - i >= 2 ? NOS[idx[i]] + "〜" + NOS[idx[j]] : j > i ? NOS[idx[i]] + "・" + NOS[idx[j]] : String(NOS[idx[i]])); i = j; }
+  return out.join("・");
+}
+// ---- ことばの意味（国語じてん） ----
+const POOL_BY = Object.fromEntries(POOL.map(x => [x.id, x]));
+const KW = KOTOBA.map(([w, y, m, ex]) => ({ w, y, m, ex: !!ex }));
+function meaningsFor(it) {
+  const sen = it.pre + it.k + it.oku + it.post, t = it.k + it.oku;
+  const main = KW.filter(e => !e.ex && (e.w === t || (e.w.length > t.length && e.w.includes(it.k) && sen.includes(e.w))));
+  main.sort((a, b) => (a.w === t ? -1 : 0) - (b.w === t ? -1 : 0));
+  return main.concat(KW.filter(e => e.ex && sen.includes(e.w)));
+}
+// ことば → ドリルの単元（じてんの並び用）
+const KW_UNIT = {};
+for (const it of POOL) for (const e of meaningsFor(it)) if (!KW_UNIT[e.w]) KW_UNIT[e.w] = it.unit;
+for (const e of KW) if (!KW_UNIT[e.w]) { const du = DICT_UNITS.find(([, cs]) => [...e.w].some(c => cs.includes(c))); KW_UNIT[e.w] = du ? du[0] : UNITS[UNITS.length - 1].id; }
+const meanBtn = it => `<button class="mbtn" data-mean="${esc(it.id)}">📘 ことばの 意味</button>`;
+function openSheet(html) {
+  const bg = document.createElement("div"); bg.className = "shbg";
+  bg.innerHTML = `<div class="sh">${html}<button class="btn big g" data-close>とじる</button></div>`;
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-close]")) bg.remove(); };
+  document.body.appendChild(bg);
+}
+const kwHTML = e => `<div class="kwe"><div><span class="mw">${esc(e.w)}</span> <span class="my">${esc(e.y)}</span>${e.ex ? ` <span class="tagx">文の中の ことば</span>` : ""}</div><div class="mm">${esc(e.m)}</div></div>`;
+function openMean(it) {
+  const es = meaningsFor(it);
+  openSheet(`<div class="sht">📘 ことばの 意味</div>
+    <div class="sent" style="font-size:20px;margin:4px 0 8px">${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}</div>
+    ${es.map(kwHTML).join("") || `<div class="sub">このことばの 説明は まだ ありません。</div>`}`);
+}
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-mean]"); if (m && POOL_BY[m.dataset.mean]) { e.preventDefault(); openMean(POOL_BY[m.dataset.mean]); }
+});
+
+// テストで「1回だけ」にする単位＝このドリルで習う漢字（新出43字）＋とくべつな読みのことば
+const testKeys = it => { const ks = [...new Set([...it.k].filter(c => NEW_KANJI.includes(c)))]; if (SPECIAL_WORDS.includes(it.k)) ks.push("S:" + it.k); return ks; };
+
+// ---- 保存（この端末の中。IDなしで開いたときは どこにも送らない） ----
+const LS = "kanji4-552";
+const loadAll = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
+let ALL = loadAll();
+ALL.d = ALL.d || { r: {}, w: {}, test: "", nb: {}, tests: [] };
+ALL.sel = (ALL.sel || []).filter(n => NOS.includes(n));
+ALL.order = ALL.order === "rand" ? "rand" : "seq";
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(ALL)); } catch (e) {} };
+// ---- ID（先生が発行したIDだけ使える。名前はアプリに出さない） ----
+// 専用リンク ?id=xxxx で開くと この端末に おぼえる（つぎからは IDなしのリンクでも 同じID）。IDなしで開いたときは 今までどおり（記録は 送らない）
+// ID を外す：?id=off。github.io の 本番（/kanji4-552/）以外（確認用ページ）では、ID を 見せるだけで おぼえない・送らない（同じ origin なので 本番に うつらないように）
+const IDS = ["r7r9"];
+const cleanId = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
+const GH = /github\.io$/.test(location.hostname), LIVE = GH && location.pathname.startsWith("/kanji4-552/");
+if (ALL.id && !IDS.includes(ALL.id)) delete ALL.id;
+let ID = ALL.id || "";
+{ const u = cleanId(new URLSearchParams(location.search).get("id")); if (IDS.includes(u)) ID = u; else if (u === "off") ID = ""; }
+if (!GH || LIVE) { if (ID) ALL.id = ID; else delete ALL.id; }
+save();
+
+// ---- 学習記録（Apps Script → スプレッドシート「学習記録（アプリ）」） ----
+// ID があって、本番の公開ページ（https://odayan1.github.io/kanji4-552/）のときだけ送る（確認用ページ・手元のファイルでは送らない）。送るのは ID・開いた記録・やった回（読み/書き・番号・問題数・正解数・時間・まちがえた問題）。
+const LOG_URL = "https://script.google.com/macros/s/AKfycbzl9ygX2TGUSIvZ-klW7BGiDgIkKHv6dnKAumzikZ0H2uE4anDp7DCqE3PLOJLp9g/exec";
+const APP = "kanji4-552";
+const QLOG = (() => {
+  const ON = () => !!ID && LIVE && location.protocol === "https:";
+  const dev = (() => { try { let d = localStorage.getItem("__dev"); if (!d) { d = Math.random().toString(36).slice(2, 12); localStorage.setItem("__dev", d); } return d; } catch (e) { return "nostore"; } })();
+  let pending = null;
+  const queue = rec => { try { const q = JSON.parse(localStorage.getItem("__q") || "[]"); q.push(rec); localStorage.setItem("__q", JSON.stringify(q.slice(-50))); } catch (e) {} };
+  const post = rec => { try { fetch(LOG_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) }).catch(() => queue(rec)); } catch (e) { queue(rec); } };
+  const base = () => ({ v: 1, app: APP, sid: ID, dev });
+  const L = {
+    open() { if (!ON()) return; post(Object.assign(base(), { st: "done", sec: "ひらいた", ok: 0, n: 0, of: 0, ms: 0 })); },
+    mark(sec) { if (!ON()) return; post(Object.assign(base(), { st: "done", sec, ok: 0, n: 0, of: 0, ms: 0 })); },
+    done(r) { if (!ON()) return; pending = null; post(Object.assign(base(), { st: "done" }, r)); },
+    step(r) { if (!ON()) return; if (r && r.n > 0) pending = Object.assign(base(), { st: "part" }, r); },
+    leave() { if (!ON() || !pending) return; const body = JSON.stringify(pending); pending = null; try { if (!(navigator.sendBeacon && navigator.sendBeacon(LOG_URL, body))) queue(JSON.parse(body)); } catch (e) {} }
+  };
+  addEventListener("pagehide", () => L.leave());
+  addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") L.leave(); });
+  if (ON()) { try { const q = JSON.parse(localStorage.getItem("__q") || "[]"); if (q.length) { localStorage.setItem("__q", "[]"); q.forEach(post); } } catch (e) {} }
+  return L;
+})();
+// 1回分の記録（sec 例：「読み 31〜40」「書き 5・7」「書き テストのまちがい」）
+function logRec() {
+  const sec = (S.mode === "w" ? "書き " : "読み ") + (S.nos ? rangeLabel(S.nos) : String(S.title || "").replace(/\s/g, ""));
+  return { sec, ok: S.ok, n: S.answered, of: S.firstTotal, wrong: S.miss.map(x => x.id), ms: Date.now() - S.t0 };
+}
+// 手書きモード：ホームで ノート／手書き を えらぶ（練習の 書き と テストの 書き の両方に効く）
+const TG = () => !!ALL.tegaki;
+const me = () => { const d = ALL.d; d.nb = d.nb || {}; d.tests = d.tests || []; return d; };
+const today = () => { const t = new Date(); return `${t.getMonth() + 1}/${t.getDate()}`; };
+// 答えた結果を まちがいノートに つける（count=false：同じ回の「もう一回」なので 回数は ふやさない）
+function noteMark(mode, it, ok, g, count = true) {
+  const d = me(), key = mode + ":" + it.id;
+  let e = d.nb[key];
+  if (ok) {  // 文まで同じ問題（1行にまとめて見せている）も いっしょに ○
+    for (const k in d.nb) { if (!k.startsWith(mode + ":")) continue; const o = POOL_BY[k.slice(2)]; if (o && (k === key || sentOf(o) === sentOf(it))) { d.nb[k].ok = true; d.nb[k].okd = today(); } }
+    return;
+  }
+  if (!e) e = d.nb[key] = { n: 0, f: today(), l: "", ok: false };
+  if (count) e.n++;
+  e.l = today(); e.lt = Date.now(); e.ok = false; if (mode === "w") e.g = g;
+}
+
+// ---- ひらがな判定 ----
+const norm = s => s.normalize("NFKC").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
+  .replace(/[\s。、．，・（）()「」]/g, "");
+const isRight = (it, v) => { const a = norm(v); return a === it.yomi || a === it.yomi + it.oku; };
+
+// ---- 画面：ホーム（番号を えらぶ → 読み・書き・テスト） ----
+const progOf = no => { const d = me(), its = ITEMS.filter(x => x.no === no), iw = its.filter(x => !x.ro); return { n: its.length, nw: iw.length, r: its.filter(x => d.r[x.id] === 1).length, w: iw.filter(x => d.w[x.id] === "o").length }; };
+function home() {
+  QLOG.leave();
+  const d = me(), sel = ALL.sel, selItems = itemsOf(sel);
+  let h = `<h1>4年 漢字ドリル 5〜52</h1>
+  <div class="sub">漢字ドリル（光村図書 4年下 準拠）5〜52番の 読み・書き・テスト</div>${ID ? `<div class="sub" id="idline" style="margin-top:4px">ID：<b>${esc(ID)}</b> で やっています</div>` : ""}
+  <button class="pbtn" id="goTut">👪 <b>おうちの方へ</b>：使い方の ご案内（${ALL.tutDone ? "もう一度 見る" : "はじめに 2〜3分"}）</button>`;
+  let days = "";
+  if (d.test) {
+    const t = new Date(d.test + "T00:00:00"), n = new Date(); n.setHours(0, 0, 0, 0);
+    const diff = Math.round((t - n) / 86400000);
+    days = diff > 0 ? `テストまで あと <span class="count">${diff}日</span>` : diff === 0 ? `<span class="count">今日がテスト！がんばれ！</span>` : `テストは おわったよ`;
+  }
+  h += `<div class="card test" id="tday">📅 テストの日 <input type="date" id="tdate" value="${esc(d.test || "")}"> ${days}</div>
+  <div class="card" id="tgcard"><div style="font-weight:800">✏️ 書きの やり方を えらぼう</div>
+    <div class="tgsel"><button data-tg="0" class="${TG() ? "" : "on"}">📓 ノートに書く<small>紙に書いて 答えを見る</small></button><button data-tg="1" class="${TG() ? "on" : ""}">✍️ 手書きモード<small>画面に 指で書いて はんてい</small></button></div>
+    <div class="sub" style="margin-top:6px">手書きモードは 画数・書き順・形を 見るよ（とめ・はね・はらいは 見ない）。タブレットが おすすめ。テストの 書きも、えらんだ やり方で やるよ。</div></div>`;
+  const opt = (v) => NOS.map(n => `<option value="${n}" ${n === v ? "selected" : ""}>${n}</option>`).join("");
+  const s0 = sel.length ? Math.min(...sel) : NOS[0], s1 = sel.length ? Math.max(...sel) : NOS[NOS.length - 1];
+  h += `<div class="card" id="picker"><div class="ph">ドリルの 番号を えらぼう</div>
+    <div class="sub">ドリルの ページの 右上の 赤い 四角の 番号だよ。おすと えらべる（もう一回 おすと はずれる）。いくつ えらんでも いいよ。</div>
+    <div class="rng" id="rng"><span>はんいで えらぶ</span><select id="rf" aria-label="はじめの番号">${opt(s0)}</select><span>〜</span><select id="rt" aria-label="おわりの番号">${opt(s1)}</select><button class="btn y" id="rgo">えらぶ</button></div>
+    <div class="users" style="margin-top:6px"><button class="chip" id="selAll">ぜんぶ えらぶ</button><button class="chip" id="selClr" ${sel.length ? "" : "disabled"}>ぜんぶ はずす</button></div>`;
+  for (const u of UNITS) {
+    const all = u.nos.every(n => sel.includes(n));
+    h += `<div class="ug"><div class="uh"><span><b>${esc(u.no)}</b>　${esc(u.title)}</span><button class="ub${all ? " on" : ""}" data-unit="${esc(u.id)}">${all ? "はずす" : "まとめて"}</button></div><div class="ngrid">${u.nos.map(n => {
+      const p = progOf(n), star = p.n && p.r === p.n && p.w === p.nw;
+      return `<button class="nc${sel.includes(n) ? " on" : ""}" data-no="${n}" aria-pressed="${sel.includes(n)}"><b>${n}</b>${star ? `<em>⭐</em>` : ""}<span class="pr"><i style="width:${p.n ? p.r / p.n * 100 : 0}%"></i></span><span class="pr w"><i style="width:${p.nw ? p.w / p.nw * 100 : 0}%"></i></span></button>`;
+    }).join("")}</div></div>`;
+  }
+  h += `<div class="sub" style="margin-top:8px">ばんごうの 下の 線：<span class="lg r"></span>読みで ○に なった 問題　<span class="lg w"></span>書きで ○に なった 問題（⭐ ＝ その番号は ぜんぶ ○）。※30番は 横書きの ページなので 入っていないよ</div></div>`;
+  const nbR = nbList("r").length, nbW = nbList("w").length, tests = d.tests || [];
+  h += `<div class="card unit" id="nbcard"><div><div class="tt">📒 まちがいノート</div><div class="no">これまでに まちがえた問題を ふりかえる（○に なっても 消えない。テストだけの 問題も 入るよ）。読み ${nbR}問・書き ${nbW}問${tests.length ? `・テスト ${tests.length}回分` : ""}</div></div>
+      <div class="btns"><button class="btn y" id="goNb">ひらく</button></div></div>
+    <div class="card unit"><div><div class="tt">📖 じてん</div><div class="no">わからない ことばの 意味を しらべよう（${KW.length}語）。漢字 ${Object.keys(DICT).length}字の 読み方・書き順も 見られるよ</div></div>
+      <div class="btns"><button class="btn y" id="goDict">ひらく</button></div></div>
+    <div class="foot">※ 問題文は 漢字ドリル（光村図書 4年下 準拠）5〜52 より。答えの字は 教科書体に近い「Klee One」で表示しています。<br>※ 書き順アニメーションは KanjiVG（CC BY-SA 3.0, Ulrich Apel）を元にしています。字の形は 上の大きな字（教科書体）を見てね。<br>※ ${ID ? "記録は この端末に のこり、やった回（読み・書き・テストの 番号・問題数・正解数・まちがえた問題・時間）と ひらいた 画面を ID で 先生に 送ります（名前は 送りません）。" : "記録は この端末の中だけに のこります（どこにも 送りません）。"}</div>`;
+  const lab = sel.length ? rangeLabel(sel) : "";
+  h += `<div class="sbar" id="sbar"><div class="sbin">
+    <div class="sr1"><div class="sl">${sel.length ? `えらんだ番号：<b>${esc(lab)}</b>（${selItems.length}問）` : `↑ 番号を えらんでね`}</div>
+      <div class="ord" id="ord" role="group" aria-label="出し方"><button data-ord="seq" class="${ALL.order === "seq" ? "on" : ""}">順番どおり</button><button data-ord="rand" class="${ALL.order === "rand" ? "on" : ""}">ランダム</button></div></div>
+    <div class="sr2"><button class="btn y" data-go="r" ${sel.length ? "" : "disabled"}>読み</button><button class="btn" data-go="w" ${sel.length ? "" : "disabled"}>書き</button><button class="btn tb" id="goTest" ${sel.length ? "" : "disabled"}>📝 テスト</button></div></div></div>`;
+  $app.innerHTML = h; bindHome();
+}
+function setSel(nos) { ALL.sel = [...new Set(nos)].filter(n => NOS.includes(n)).sort((a, b) => a - b); save(); const y = window.scrollY; home(); window.scrollTo(0, y); }
+function bindHome() {
+  const td = document.getElementById("tdate"); if (td) td.onchange = () => { me().test = td.value; save(); const y = window.scrollY; home(); window.scrollTo(0, y); };
+  $app.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => { ALL.tegaki = b.dataset.tg === "1"; save(); const y = window.scrollY; home(); window.scrollTo(0, y); });
+  $app.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { const n = +b.dataset.no; setSel(ALL.sel.includes(n) ? ALL.sel.filter(x => x !== n) : ALL.sel.concat(n)); });
+  $app.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { const u = UNITS.find(x => x.id === b.dataset.unit), all = u.nos.every(n => ALL.sel.includes(n)); setSel(all ? ALL.sel.filter(n => !u.nos.includes(n)) : ALL.sel.concat(u.nos)); });
+  document.getElementById("rgo").onclick = () => { let a = +document.getElementById("rf").value, b = +document.getElementById("rt").value; if (a > b) [a, b] = [b, a]; setSel(NOS.filter(n => n >= a && n <= b)); };
+  document.getElementById("selAll").onclick = () => setSel(NOS);
+  document.getElementById("selClr").onclick = () => setSel([]);
+  $app.querySelectorAll("[data-ord]").forEach(b => b.onclick = () => { ALL.order = b.dataset.ord; save(); $app.querySelectorAll("[data-ord]").forEach(x => x.classList.toggle("on", x === b)); });
+  $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => start(b.dataset.go, ALL.sel));
+  document.getElementById("goTest").onclick = () => testIntro(ALL.sel);
+  document.getElementById("goNb").onclick = () => { QLOG.mark("まちがいノート"); NB.open = -1; notebook(NB.tab); };
+  document.getElementById("goDict").onclick = () => { QLOG.mark("じてん"); kotobaList(""); };
+  document.getElementById("goTut").onclick = () => { QLOG.mark("おうちの方へ"); tour(); };
+}
+
+// ====================== 👪 おうちの方へ（使い方の ご案内） ======================
+// ホームの上で 1手ずつ 光る枠と 吹き出しで 案内する。とちゅうの クイズに 答えないと 先へ 進めない。
+const GRADE_MOCK = `<div class="grade mock"><span class="g-o"><b>○</b>あってた</span><span class="g-s"><b>△</b>形が<br>あやしい</span><span class="g-x"><b>×</b>書けな<br>かった</span></div>`;
+const TOUR = [
+  { t: "おうちの方へ", b: `このアプリでは、漢字ドリル（光村図書 4年下準拠）<b>5〜52番</b>の読み・書きを番号ごとに練習でき、番号を決めて<b>テスト</b>も作れます。<br>${ID ? "先生から届いた<b>専用リンク（ID つき）</b>で開いています。記録はこの端末に保存され、やった回（番号・問題数・正解数・まちがえた問題・時間）と開いた画面が ID で先生に届きます（お名前は送りません）。" : "ID やログインはありません。記録は<b>この端末の中だけ</b>に保存され、どこにも送られません。"}<br>2〜3分で使い方をご案内します。` },
+  { sel: "#picker .ngrid", t: "① ドリルの番号を選ぶ", b: `ドリルのページの<b>右上にある赤い四角の数字</b>が番号です。押すとオレンジ色になって選ばれ、もう一度押すとはずれます。いくつでも選べます。<br>単元の「まとめて」で、その単元の番号をまとめて選べます。<br>※ 30番は横書きのページのため入っていません。` },
+  { sel: "#rng", t: "② はんいでまとめて選ぶ", b: `「31」〜「40」にして「えらぶ」を押すと、31〜40番がまとめて選ばれます。学校のテスト範囲が分かったら、ここで選ぶのが早いです。` },
+  { sel: "#ord", t: "③ 出し方（順番どおり／ランダム）", b: `<b>順番どおり</b>＝ドリルの番号・ページの順に出ます。はじめて練習するときに。<br><b>ランダム</b>＝順番がまざります。答えの順番を覚えてしまったころの確認に。` },
+  { sel: ".sr2 [data-go]", all: true, t: "④ 読み→書きの順に練習", b: `<b>読み</b>：ひらがなで入力すると自動で○×がつきます。<br><b>書き</b>：ノートに書いてから答えを見て、お子さんが自分で○△×をつけます。<br>正解した問題はくり返し出ません。まちがえた問題（書きは△・×）だけ、さいごにもう一回出ます。` },
+  { sel: "#tgcard", t: "⑤ 書きのやり方", b: `<b>ノートに書く</b>：紙とえんぴつで書きます（ふだんのテストに近い形）。<br><b>手書きモード</b>：画面に指で書くと、画数・書き順・おおまかな形を自動で見ます（とめ・はね・はらいは見ません）。タブレットがおすすめです。テストの書きも、ここで選んだやり方になります。` },
+  { sel: "#goTest", t: "⑥ 番号を決めてテストを作る", b: `選んだ番号の中から<b>100点満点のテスト</b>を作ります。問題数は範囲の広さで変わります（1つの番号なら4〜10問。まとめのページ（29・47〜50番）は1つで20問。何番号か選ぶと25問・50問まで）。同じことばは1回だけです。問題が多い範囲では、毎回ちがう組み合わせになります（せまい範囲では、毎回ほぼ同じことばが並び順を変えて出ます）。<br>読み→書き→さいごにまとめて答え合わせ、の順です。途中で答えは見られません。` },
+  { t: "クイズ：テストの作り方", quiz: { q: "学校のテストが「31番から40番まで」と分かりました。どうしますか？", ch: ["「はんいで えらぶ」を 31〜40 にして「えらぶ」→「📝 テスト」を押す", "「ぜんぶ えらぶ」を押して「📝 テスト」を押す", "31 と 40 の 2つだけを押して「📝 テスト」を押す"], a: 0,
+      ng: ["", "「ぜんぶ」だと 5〜52番すべてから出てしまい、範囲の外の問題がまざります。", "31番と 40番だけから出て、32〜39番が入りません。"], ok: "そのとおりです。範囲が決まっているときは「はんいで えらぶ」がいちばん早いです。" } },
+  { t: "⑦ 自己採点の見守り方", b: `書きはお子さんが自分で○△×をつけます。答えの画面には、ドリルの赤字の注意（とめ・はね・はらい）と書き順のアニメが出ます。${GRADE_MOCK}<b>○</b>＝とめ・はね・はらいまで合っている　<b>△</b>＝形があやしい（○にはなりません。練習ではさいごにもう一回出ます。テストでは点にならず、まちがいノートに残ります）　<b>×</b>＝書けなかった<br>はじめの数回は横でいっしょに見て、「このはね、どうかな？」と声をかけてあげてください。△を正直につけるほど力がつきます。` },
+  { t: "クイズ：自己採点", quiz: { q: "字の形は合っているのに、「はね」が足りませんでした。どれを押すのがよいですか？", ch: ["○ あってた", "△ 形があやしい", "× 書けなかった"], a: 1,
+      ng: ["○にすると正解あつかいになり、はねが足りないまま、練習ではもう出なくなります。", "", "書けてはいるので、×より△が合っています。"], ok: "そのとおりです。△は○になりません。練習ではさいごにもう一回出て、練習でもテストでも、まちがいノートに残ります。" } },
+  { sel: "#nbcard", t: "⑧ まちがいノート", b: `一度でもまちがえた問題（読みの×、書きの△・×）が、あとで○になっても<b>消えずにのこります</b>。「まだの 問題だけ」をまとめて練習できます。<br>「テストの きろく」では、これまでのテストの点数と、その回にまちがえた問題を 1回ずつ見られます。テスト前日の見直しにどうぞ。` },
+  { sel: "#tday", t: "⑨ テストの日", b: `学校のテストの日を入れると、「テストまで あと◯日」と出ます。` },
+  { t: "お子さんへの渡し方", b: `「今日は◯番」と番号を伝えて、<b>番号を選ぶ→読み→書き</b>の順にやらせてください。テスト前は範囲をえらんで「📝 テスト」→まちがいノートで見直し、がおすすめです。<br>${ID ? "練習の記録は<b>この端末・このブラウザ</b>に残ります（別のスマホやタブレットには引きつがれず、ブラウザのデータを消すと消えます）。別の端末で使うときは、先生から届いた<b>専用リンク</b>で開いてください（ID なしのリンクだと先生に届きません）。" : "記録は<b>この端末・このブラウザの中だけ</b>です。別のスマホやタブレットには引きつがれず、ブラウザのデータを消すと記録も消えます。"}ホーム画面に追加しておくと開きやすいです。<br>このご案内は、ホームのいちばん上の「👪 おうちの方へ」からいつでも見られます。` }
+];
+let TS = null;
+function tour(i) {
+  if (i == null) { home(); window.scrollTo(0, 0); TS = { i: 0, ans: {} }; } else TS.i = i;
+  document.querySelectorAll(".tov").forEach(x => x.remove());
+  const st = TOUR[TS.i], last = TS.i === TOUR.length - 1;
+  const ov = document.createElement("div"); ov.className = "tov";
+  const els = st.sel ? [...document.querySelectorAll(st.sel)].slice(0, st.all ? 9 : 1) : [];
+  if (els[0]) els[0].scrollIntoView({ block: "center" });
+  const q = st.quiz, done = q && TS.ans[TS.i] === q.a;
+  ov.innerHTML = `<div class="tspot hidden"></div><div class="tbub" role="dialog" aria-label="使い方のご案内"><div class="tstep">${TS.i + 1} / ${TOUR.length}</div><div class="tt2">${esc(st.t)}</div>
+    ${q ? `<div class="tq">${esc(q.q)}</div><div class="tch">${q.ch.map((c, k) => `<button class="tc${TS.ans[TS.i] === k ? (k === q.a ? " ok" : " ng") : ""}" data-tc="${k}">${esc(c)}</button>`).join("")}</div><div class="tfb">${TS.ans[TS.i] == null ? "答えを選ぶと先へ進めます" : TS.ans[TS.i] === q.a ? "⭕ " + esc(q.ok) : "❌ " + esc(q.ng[TS.ans[TS.i]]) + " もう一度選んでください。"}</div>` : `<div class="tbody">${st.b}</div>`}
+    <div class="tnav"><button class="btn g" id="tPrev" ${TS.i ? "" : "disabled"}>← もどる</button><button class="btn" id="tNext" ${q && !done ? "disabled" : ""}>${last ? "おわる" : "つぎへ →"}</button></div>
+    <button class="tx" id="tEnd" aria-label="案内をおわる">×</button></div>`;
+  document.body.appendChild(ov);
+  const spot = ov.querySelector(".tspot"), bub = ov.querySelector(".tbub");
+  let moved = false;
+  const place = () => {
+    const Z = window.APPZ || 1, H = innerHeight;  // rect と innerHeight は 画面の px、style と offsetHeight は 倍率の前の px
+    if (!els.length) { spot.classList.add("hidden"); bub.style.top = Math.max(10, (H - bub.offsetHeight * Z) / 2) / Z + "px"; return; }
+    if (!moved) { const r0 = els[0].getBoundingClientRect(), bh0 = bub.offsetHeight * Z, fixed = getComputedStyle(els[0].closest(".sbar") || document.body).position === "fixed";
+      if (!fixed && H - r0.bottom < bh0 + 18 && r0.top < bh0 + 18) { moved = true; window.scrollBy(0, (r0.top - 10) / Z); } }
+    const rs = els.map(e => e.getBoundingClientRect()), pad = 6;
+    const r = { l: Math.min(...rs.map(x => x.left)) - pad, t: Math.min(...rs.map(x => x.top)) - pad, r: Math.max(...rs.map(x => x.right)) + pad, b: Math.max(...rs.map(x => x.bottom)) + pad };
+    r.t = Math.max(r.t, 2); r.b = Math.min(r.b, H - 2);
+    Object.assign(spot.style, { left: r.l / Z + "px", top: r.t / Z + "px", width: (r.r - r.l) / Z + "px", height: (r.b - r.t) / Z + "px" }); spot.classList.remove("hidden");
+    const bh = bub.offsetHeight * Z, below = H - r.b, above = r.t;
+    bub.style.top = (below >= bh + 12 ? r.b + 10 : above >= bh + 12 ? r.t - bh - 10 : Math.max(8, H - bh - 8)) / Z + "px";
+  };
+  place(); TS.place = place;
+  ov.querySelectorAll("[data-tc]").forEach(b => b.onclick = () => { TS.ans[TS.i] = +b.dataset.tc; tour(TS.i); });
+  document.getElementById("tPrev").onclick = () => tour(TS.i - 1);
+  document.getElementById("tNext").onclick = () => last ? tourEnd() : tour(TS.i + 1);
+  document.getElementById("tEnd").onclick = tourEnd;
+}
+function tourEnd() { document.querySelectorAll(".tov").forEach(x => x.remove()); ALL.tutDone = true; save(); TS = null; home(); window.scrollTo(0, 0); }
+addEventListener("resize", () => { if (TS && TS.place) TS.place(); });
+
+// ====================== テストモード ======================
+// えらんだ番号の問題から 作る。問題数は 範囲の 広さで きめる（50・25・20・10・5問＝100点が 割りきれる数）。
+// 読み：書き＝1：4。習う漢字（とくべつな読みのことば）は なるべく 1回だけ、同じ ことばは 1回だけ。毎回ランダム。
+const TEST_SIZES = [50, 25, 20, 10];
+const wordOf = it => it.k + it.oku;
+// せまい範囲（ことばが 10こ より 少ない）は ある ことば ぜんぶ（5こ 以上 あれば）
+// 問題数：ことばの数（読みだけの ことばは 読みの数まで）と、習う漢字の数の 2倍（同じ漢字が 何回も 出すぎないように）の 小さいほう
+function testSize(nos) {
+  const its = itemsOf(nos), w = new Set(its.filter(x => !x.ro).map(wordOf)).size, r = new Set(its.filter(x => x.ro).map(wordOf)).size;
+  const keys = new Set(its.flatMap(testKeys)).size;
+  let n = w + Math.min(r, nRead(w + r));
+  const lim = Math.min(n, Math.max(10, keys * 2));
+  return TEST_SIZES.find(x => x <= lim && x >= 10) || (n >= 4 ? Math.min(n, 10) : 0);
+}
+const nRead = N => Math.max(1, Math.round(N / 5));
+const perQ = N => Number.isInteger(100 / N) ? `${100 / N}点` : `約${Math.round(100 / N)}点`;
+function buildTest(nos) {
+  const pool = itemsOf(nos), N = testSize(nos);
+  if (!N) return null;
+  const nR = nRead(N);
+  let best = null;
+  for (let t = 0; t < 300; t++) {
+    const cand = shuffle(pool.slice()), used = new Set(), words = new Set(), pick = [];
+    let ro = 0;
+    for (const it of cand) {  // 1回目：習う漢字が かさならないように
+      const ks = testKeys(it);
+      if (!ks.length || ks.some(k => used.has(k)) || words.has(wordOf(it)) || (it.ro && ro >= nR)) continue;
+      ks.forEach(k => used.add(k)); words.add(wordOf(it)); pick.push(it); if (it.ro) ro++;
+      if (pick.length === N) break;
+    }
+    if (pick.length === N) { best = pick; break; }
+    if (!best || pick.length > best.length) best = pick;
+  }
+  if (best.length < N) {  // せまい範囲：同じ漢字が 2回 出ても よい（同じ ことばは 出さない）
+    const words = new Set(best.map(wordOf));
+    let ro = best.filter(x => x.ro).length;
+    for (const it of shuffle(pool.slice())) { if (best.length >= N) break; if (words.has(wordOf(it)) || (it.ro && ro >= nR)) continue; words.add(wordOf(it)); best.push(it); if (it.ro) ro++; }
+  }
+  shuffle(best);
+  best.sort((a, b) => b.ro - a.ro);  // 読みだけの問題は 読みの所（さいしょの nR問）へ
+  const r = shuffle(best.slice(0, nR)), w = best.slice(nR, N);
+  return { r, w, n: r.length + w.length, nR: r.length, nW: w.length };
+}
+let T = null;
+function testIntro(nos) {
+  QLOG.leave();
+  nos = nos || (T && T.nos) || ALL.sel;
+  const N = testSize(nos), lab = rangeLabel(nos);
+  if (!N) { alert("えらんだ 番号の 問題が 少なすぎて テストが 作れないよ。番号を ふやしてね"); return; }
+  const nR = nRead(N), nW = N - nR;
+  $app.innerHTML = `<div class="top"><button class="x" id="quit">×</button><div class="sub">テスト　ドリル ${esc(lab)}</div></div>
+  <div class="card center"><div class="prep">📝</div>
+  <div style="font-size:20px;font-weight:800;line-height:1.7">ドリル ${esc(lab)} の テスト<br>（${N}問・100点まんてん）</div>
+  <div class="tip" style="margin-top:10px;text-align:left">
+    ⏱ <b>タイマー</b>：「はじめる」を おすと スタート。書きの さいごの 問題まで はかるよ（答え合わせの時間は 入らない）<br>
+    ① <b>読み ${nR}問</b>：ひらがなで 入れる（答えは さいごに わかる）<br>
+    ② <b>書き ${nW}問</b>：${TG() ? "画面の マスに 指で 漢字を書く（✍️ 手書きモード）" : `ノートに <b>1〜${nW} の番号</b>を書いて、そこに 漢字を書く`}<br>
+    ③ さいごに <b>答え合わせ</b>：${TG() ? "自分の字と はんていを 見て、" : "書きは "}自分で ○△× をつける（○だけ 点になる）<br>
+    ・1問 ${perQ(N)}。同じ ことばは 1回しか 出ないよ。とちゅうで 答えは 見られないよ。</div>
+  ${TG() ? `<div style="font-size:16px;font-weight:800;margin-top:12px">✍️ 書きは 手書きモードで やるよ</div><div class="sub">ノートで やりたいときは、ホームの「書きの やり方」で 📓ノート を えらんでね</div>`
+    : `<div style="font-size:16px;font-weight:800;margin-top:12px">ノート（紙）と えんぴつを 用意してね！</div>`}
+  <button class="btn big" id="tgo">${TG() ? "はじめる" : "用意できた！ はじめる"}</button></div>`;
+  document.getElementById("quit").onclick = home;
+  document.getElementById("tgo").onclick = () => {
+    const b = buildTest(nos); if (!b) { alert("問題を作れませんでした。もう一回 おしてね"); return; }
+    T = { nos: nos.slice(), lab, r: b.r, w: b.w, n: b.n, nR: b.nR, nW: b.nW, ra: [], ph: "r", i: 0, t0: Date.now(), wg: [], sk: [], ws: [], tg: TG() };
+    window.scrollTo(0, 0); testShow();
+  };
+}
+// ---- タイマー（読み・書きを とくあいだ だけ 動く。答え合わせの時間は 入れない） ----
+const clock = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const clockJ = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + "分" + String(s % 60).padStart(2, "0") + "秒"; };
+const tElapsed = () => T ? (T.tEnd || Date.now()) - T.t0 : 0;
+setInterval(() => { const el = document.getElementById("tm"); if (el && T && !T.tEnd) el.textContent = clock(tElapsed()); }, 250);
+function tBar(cur, tot, label) {
+  const timer = T && (T.ph === "r" || T.ph === "w") && !T.tEnd ? `<div class="tmr">⏱ <span id="tm">${clock(tElapsed())}</span></div>` : "";
+  return `<div class="top"><button class="x" id="quit">×</button><div class="pbar"><i style="width:${cur / tot * 100}%"></i></div>${timer}<div class="qn">${label}</div></div>`;
+}
+function tQuit() { document.getElementById("quit").onclick = () => { if (confirm("テストを やめる？（点数は 出ないよ）")) home(); }; }
+function testShow() {
+  // とちゅうで やめたときに「途中」を送れるように（何問まで進んだか）
+  const done = T.ph === "r" ? T.i : T.ph === "w" ? T.nR + T.i : T.n;
+  QLOG.step({ sec: "テスト " + T.lab, ok: 0, n: done, of: T.n, ms: Date.now() - T.t0 });
+  if (T.ph === "r") {
+    if (T.i >= T.nR) { T.ph = "w"; T.i = 0; return testWIntro(); }
+    const it = T.r[T.i];
+    $app.innerHTML = tBar(T.i, T.n, `読み ${T.i + 1}/${T.nR}`) + `<div class="card"><span class="mode">読み ${T.i + 1}</span>
+      <div class="sent">${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}</div>
+      <div class="sub" style="margin-bottom:8px">線の ついた 漢字の 読みを ひらがなで</div>
+      <input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ja" placeholder="ひらがなで" value="${esc(T.ra[T.i] || "")}">
+      <div class="hint hidden" id="hint">ひらがなで 入れてね</div>
+      <button class="btn big y" id="go">つぎへ</button>
+      <div class="row2" style="margin-top:6px"><button class="btn g" id="back" ${T.i ? "" : "disabled"}>← もどる</button><button class="btn g" id="skip">わからない</button></div></div>`;
+    tQuit();
+    const inp = document.getElementById("ans"); setTimeout(() => inp.focus(), 50);
+    const go = (blank) => {
+      const v = blank ? "" : inp.value;
+      if (!blank && !v.trim()) return;
+      if (!blank && [...v].some(isKanji)) { document.getElementById("hint").classList.remove("hidden"); return; }
+      T.ra[T.i] = v; T.i++; testShow();
+    };
+    document.getElementById("go").onclick = () => go(false);
+    document.getElementById("skip").onclick = () => go(true);
+    document.getElementById("back").onclick = () => { T.ra[T.i] = inp.value; T.i--; testShow(); };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(false); } });
+  } else if (T.ph === "w") {
+    if (T.i >= T.nW) { T.ph = "c"; T.i = 0; return testCheckIntro(); }
+    const it = T.w[T.i];
+    if (T.tg) return testTegaki(it);
+    $app.innerHTML = tBar(T.nR + T.i, T.n, `書き ${T.i + 1}/${T.nW}`) + `<div class="card"><span class="mode w">書き</span>
+      <div style="font-size:44px;font-weight:800;color:var(--main);text-align:center;margin-top:6px">（${T.i + 1}）</div>
+      <div class="sent" style="margin-top:4px">${esc(it.pre)}<span class="box">${esc(it.yomi + it.oku)}</span>${esc(it.post)}</div>
+      <div class="sub">ノートの（${T.i + 1}）に 漢字で 書こう${it.oku ? "（<b>送りがな</b>も）" : ""}</div>
+      <button class="btn big" id="go">書けた → つぎへ</button>
+      <div class="row2" style="margin-top:6px"><button class="btn g" id="back" ${T.i ? "" : "disabled"}>← もどる</button><button class="btn g" id="skip">わからない（とばす）</button></div></div>`;
+    tQuit();
+    document.getElementById("go").onclick = () => { T.sk[T.i] = false; T.i++; testShow(); window.scrollTo(0, 0); };
+    document.getElementById("skip").onclick = () => { T.sk[T.i] = true; T.i++; testShow(); window.scrollTo(0, 0); };
+    document.getElementById("back").onclick = () => { T.i--; testShow(); };
+  } else testCheck();
+}
+// ---- テストの書き：手書きモード（画面のマスに書く。判定は 答え合わせで 見せる） ----
+function testTegaki(it) {
+  const chars = [...it.k], saved = T.ws[T.i];
+  W = { it, slots: chars.filter(isKanji).map((c, k) => ({ c, strokes: saved && saved[k] ? saved[k].map(st => st.slice()) : [] })), sel: 0, done: false };
+  let slotsH = "", si = 0;
+  for (const c of chars) {
+    if (isKanji(c)) { slotsH += `<button class="slot" data-s="${si}" aria-label="${si + 1}字目"><div class="q">${si + 1}</div><svg viewBox="0 0 109 109"></svg></button>`; si++; }
+    else slotsH += `<span class="kana">${esc(c)}</span>`;
+  }
+  if (it.oku) slotsH += `<span class="okuri">（${esc(it.oku)}）</span>`;
+  const multi = W.slots.length > 1;
+  $app.innerHTML = tBar(T.nR + T.i, T.n, `書き ${T.i + 1}/${T.nW}`) + `<div class="card" id="qcard"><span class="mode w">書き（${T.i + 1}）</span>
+    <div class="sent">${esc(it.pre)}<span class="box">${esc(it.yomi + it.oku)}</span>${esc(it.post)}</div>
+    <div class="sub">四角の ひらがなを 漢字で、下の マスに 指で 書こう。${it.oku ? "送りがなは 書かなくて いいよ。" : ""}${multi ? `漢字は ${W.slots.length}字。1字ずつ 書いてね。` : ""}</div>
+    <div class="slots">${slotsH}</div>
+    <div class="padwrap"><div class="padlbl" id="padlbl"></div>
+      <canvas class="pad tpad" id="pad"></canvas>
+      <div class="cnt" id="cnt"></div>
+      <div class="padctl"><button class="btn g" id="undo">↩ 1画 もどす</button><button class="btn g" id="clr">🗑 ぜんぶ消す</button><button class="btn y" id="nextc">つぎの字 →</button></div>
+      <div class="trow"><button class="btn g" id="back" ${T.i ? "" : "disabled"}>← もどる</button><button class="btn main" id="go" disabled>書けた → つぎへ</button><button class="btn g" id="skip">わからない<br>（とばす）</button></div>
+    </div></div>`;
+  tQuit();
+  if (!multi) document.getElementById("nextc").style.visibility = "hidden";
+  $app.querySelectorAll(".slot").forEach(b => b.onclick = () => { W.sel = +b.dataset.s; tgRefresh(); });
+  document.getElementById("undo").onclick = () => { W.slots[W.sel].strokes.pop(); tgRefresh(); };
+  document.getElementById("clr").onclick = () => { W.slots[W.sel].strokes = []; tgRefresh(); };
+  document.getElementById("nextc").onclick = () => { W.sel = (W.sel + 1) % W.slots.length; tgRefresh(); };
+  const keep = () => { T.ws[T.i] = W.slots.map(s => s.strokes); };
+  document.getElementById("go").onclick = () => { keep(); T.sk[T.i] = false; T.i++; window.scrollTo(0, 0); testShow(); };
+  document.getElementById("skip").onclick = () => { T.ws[T.i] = null; T.sk[T.i] = true; T.i++; window.scrollTo(0, 0); testShow(); };
+  document.getElementById("back").onclick = () => { if (W.slots.some(s => s.strokes.length)) keep(); T.i--; testShow(); };
+  setupPad();
+  tgRefresh();
+}
+// 答え合わせ：自分の字＋はんてい（練習の 手書きと 同じ 見せ方。書きなおしボタンは 出さない）
+function testTgJudge(it) {
+  const strokes = T.ws[T.i];
+  W = { it, test: true, slots: [...it.k].filter(isKanji).map((c, k) => ({ c, strokes: strokes[k] || [] })), sel: 0, done: true };
+  W.res = W.slots.map(s => s.strokes.length ? TEGAKI.judgeChar(s.c, s.strokes) : null);
+  return tgJudgeHTML(W.res).replace(/<button class="btn g" id="rewrite"[^>]*>[^<]*<\/button>/, "");
+}
+function testWIntro() {
+  $app.innerHTML = tBar(T.nR, T.n, "書きへ") + `<div class="card center"><div class="prep">✏️</div>
+    <div style="font-size:20px;font-weight:800;line-height:1.7">つぎは 書き ${T.nW}問</div>
+    <div class="tip" style="text-align:left">${T.tg ? "画面の マスに 指で 漢字を 書こう（送りがなは 書かなくて いいよ）。書けたら「書けた → つぎへ」。" : `ノートに（1）〜（${T.nW}）の 番号を 書いて、その番号のところに 漢字を 書こう。`}<br>わからない問題は「とばす」で OK。</div>
+    <button class="btn big" id="go">はじめる</button></div>`;
+  tQuit();
+  document.getElementById("go").onclick = testShow;
+}
+function testCheckIntro() {
+  if (!T.tEnd) T.tEnd = Date.now();
+  $app.innerHTML = tBar(T.n, T.n, "答え合わせ") + `<div class="card center"><div class="prep">🔍</div>
+    <div style="font-size:20px;font-weight:800;line-height:1.7">ぜんぶ おわり！<br>つぎは 答え合わせ</div>
+    <div style="font-size:18px;font-weight:800;color:#2563eb;margin:6px 0">⏱ かかった時間 ${clockJ(tElapsed())}</div>
+    <div class="tip" style="text-align:left">1問ずつ 答えが 出るよ。${T.tg ? "自分の 書いた字と はんてい（画数・書き順・形）を 見て、" : "ノートと くらべて、"}<b>とめ・はね・はらい</b>まで 見て、○△× を つけよう。<br>△（形が あやしい）は 点に ならないよ。${T.tg ? "<br>はんていが ◎ でも、とめ・はね・はらいは 自分で たしかめてね。" : ""}</div>
+    <button class="btn big" id="go">答え合わせ スタート</button></div>`;
+  tQuit();
+  document.getElementById("go").onclick = () => { T.i = 0; testCheck(); };
+}
+function testCheck() {
+  if (T.i >= T.nW) return testResult();
+  const it = T.w[T.i];
+  const uniq = [...new Set([...it.k].filter(isKanji))];
+  const skipped = !!T.sk[T.i];
+  $app.innerHTML = tBar(T.i, T.nW, `答え ${T.i + 1}/${T.nW}`) + `<div class="card"><span class="mode w">（${T.i + 1}）の答え</span>${skipped ? `<span class="weak">とばした問題（×）</span>` : ""}
+    <div class="sent" style="font-size:20px;margin:8px 0 0">${esc(it.pre)}<span class="box">${esc(it.yomi + it.oku)}</span>${esc(it.post)}</div>
+    <div class="answer"><div class="k">${[...it.k].map(c => isKanji(c) ? esc(c) : `<span class="ok2">${esc(c)}</span>`).join("")}<span class="ok2">${esc(it.oku)}</span></div>${meanBtn(it)}</div>
+    ${WORD_NOTES[it.k] ? `<div class="wn">💡 ${esc(WORD_NOTES[it.k])}</div>` : ""}${it.oku ? `<div class="wn">💡 送りがな「${esc(it.oku)}」まで 書けたかな？</div>` : ""}
+    ${!skipped && T.tg && T.ws[T.i] ? testTgJudge(it) : ""}
+    ${skipped ? `<button class="btn big g" data-g="x">おぼえた！ つぎへ</button>` : `<div class="grade"><button class="g-o" data-g="o"><b>○</b>あってた</button><button class="g-s" data-g="s"><b>△</b>形が<br>あやしい</button><button class="g-x" data-g="x"><b>×</b>ちがう・<br>書けなかった</button></div>`}
+    <button class="link" id="showN">とめ・はね・はらいを 見る ▼</button><div id="nt" class="hidden"></div></div>`;
+  tQuit();
+  if (!skipped && T.tg && T.ws[T.i] && W && W.test && W.res) { W.slots.forEach((s, k) => playRef(k, W.res[k])); $app.querySelectorAll("[data-replay]").forEach(b => b.onclick = () => { const k = +b.dataset.replay; playRef(k, W.res[k]); }); }
+  document.getElementById("showN").onclick = () => {
+    const nt = document.getElementById("nt"); nt.classList.remove("hidden"); nt.innerHTML = kanjiCardsHTML(uniq); bindKanjiCards(nt, uniq);
+    document.getElementById("showN").classList.add("hidden");
+  };
+  $app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { T.wg[T.i] = b.dataset.g; T.i++; testCheck(); window.scrollTo(0, 0); });
+}
+function testResult() {
+  const d = me();
+  const rOk = T.r.map((it, i) => isRight(it, T.ra[i] || ""));
+  const rs = rOk.filter(Boolean).length, ws = T.wg.filter(g => g === "o").length, wt = T.wg.filter(g => g === "s").length;
+  const score = Math.round((rs + ws) * 100 / T.n);
+  // 練習の進み具合にも反映
+  T.r.forEach((it, i) => sameOf(it).forEach(x => { d.r[x.id] = rOk[i] ? 1 : 0; }));
+  T.w.forEach((it, i) => sameOf(it).forEach(x => { d.w[x.id] = T.wg[i]; }));
+  // まちがいノートにも（テストにしか出ない問題も のこす）
+  T.r.forEach((it, i) => noteMark("r", it, rOk[i]));
+  T.w.forEach((it, i) => noteMark("w", it, T.wg[i] === "o", T.wg[i]));
+  const tMiss = T.r.filter((x, i) => !rOk[i]).map(x => "r:" + x.id).concat(T.w.map((x, i) => T.wg[i] === "o" ? "" : "w:" + x.id + ":" + T.wg[i]).filter(Boolean));
+  const dt = new Date(), ms = tElapsed(), sec = Math.round(ms / 1000);
+  const prevAll = d.tests || [], prev = prevAll.filter(t => t.g === T.lab);  // じこベストは 同じ範囲の テストと くらべる（保存は ぜんぶ のこす）
+  const bestS = prev.length ? Math.max(...prev.map(t => t.s)) : null;
+  const prevT = prev.filter(t => t.t > 0).map(t => t.t);
+  const bestT = prevT.length ? Math.min(...prevT) : null;
+  d.tests = prevAll.concat([{ d: `${dt.getMonth() + 1}/${dt.getDate()}`, dt: Date.now(), g: T.lab, nos: T.nos, nR: T.nR, nW: T.nW, s: score, r: rs, w: ws, t: sec, m: tMiss, ra: T.r.map((x, i) => rOk[i] ? "" : (T.ra[i] || "")).filter((v, i) => !rOk[i]) }]).slice(-30);
+  save();
+  QLOG.done({ sec: "テスト " + T.lab, ok: rs + ws, n: T.n, of: T.n, wrong: T.r.filter((x, i) => !rOk[i]).map(x => "r:" + x.id).concat(T.w.filter((x, i) => T.wg[i] !== "o").map(x => "w:" + x.id)), ms });
+  const missR = T.r.filter((x, i) => !rOk[i]), missW = T.w.filter((x, i) => T.wg[i] !== "o");
+  // ランク（星・はなまる・ことば）
+  const tier = score === 100 ? { stars: 3, mark: "hana", title: "パーフェクト！", face: "🦁", words: ["ぜんぶ せいかい！ 漢字はかせだ！", "100点！ 先生も びっくり！"] }
+    : score >= 90 ? { stars: 3, mark: "hana", title: "すばらしい！", face: "🐯", words: ["あと ちょっとで 100点！", "すごい！ 漢字マスターまで あと一歩！"] }
+    : score >= 70 ? { stars: 2, mark: score >= 80 ? "hana" : "maru", title: "よくできました！", face: "🐶", words: ["いい ちょうし！ この まま いこう！", "ぐんぐん のびてるよ！"] }
+    : score >= 50 ? { stars: 1, mark: "maru", title: "いいかんじ！", face: "🐱", words: ["半分 こえたね！ つぎは 70点を めざそう！", "まちがえた字を 練習すれば もっと のびるよ！"] }
+    : { stars: 0, mark: "seed", title: "ナイスチャレンジ！", face: "🐣", words: ["さいごまで よく がんばったね！", "まちがえた字を 練習すれば ぐんぐん のびるよ！"] };
+  const word = tier.words[Math.floor(Math.random() * tier.words.length)];
+  const newBest = bestS !== null && score > bestS, firstTry = bestS === null;
+  const fastBest = bestT !== null && sec < bestT && score >= 60;
+  const hist = d.tests.filter(t => t.g === T.lab).slice(-7);
+  const bars = hist.map((t, i) => `<div class="hb${i === hist.length - 1 ? " now" : ""}"><b>${t.s}</b><i style="height:${Math.max(4, t.s * 0.7)}px"></i><span>${esc(t.d)}</span></div>`).join("");
+  $app.innerHTML = `<div class="res">
+    <div class="res-top"><div class="sub" style="color:#7c2d12">テストの けっか（ドリル ${esc(T.lab)}・${T.n}問）</div>
+      <div class="mark">${tier.mark === "seed" ? `<div class="seed">🌱</div>` : `<svg viewBox="0 0 240 240" class="hm"><path id="hmp" d="${hanamaruPath(tier.mark === "hana")}" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+        <div class="sc"><span id="scn">0</span><small>点</small></div></div>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="st ${i < tier.stars ? "on" : ""}" style="animation-delay:${1.3 + i * 0.25}s">★</span>`).join("")}</div>
+      <div class="rtitle">${tier.title}</div>
+      ${newBest ? `<div class="badge b1">🎉 じこベスト こうしん！（まえは ${bestS}点）</div>` : ""}${firstTry ? `<div class="badge b1">🎊 はじめての テスト、おつかれさま！</div>` : ""}${fastBest ? `<div class="badge b2">⚡ タイム じこベスト！</div>` : ""}
+      <div class="talk"><span class="face">${tier.face}</span><div class="bub">${esc(word)}</div></div>
+    </div>
+    <div class="tiles"><div class="tile"><span>読み</span><b>${rs}</b><small>/${T.nR}</small></div><div class="tile"><span>書き ○</span><b>${ws}</b><small>/${T.nW}</small></div><div class="tile"><span>⏱ 時間</span><b style="font-size:20px">${clockJ(ms)}</b></div></div>
+    <div class="sub center" style="margin-top:4px">書き △ ${wt}・× ${T.nW - ws - wt}（1問 ${perQ(T.n)}。○だけ 点になるよ）</div>
+    ${hist.length > 1 ? `<div class="card"><div style="font-weight:800;font-size:14px">ドリル ${esc(T.lab)} の これまでの きろく</div><div class="hist">${bars}</div></div>` : ""}
+    <div class="card">
+    ${missR.length ? `<div style="font-weight:800;margin-top:14px;text-align:left">読みで まちがえた問題</div><ul class="mlist">${T.r.map((x, i) => rOk[i] ? "" : `<li data-mean="${esc(x.id)}"><i class="mi">📘</i>${esc(x.k)}${esc(x.oku)}<span>正しくは ${esc(x.yomi + x.oku)}${T.ra[i] ? "／きみの答え " + esc(T.ra[i]) : ""}</span></li>`).join("")}</ul>` : ""}
+    ${missW.length ? `<div style="font-weight:800;margin-top:14px;text-align:left">書きで △・× だった問題</div><ul class="mlist">${missW.map(x => `<li data-mean="${esc(x.id)}"><i class="mi">📘</i>${esc(x.k)}${esc(x.oku)}<span>${esc(x.yomi + x.oku)}</span></li>`).join("")}</ul>` : ""}
+    <div class="row2" style="margin-top:12px">
+      ${missR.length ? `<button class="btn y" id="prR">読みの まちがいを<br>練習</button>` : ""}
+      ${missW.length ? `<button class="btn" id="prW">書きの △× を<br>練習</button>` : ""}
+      <button class="btn" id="again" style="background:#7c3aed">もう一回<br>テスト</button>
+      <button class="btn g" id="home">ホームへ</button></div>
+    <button class="link" id="toNb">📒 まちがいノート（これまでの テストも 見られるよ）</button></div></div>`;
+  window.scrollTo(0, 0);
+  // はなまるを 描く → 点数を カウントアップ → 紙ふぶき
+  const hp = document.getElementById("hmp");
+  if (hp) { const L = hp.getTotalLength(); hp.style.strokeDasharray = L; hp.style.strokeDashoffset = L; requestAnimationFrame(() => requestAnimationFrame(() => { hp.style.transition = "stroke-dashoffset 1.3s ease-out"; hp.style.strokeDashoffset = 0; })); }
+  const scn = document.getElementById("scn"), t0 = performance.now();
+  const tick = now => { const p = Math.min(1, (now - t0) / 1200); scn.textContent = Math.round(score * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  setTimeout(() => confetti(score === 100 ? 160 : score >= 90 ? 110 : score >= 70 ? 70 : newBest || fastBest ? 50 : 30), 900);
+  document.getElementById("home").onclick = home;
+  document.getElementById("again").onclick = () => testIntro(T.nos);
+  const pr = document.getElementById("prR"); if (pr) pr.onclick = () => practice("r", missR, "テストの まちがい");
+  const pw = document.getElementById("prW"); if (pw) pw.onclick = () => practice("w", missW, "テストの まちがい");
+  const nbb = document.getElementById("toNb"); if (nbb) nbb.onclick = () => notebook("t");
+}
+// 決まった問題のリストで 練習する（テストの まちがい・まちがいノートから）
+function practice(mode, list, title, from) {
+  list = list.slice(); if (from === "nb" && ALL.order === "rand") shuffle(list);
+  S = { mode, title, from, q: list.map(it => ({ it })), i: 0, ok: 0, answered: 0, firstTotal: list.length, miss: [], t0: Date.now() };
+  mode === "w" ? prep() : show();
+}
+
+// ====================== 📒 まちがいノート ======================
+// これまでに まちがえた問題（読み・書き）と、テストごとの まちがいを いつでも ふりかえる
+let NB = { tab: "r", only: true, open: -1 };
+function nbList(mode) {
+  const d = me(), by = new Map();
+  for (const [k, e] of Object.entries(d.nb)) {
+    if (!k.startsWith(mode + ":")) continue;
+    const it = POOL_BY[k.slice(2)]; if (!it) continue;
+    const key = sentOf(it), o = by.get(key);  // 文まで同じ問題（ドリルとテストで同じ文）は 1行に
+    if (!o) { by.set(key, { it, its: [it], e: Object.assign({}, e) }); continue; }
+    o.its.push(it); o.e.n += e.n;
+    if ((e.lt || 0) > (o.e.lt || 0)) { o.e.lt = e.lt; o.e.l = e.l; o.e.g = e.g; }
+    o.e.ok = o.e.ok && e.ok;
+  }
+  return [...by.values()].sort((a, b) => (a.e.ok - b.e.ok) || (b.e.n - a.e.n) || ((b.e.lt || 0) - (a.e.lt || 0)));
+}
+function nbRow(it, mode, sub) {
+  const sent = mode === "r" ? `${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}` : `${esc(it.pre)}［${esc(it.yomi + it.oku)}］${esc(it.post)}`;
+  return `<li data-mean="${esc(it.id)}"><i class="mi">📘</i>${esc(it.k)}${esc(it.oku)}<span>${esc(it.yomi + it.oku)}</span><div class="nbsent">${sent}</div>${sub || ""}</li>`;
+}
+function notebook(tab) {
+  QLOG.leave();
+  if (tab) NB.tab = tab;
+  const d = me();
+  const tabs = [["r", "読み"], ["w", "書き"], ["t", "テストの きろく"]].map(([k, l]) => `<button class="chip${NB.tab === k ? " on" : ""}" data-nbt="${k}">${l}</button>`).join("");
+  let h = `<div class="top"><button class="x" id="back">←</button><div style="font-weight:800;font-size:18px">📒 まちがいノート</div></div>
+    <div class="sub">これまでに まちがえた問題が ぜんぶ のこっているよ。○に なっても 消えないから、ときどき 見なおそう。</div>
+    <div class="users nbtabs">${tabs}</div>`;
+  if (NB.tab === "t") {
+    const tests = (d.tests || []).slice().reverse();
+    if (!tests.length) h += `<div class="card center">まだ テストを していないよ。<br>ホームで 番号を えらんで「📝 テスト」を おしてみよう！</div>`;
+    const total = (d.tests || []).length;
+    tests.forEach((t, j) => {
+      const open = NB.open === j;
+      const mr = (t.m || []).filter(k => k.startsWith("r:")).map(k => POOL_BY[k.slice(2)]).filter(Boolean);
+      const mw = (t.m || []).filter(k => k.startsWith("w:")).map(k => { const [, id, g] = k.split(":"); return { it: POOL_BY[id], g }; }).filter(x => x.it);
+      h += `<div class="card nbt"><button class="nbhead" data-nbo="${j}"><b>${esc(t.d)}</b><small>（${total - j}回目）</small>　<span class="nbsc">${t.s}点</span>　<small>ドリル ${esc(t.g || "")}・読み ${t.r}/${t.nR}・書き ${t.w}/${t.nW}${t.t ? "・" + clock(t.t * 1000) : ""}</small><span class="nbar">${open ? "▲" : "▼"}</span></button>`;
+      if (open) {
+        if (!t.m) h += `<div class="sub" style="margin-top:8px">この回は、どの問題を まちがえたかの 記録が ないよ（まえの テスト）。</div>`;
+        else if (!mr.length && !mw.length) h += `<div class="sub" style="margin-top:8px">まちがいなし！ パーフェクト 🎉</div>`;
+        else {
+          if (mr.length) h += `<div class="nbh">読みで まちがえた問題（${mr.length}）</div><ul class="mlist">${mr.map((it, i) => nbRow(it, "r", `<div class="nbmeta"><span>正しくは ${esc(it.yomi + it.oku)}</span>${t.ra && t.ra[i] ? `<span>きみの答え ${esc(t.ra[i])}</span>` : `<span>きみの答え （なし）</span>`}</div>`)).join("")}</ul>`;
+          if (mw.length) h += `<div class="nbh">書きで △・× だった問題（${mw.length}）</div><ul class="mlist">${mw.map(x => nbRow(x.it, "w", `<span class="nbg">${x.g === "s" ? "△" : "×"}</span>`)).join("")}</ul>`;
+          h += `<div class="row2" style="margin-top:8px">${mr.length ? `<button class="btn y" data-nbp="r:${j}">読みを 練習</button>` : ""}${mw.length ? `<button class="btn" data-nbp="w:${j}">書きを 練習</button>` : ""}</div>`;
+        }
+      }
+      h += `</div>`;
+    });
+  } else {
+    const all = nbList(NB.tab), yet = all.filter(x => !x.e.ok);
+    const list = NB.only ? yet : all;
+    h += `<div class="card"><div class="nbsum">まだ ○に なっていない <b>${yet.length}</b>問 ／ これまでに まちがえた <b>${all.length}</b>問</div>
+      <div class="users"><button class="chip${NB.only ? " on" : ""}" data-nbf="1">まだの 問題だけ</button><button class="chip${NB.only ? "" : " on"}" data-nbf="0">ぜんぶ</button></div>
+      ${yet.length ? `<button class="btn big ${NB.tab === "r" ? "y" : ""}" id="nbgo" style="margin-top:10px">まだの ${yet.length}問を 練習する（${NB.tab === "r" ? "読み" : "書き"}）</button>` : ""}</div>`;
+    if (!all.length) h += `<div class="card center">${NB.tab === "r" ? "読み" : "書き"}で まちがえた問題は まだ ないよ 👍</div>`;
+    else if (!list.length) h += `<div class="card center">ぜんぶ ○に なったよ！ すごい！ 🎉<br><small>「ぜんぶ」で これまでの まちがいも 見られるよ</small></div>`;
+    else h += `<div class="card"><ul class="mlist">${list.map(({ it, e }) => nbRow(it, NB.tab,
+      `<div class="nbmeta">${e.ok ? `<span class="nbok">✅ もう○</span>` : `<span class="nbyet">まだ${NB.tab === "w" && e.g ? (e.g === "s" ? "（△）" : "（×）") : ""}</span>`}<span>まちがえた ${e.n}回</span>${e.l ? `<span>さいご ${esc(e.l)}</span>` : ""}</div>`)).join("")}</ul>
+      <div class="sub">📘 を おすと ことばの 意味が 見られるよ</div></div>`;
+  }
+  $app.innerHTML = h;
+  window.scrollTo(0, 0);
+  document.getElementById("back").onclick = home;
+  $app.querySelectorAll("[data-nbt]").forEach(b => b.onclick = () => { NB.open = -1; notebook(b.dataset.nbt); });
+  $app.querySelectorAll("[data-nbf]").forEach(b => b.onclick = () => { NB.only = b.dataset.nbf === "1"; notebook(); });
+  $app.querySelectorAll("[data-nbo]").forEach(b => b.onclick = () => { const j = +b.dataset.nbo; NB.open = NB.open === j ? -1 : j; const y = window.scrollY; notebook(); window.scrollTo(0, y); });
+  $app.querySelectorAll("[data-nbp]").forEach(b => b.onclick = () => {
+    const [mode, j] = b.dataset.nbp.split(":"); const t = (d.tests || []).slice().reverse()[+j];
+    const list = (t.m || []).filter(k => k.startsWith(mode + ":")).map(k => POOL_BY[k.split(":")[1]]).filter(Boolean);
+    practice(mode, list, `テスト ${t.d} の まちがい`, "nb");
+  });
+  const go = document.getElementById("nbgo");
+  if (go) go.onclick = () => { practice(NB.tab, nbList(NB.tab).filter(x => !x.e.ok).map(x => x.it), "まちがいノート", "nb"); };
+}
+
+// はなまる（うずまき＋花びら）の線
+function hanamaruPath(petals) {
+  const c = 120, pts = [];
+  if (!petals) { // まる：赤ペンの ◯（少し かさねて 1周ちょっと）
+    for (let t = -1.9; t <= 2 * Math.PI - 1.5; t += 0.03) { const r = 92 + 6 * Math.sin(t * 1.3); pts.push([c + r * Math.cos(t), c + r * 0.93 * Math.sin(t)]); }
+    return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+  }
+  for (let t = 0; t <= 6 * Math.PI; t += 0.06) { const r = 4 + t * 3.9; pts.push([c + r * Math.cos(t), c + r * Math.sin(t)]); }
+  if (petals) for (let t = 0; t <= 2 * Math.PI + 0.01; t += 0.02) { const r = 78 + 30 * Math.abs(Math.sin(3.5 * t)); pts.push([c + r * Math.cos(t), c + r * Math.sin(t)]); }
+  return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+}
+// 紙ふぶき
+function confetti(n) {
+  const cols = ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899", "#facc15"];
+  const box = document.createElement("div"); box.className = "cfbox"; document.body.appendChild(box);
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%"; s.style.background = cols[i % cols.length];
+    s.style.animationDuration = (2.2 + Math.random() * 2) + "s"; s.style.animationDelay = (Math.random() * 0.8) + "s";
+    s.style.width = (6 + Math.random() * 6) + "px"; s.style.height = (8 + Math.random() * 8) + "px";
+    s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px"); s.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
+    box.appendChild(s);
+  }
+  setTimeout(() => box.remove(), 5500);
+}
+
+// ====================== じてん（ことばの意味＝国語じてん／漢字） ======================
+const hira = s => norm(s || "").replace(/\./g, "");
+const dictTop = tab => `<div class="top"><button class="x" id="back">←</button><div style="font-weight:800;font-size:18px">📖 じてん</div></div>
+  <div class="tabs"><button class="${tab === "w" ? "on" : ""}" data-tab="w">📘 ことばの 意味</button><button class="${tab === "k" ? "on" : ""}" data-tab="k">🈶 漢字</button></div>`;
+function bindDictTop() {
+  document.getElementById("back").onclick = home;
+  $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => b.dataset.tab === "w" ? kotobaList("") : dictList(""));
+}
+function kotobaList(q) {
+  QLOG.leave();
+  const query = (q || "").trim(), qh = hira(query);
+  const hit = e => !query || e.w.includes(query) || hira(e.y).includes(qh) || query.includes(e.w);
+  let h = dictTop("w") + `<div style="display:flex;gap:6px"><input class="ans" id="dq" placeholder="さがす（ことば・読み）" value="${esc(query)}" style="font-size:18px">
+    <button class="btn y" id="dqb" style="flex:none">🔍</button></div>
+    ${query ? `<button class="link" id="dqc" style="margin-top:6px">ぜんぶ 表示に もどす</button>` : ""}`;
+  let n = 0;
+  for (const u of UNITS) {
+    const es = KW.filter(e => KW_UNIT[e.w] === u.id && hit(e)); if (!es.length) continue; n += es.length;
+    h += `<div class="dsec">ドリル ${esc(u.no)}　${esc(u.title)}</div>${es.map(e => `<div class="kw">${kwHTML(e)}</div>`).join("")}`;
+  }
+  if (!n) h += `<div class="tip" style="margin-top:12px">見つからなかったよ。ほかの ことばで さがしてね。</div>`;
+  $app.innerHTML = `<div id="dictview">${h}</div>`;
+  bindDictTop();
+  const dq = document.getElementById("dq");
+  dq.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); kotobaList(dq.value); } });
+  document.getElementById("dqb").onclick = () => kotobaList(dq.value);
+  const dqc = document.getElementById("dqc"); if (dqc) dqc.onclick = () => kotobaList("");
+  window.scrollTo(0, 0);
+}
+function dictList(q) {
+  QLOG.leave();
+  const query = (q || "").trim(), qh = hira(query);
+  const hit = c => { if (!query) return true; const e = DICT[c]; if (c === query || query.includes(c)) return true;
+    return [e.on, e.kun, e.bu, ...e.j, ...e.m].some(s => hira(s).includes(qh)); };
+  let h = dictTop("k") + `
+    <div style="display:flex;gap:6px"><input class="ans" id="dq" placeholder="さがす（漢字・読み・ことば）" value="${esc(query)}" style="font-size:18px">
+    <button class="btn y" id="dqb" style="flex:none">🔍</button></div>
+    ${query ? `<button class="link" id="dqc" style="margin-top:6px">ぜんぶ 表示に もどす</button>` : ""}`;
+  let n = 0;
+  for (const [uid, chars] of DICT_UNITS) {
+    const cs = [...chars].filter(hit); if (!cs.length) continue; n += cs.length;
+    const u = UNITS.find(x => x.id === uid);
+    h += `<div class="dsec">ドリル ${esc(u.no)}　${esc(u.title)}</div><div class="dgrid">${cs.map(c => `<button class="dk" data-k="${esc(c)}">${esc(c)}<small>${esc(DICT[c].on.split("・")[0] || "")}</small></button>`).join("")}</div>`;
+  }
+  const nr = DICT_NEWREAD.filter(x => !query || x.c === query || hira(x.y).includes(qh) || x.w.includes(query) || hira(x.w).includes(qh));
+  if (nr.length) h += `<div class="dsec">読み方が 新しい 漢字</div><div class="card" style="padding:6px 12px">${nr.map(x => `<div class="nr"><span class="nrk">${esc(x.c)}</span><div><b>${esc(x.y.replace(".", ""))}</b>　${esc(x.w)}<div class="sub">前に ならった読み：${esc(x.old.replace(/\./g, ""))}</div></div></div>`).join("")}</div>`;
+  const sp = DICT_SPECIAL.filter(x => !query || x.w.includes(query) || x.y.includes(qh));
+  if (sp.length) h += `<div class="dsec">とくべつな 読み方の ことば</div><div class="card" style="padding:6px 12px">${sp.map(x => `<div class="nr"><span class="nrk" style="font-size:30px;width:auto">${esc(x.w)}</span><div><b>${esc(x.y)}</b></div></div>`).join("")}</div>`;
+  if (!n && !nr.length && !sp.length) h += `<div class="tip" style="margin-top:12px">見つからなかったよ。ほかの ことばで さがしてね。</div>`;
+  $app.innerHTML = `<div id="dictview">${h}</div>`;
+  bindDictTop();
+  const dq = document.getElementById("dq");
+  dq.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); dictList(dq.value); } });
+  document.getElementById("dqb").onclick = () => dictList(dq.value);
+  const dqc = document.getElementById("dqc"); if (dqc) dqc.onclick = () => dictList("");
+  $app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => dictDetail(b.dataset.k, query));
+  if (query) { dq.focus(); dq.setSelectionRange(dq.value.length, dq.value.length); }
+}
+function kunHTML(k) { return k ? k.split("・").map(s => { const [a, b] = s.split("."); return `${esc(a)}${b ? `<span class="okr">${esc(b)}</span>` : ""}`; }).join("・") : "―"; }
+function dictDetail(c, q) {
+  const e = DICT[c], all = DICT_UNITS.map(x => x[1]).join("");
+  const i = all.indexOf(c), prev = all[i - 1], nxt = all[i + 1];
+  const uid = DICT_UNITS.find(x => x[1].includes(c))[0], u = UNITS.find(x => x.id === uid);
+  const qs = [...new Map(POOL.filter(it => it.k.includes(c)).map(it => [it.pre + it.k + it.oku + it.post, it])).values()];
+  const hl = it => `${esc(it.pre)}${[...it.k].map(ch => ch === c ? `<u>${esc(ch)}</u>` : esc(ch)).join("")}${esc(it.oku)}${esc(it.post)}`;
+  const h = `<div class="top"><button class="x" id="back">←</button><div class="sub">ドリル ${esc(u.no)}　${esc(u.title)}</div></div>
+    <div class="card"><div class="dhead"><div class="dbig">${esc(c)}</div><div class="dinfo">
+      <div><span class="tag on">音</span> ${esc(e.on || "―")}</div>
+      <div><span class="tag kun">訓</span> ${kunHTML(e.kun)}</div>
+      <div class="sub" style="margin-top:4px">${(STROKES[c] || []).length}画　部首：${esc(e.bu)}</div>
+      ${WEAK.includes(c) ? `<div class="wk" style="margin-top:4px">⚠️ 要注意の字</div>` : ""}</div></div>
+      <div class="dlab">意味</div><ol class="dm">${e.m.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+      <div class="dlab">熟語</div><div class="dj">${e.j.map(j => `<span>${esc(j)}</span>`).join("")}</div>
+      <div class="dlab">使い方（ドリルの例文）</div>${e.r.map(r => `<div class="dr">${esc(r)}</div>`).join("")}
+    </div>
+    <div style="font-weight:800;margin:6px 2px">書き順と 注意（とめ・はね・はらい）</div>
+    <div id="dc">${kanjiCardsHTML([c], { noHead: true })}</div>
+    <div class="card"><div class="dlab" style="margin-top:0">テストに出る 文（${qs.length}）</div>${qs.map(it => `<div class="dr" data-mean="${esc(it.id)}"><i class="mi">📘</i>${hl(it)}<span class="sub">（${esc(it.yomi + it.oku)}）</span></div>`).join("")}</div>
+    <div class="row2"><button class="btn g" id="pv" ${prev ? "" : "disabled"}>← ${esc(prev || "")}</button><button class="btn g" id="nx" ${nxt ? "" : "disabled"}>${esc(nxt || "")} →</button></div>`;
+  $app.innerHTML = `<div id="dictview">${h}</div>`;
+  bindKanjiCards(document.getElementById("dc"), [c]);
+  document.getElementById("back").onclick = () => dictList(q || "");
+  if (prev) document.getElementById("pv").onclick = () => dictDetail(prev, q);
+  if (nxt) document.getElementById("nx").onclick = () => dictDetail(nxt, q);
+  window.scrollTo(0, 0);
+}
+
+// ---- セッション ----
+let S = null;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function start(mode, nos) {
+  nos = nos.slice().sort((a, b) => a - b);
+  const list = itemsOf(nos).filter(it => mode === "r" || !it.ro);
+  if (!list.length) return;
+  if (ALL.order === "rand") shuffle(list);
+  // 正解した問題は もう出さない。もう一回 出すのは まちがい・わからない（書きは △・×）だけ（record で最後に足す）
+  S = { mode, nos, title: "ドリル " + rangeLabel(nos), q: list.map(it => ({ it })), i: 0, ok: 0, answered: 0, firstTotal: list.length, miss: [], t0: Date.now() };
+  if (mode === "w") prep(); else show();
+}
+function prep() {
+  if (TG()) { window.scrollTo(0, 0); return show(); } // 手書きモードは ノートの用意が いらない（ホームのスクロール位置のまま始めない）
+  $app.innerHTML = `<div class="top"><button class="x" id="quit">×</button><div class="sub">${esc(S.title)}（書き）</div></div>
+  <div class="card center"><div class="prep">📓✏️</div>
+  <div style="font-size:20px;font-weight:800;line-height:1.7">ノート（紙）と えんぴつを<br>用意してね！</div>
+  <div class="tip" style="margin-top:12px;text-align:left">① ひらがなの所を 漢字で ノートに書く<br>② 「答えを見る」をおす<br>③ とめ・はね・はらいの 注意を 見て、自分で ○△× をつける</div>
+  <button class="btn big" id="ready">用意できた！</button></div>`;
+  document.getElementById("quit").onclick = home;
+  document.getElementById("ready").onclick = show;
+}
+function topBar() {
+  const p = Math.min(S.i, S.q.length) / S.q.length * 100;
+  return `<div class="top"><button class="x" id="quit">×</button><div class="pbar"><i style="width:${p}%"></i></div><div class="qn">${Math.min(S.i + 1, S.q.length)} / ${S.q.length}</div></div>`;
+}
+function bindQuit() { document.getElementById("quit").onclick = () => { if (confirm("ここで やめる？（ここまでの記録は のこるよ）")) home(); }; }
+
+function show() {
+  if (S.i >= S.q.length) return result();
+  const { it, again } = S.q[S.i];
+  const tag = `<span class="mode ${S.mode === "w" ? "w" : ""}">${S.mode === "w" ? "書き" : "読み"}</span>${it.weak ? `<span class="weak">要注意</span>` : ""}${again ? `<span class="weak" style="background:#e0e7ff;color:#3730a3">もう一回</span>` : ""}`;
+  if (S.mode === "r") {
+    $app.innerHTML = topBar() + `<div class="card">${tag}
+      <div class="sent">${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}</div>
+      <div class="sub" style="margin-bottom:8px">線の ついた 漢字の 読みを ひらがなで 入れよう</div>
+      <input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ja" inputmode="text" placeholder="ひらがなで">
+      <div class="hint hidden" id="hint">ひらがなで 入れてね（漢字に 変かんしないでね）</div>
+      <button class="btn big y" id="go">こたえる</button>
+      <button class="link" id="dk">わからない</button><div id="fb"></div></div>`;
+    bindQuit();
+    const inp = document.getElementById("ans");
+    setTimeout(() => inp.focus(), 50);
+    const judge = (giveup) => {
+      const v = inp.value;
+      if (!giveup && !v.trim()) return;
+      if (!giveup && !isRight(it, v) && [...v].some(isKanji)) { document.getElementById("hint").classList.remove("hidden"); return; }
+      const ok = !giveup && isRight(it, v);
+      record(it, ok ? 1 : 0, ok);
+      inp.disabled = true;
+      const full = `${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}`;
+      document.getElementById("fb").innerHTML = `<div class="fb ${ok ? "ok" : "ng"}">${ok ? "○ せいかい！" : "× ざんねん"}<small>${esc(it.k)} ＝ <b>${esc(it.yomi)}</b>${it.oku ? "（" + esc(it.yomi + it.oku) + "）" : ""}</small></div>
+        ${ok ? "" : `<div class="sub center" style="margin-top:6px">あとで もう一回 出るよ</div>`}${meanBtn(it)}`;
+      const b = document.getElementById("go"); b.textContent = "つぎへ"; b.onclick = next;
+      document.getElementById("dk").classList.add("hidden");
+      b.focus();
+    };
+    document.getElementById("go").onclick = () => judge(false);
+    document.getElementById("dk").onclick = () => judge(true);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); judge(false); } });
+  } else if (TG()) {
+    showTegaki(it, tag);
+  } else {
+    $app.innerHTML = topBar() + `<div class="card">${tag}
+      <div class="sent">${esc(it.pre)}<span class="box">${esc(it.yomi + it.oku)}</span>${esc(it.post)}</div>
+      <div class="sub">四角の ひらがなを 漢字で ノートに書こう${it.oku ? "（<b>送りがな</b>も 書こう）" : ""}</div>
+      <button class="btn big" id="go">書けた！ 答えを見る</button>
+      <button class="link" id="dk">わからない（答えを見る）</button></div><div id="rev"></div>`;
+    bindQuit();
+    document.getElementById("go").onclick = () => reveal(it);
+    document.getElementById("dk").onclick = () => reveal(it);
+  }
+}
+function next() { S.i++; show(); window.scrollTo(0, 0); }
+
+function record(it, val, ok) {
+  const d = me();
+  for (const x of sameOf(it)) { if (S.mode === "r") d.r[x.id] = val; else d.w[x.id] = val; }
+  const q = S.q[S.i];
+  noteMark(S.mode, it, ok, val, !q.retry);
+  save();
+  if (!q.again && !q.retry) { S.answered++; if (ok) S.ok++; else S.miss.push(it); }
+  QLOG.step(logRec());
+  // まちがえたら 最後に もう一回
+  if (!ok && (q.tries || 0) < 1) S.q.push({ it, retry: true, again: true, tries: (q.tries || 0) + 1 });
+}
+
+// ---- 書き：答えと注意 ----
+function reveal(it) {
+  document.getElementById("go").classList.add("hidden");
+  document.getElementById("dk").classList.add("hidden");
+  const kanji = [...it.k].filter(isKanji);
+  const uniq = [...new Set(kanji)];
+  let h = `<div class="card"><div class="answer"><div class="lbl">こたえ</div>
+    <div class="k">${[...it.k].map(c => isKanji(c) ? esc(c) : `<span class="ok2">${esc(c)}</span>`).join("")}<span class="ok2">${esc(it.oku)}</span></div>
+    <div class="sent" style="font-size:20px;margin:0">${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}</div>${meanBtn(it)}</div>`;
+  if (WORD_NOTES[it.k]) h += `<div class="wn">💡 ${esc(WORD_NOTES[it.k])}</div>`;
+  if (it.oku) h += `<div class="wn">💡 送りがな「${esc(it.oku)}」まで 書けたかな？</div>`;
+  h += `<div style="font-weight:800;margin-top:10px">ここに 気をつけて！（×に ならないために）</div>`;
+  h += kanjiCardsHTML(uniq);
+  h += `<div style="font-weight:800;margin-top:12px">自分で 丸つけ しよう</div>
+    <div class="grade"><button class="g-o" data-g="o"><b>○</b>ばっちり</button><button class="g-s" data-g="s"><b>△</b>形が<br>あやしい</button><button class="g-x" data-g="x"><b>×</b>書けな<br>かった</button></div></div>`;
+  const rev = document.getElementById("rev");
+  rev.innerHTML = h;
+  bindKanjiCards(rev, uniq);
+  rev.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+    const g = b.dataset.g;
+    record(it, g, g === "o");
+    next();
+  });
+  rev.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ====================== 手書きモード（練習の書き。テストの書きは testTegaki） ======================
+// 判定は judge.js（kanji4-tegaki と同じ。KanjiVG の書き順と くらべて 画数・書き順・形を見る）
+const PEN = 2.8;            // 書く線の太さ（kanji4-tegaki の 4.2 の 2/3）
+let W = null, pad = null;
+const jtimers = {};
+function showTegaki(it, tag) {
+  const chars = [...it.k];
+  W = { it, slots: chars.filter(isKanji).map(c => ({ c, strokes: [] })), sel: 0, done: false };
+  let slotsH = "", si = 0;
+  for (const c of chars) {
+    if (isKanji(c)) { slotsH += `<button class="slot" data-s="${si}" aria-label="${si + 1}字目"><div class="q">${si + 1}</div><svg viewBox="0 0 109 109"></svg></button>`; si++; }
+    else slotsH += `<span class="kana">${esc(c)}</span>`;
+  }
+  if (it.oku) slotsH += `<span class="okuri">（${esc(it.oku)}）</span>`;
+  const multi = W.slots.length > 1;
+  $app.innerHTML = topBar() + `<div class="card" id="qcard">${tag}
+    <div class="sent">${esc(it.pre)}<span class="box">${esc(it.yomi + it.oku)}</span>${esc(it.post)}</div>
+    <div class="sub">四角の ひらがなを 漢字で、下の マスに 指で 書こう。${it.oku ? "送りがなは 書かなくて いいよ。" : ""}${multi ? `漢字は ${W.slots.length}字。1字ずつ 書いてね。` : ""}</div>
+    <div class="slots">${slotsH}</div>
+    <div class="padwrap"><div class="padlbl" id="padlbl"></div>
+      <canvas class="pad" id="pad"></canvas>
+      <div class="cnt" id="cnt"></div>
+      <div class="padctl"><button class="btn g" id="undo">↩ 1画 もどす</button><button class="btn g" id="clr">🗑 ぜんぶ消す</button><button class="btn y" id="nextc">つぎの字 →</button></div>
+    </div>
+    <button class="btn big" id="go" disabled>はんてい する</button>
+    <button class="link" id="dk">わからない（答えを見る）</button></div><div id="rev"></div>`;
+  bindQuit();
+  if (!multi) document.getElementById("nextc").style.visibility = "hidden";
+  $app.querySelectorAll(".slot").forEach(b => b.onclick = () => { if (!W.done) { W.sel = +b.dataset.s; tgRefresh(); } });
+  document.getElementById("undo").onclick = () => { W.slots[W.sel].strokes.pop(); tgRefresh(); };
+  document.getElementById("clr").onclick = () => { W.slots[W.sel].strokes = []; tgRefresh(); };
+  document.getElementById("nextc").onclick = () => { W.sel = (W.sel + 1) % W.slots.length; tgRefresh(); };
+  document.getElementById("go").onclick = () => { W.done = true; tgReveal(W.slots.map(s => TEGAKI.judgeChar(s.c, s.strokes))); };
+  document.getElementById("dk").onclick = () => tgReveal(null);
+  setupPad();
+  tgRefresh();
+}
+function inkSVG(strokes, opt) {
+  opt = opt || {};
+  const bad = opt.bad || [], w = opt.w || PEN;
+  return strokes.map((s, i) => {
+    const col = bad.includes(i) ? "#d62020" : "#2b2b2b";
+    const line = s.length < 2 ? `<circle cx="${s[0][0]}" cy="${s[0][1]}" r="${(w / 2).toFixed(2)}" fill="${col}"/>`
+      : `<polyline points="${s.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const num = opt.num ? `<text x="${Math.max(3, s[0][0] - 5)}" y="${Math.max(9, s[0][1] - 2)}" font-size="8" font-family="sans-serif" font-weight="700" fill="${bad.includes(i) ? "#d62020" : "#9a8a76"}">${i + 1}</text>` : "";
+    return line + num;
+  }).join("");
+}
+function tgRefresh() {
+  const s = W.slots[W.sel];
+  $app.querySelectorAll(".slot").forEach((b, i) => {
+    b.classList.toggle("on", i === W.sel);
+    const st = W.slots[i].strokes;
+    b.querySelector(".q").classList.toggle("hidden", st.length > 0);
+    b.querySelector("svg").innerHTML = inkSVG(st, { w: 4 });
+  });
+  document.getElementById("padlbl").textContent = W.slots.length > 1 ? `✏️ ${W.sel + 1}字目を 書こう` : "✏️ ここに 書こう";
+  const empty = W.slots.findIndex(x => !x.strokes.length);
+  document.getElementById("cnt").textContent = s.strokes.length ? `${s.strokes.length}画 書いたよ${!W.done && empty >= 0 && W.slots.length > 1 ? `。${empty + 1}字目も 書いてね` : ""}` : "指で 1画ずつ 書いてね";
+  document.getElementById("undo").disabled = W.done || !s.strokes.length;
+  document.getElementById("clr").disabled = W.done || !s.strokes.length;
+  document.getElementById("nextc").disabled = W.done;
+  document.getElementById("pad").classList.toggle("done", W.done);
+  document.getElementById("go").disabled = W.done || W.slots.some(x => !x.strokes.length);
+  drawPad();
+}
+function setupPad() {
+  const cv = document.getElementById("pad");
+  pad = { cv, ctx: cv.getContext("2d"), cur: null };
+  const toXY = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 109, (e.clientY - r.top) / r.height * 109]; };
+  cv.addEventListener("pointerdown", e => { if (W.done) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); pad.cur = [toXY(e)]; drawPad(); });
+  cv.addEventListener("pointermove", e => {
+    if (!pad.cur) return; e.preventDefault();
+    const p = toXY(e), q = pad.cur[pad.cur.length - 1];
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.6) { pad.cur.push(p); drawPad(); }
+  });
+  const end = () => { if (!pad.cur) return; W.slots[W.sel].strokes.push(pad.cur); pad.cur = null; tgRefresh(); };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  window.onresize = drawPad;
+}
+function drawPad() {
+  if (!pad || !document.body.contains(pad.cv)) return;
+  const cv = pad.cv, r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const pw = Math.round(r.width * dpr), ph = Math.round(r.height * dpr);
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }  // 幅と高さの 両方を 見る（幅だけだと 300×150 のまま のびる 画面がある）
+  const ctx = pad.ctx, k = cv.width / 109;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.strokeStyle = "#efdcc4"; ctx.lineWidth = 0.6; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(54.5, 0); ctx.lineTo(54.5, 109); ctx.moveTo(0, 54.5); ctx.lineTo(109, 54.5); ctx.stroke(); ctx.setLineDash([]);
+  const all = W.slots[W.sel].strokes.concat(pad.cur ? [pad.cur] : []);
+  ctx.strokeStyle = "#1f1f1f"; ctx.fillStyle = "#1f1f1f"; ctx.lineWidth = PEN; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  all.forEach(s => {
+    if (s.length < 2) { ctx.beginPath(); ctx.arc(s[0][0], s[0][1], PEN / 2, 0, Math.PI * 2); ctx.fill(); return; }
+    ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]); s.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); ctx.stroke();
+  });
+}
+function tgJudgeHTML(results) {
+  const allOk = results.every(r => r && r.ok);
+  let h = `<div class="card"><div style="font-weight:800;color:var(--sub);font-size:13px">はんてい（参考）</div>
+    <div class="jsum ${allOk ? "o" : "s"}">${allOk ? "◎ よく書けたね！" : "△ の ところを 見なおそう"}</div>${allOk ? `<div class="sub" style="margin:-2px 0 6px">◎でも、下の ★注意を 見て、線の 長さ・つき出しを たしかめてね。</div>` : ""}`;
+  results.forEach((r, k) => {
+    const s = W.slots[k];
+    if (!r) { h += `<div class="jc">「${esc(s.c)}」は はんていできません</div>`; return; }
+    const badU = r.order.bad.map(b => b.i);
+    const msgs = r.order.bad.slice(0, 3).map(b => b.kind === "order" ? `${b.i + 1}画目に 書いた線は、ほんとうは ${b.j + 1}画目の線みたい。ほんとうの ${b.i + 1}画目は お手本の 赤い線だよ`
+      : b.kind === "dir" ? `${b.i + 1}画目の 向きが 反対みたい（赤い線の 書きはじめを 見てね）` : `${b.i + 1}画目の 場所か 形が ちがうみたい（赤い線）`);
+    if (r.order.bad.length > 3) msgs.push(`ほかにも ${r.order.bad.length - 3}か所`);
+    const li = (st, label, d) => `<li class="${st}"><b class="m">${st === "o" ? "○" : st === "s" ? "△" : "－"}</b><div>${label}${d ? `<span class="d">${d}</span>` : ""}</div></li>`;
+    h += `<div class="jc">${results.length > 1 ? `<div class="jhead">${k + 1}字目「${esc(s.c)}」</div>` : ""}
+      <div class="jrow"><div><div class="lbl">あなたの字（数字は 書いた順）</div><svg viewBox="0 0 109 109">${GRID}${inkSVG(s.strokes, { num: true, bad: r.count.ok ? badU : [] })}</svg></div>
+      <div><div class="lbl">お手本の書き順</div><svg viewBox="0 0 109 109" id="jv${k}"></svg><button class="btn g" style="width:100%;margin-top:6px;font-size:13px;padding:7px" data-replay="${k}">▶ もう一回 見る</button></div></div>
+      <ul class="jl">
+        ${li(r.count.ok ? "o" : "s", r.count.ok ? `画数：${r.count.ref}画 ばっちり` : `画数：あなたは ${r.count.user}画、正しくは ${r.count.ref}画`, r.count.ok ? "" : (r.count.user > r.count.ref ? "1画で 書く線を 分けて いないかな？" : "2画に 分ける線を つなげて いないかな？"))}
+        ${r.order.checked ? li(r.order.ok ? "o" : "s", r.order.ok ? "書き順：ばっちり" : "書き順・向き：見なおそう", msgs.join("<br>")) : li("n", "書き順：画数が ちがうので 見られないよ", "")}
+        ${li(r.shape.ok ? "o" : "s", r.shape.ok ? "形：だいたい 合っているよ" : "形：お手本と くらべて みよう", "")}
+      </ul></div>`;
+  });
+  return h + `<div class="warn">とめ・はね・はらい、線の 長さ、つき出すか どうかは 判定しません。答えと くらべて 自分で 見てね。</div>
+    <button class="btn g" id="rewrite" style="width:100%;margin-top:8px">✏️ 消して 書きなおす</button></div>`;
+}
+function tgReveal(results) {
+  const it = W.it;
+  document.getElementById("go").classList.add("hidden");
+  document.getElementById("dk").classList.add("hidden");
+  W.done = true; tgRefresh();
+  const uniq = [...new Set([...it.k].filter(isKanji))];
+  let h = results ? tgJudgeHTML(results)
+    : `<div class="card"><div style="font-weight:800">お手本の 書き順</div><div class="jrow">${W.slots.map((s, k) => `<div><div class="lbl">${W.slots.length > 1 ? `${k + 1}字目「${esc(s.c)}」` : `「${esc(s.c)}」`}</div><svg viewBox="0 0 109 109" id="jv${k}"></svg><button class="btn g" style="width:100%;margin-top:6px;font-size:13px;padding:7px" data-replay="${k}">▶ もう一回 見る</button></div>`).join("")}</div>
+      <button class="btn" id="rewrite" style="width:100%;margin-top:10px">✏️ 見ながら 書いてみる</button></div>`;
+  h += `<div class="card"><div class="answer"><div class="lbl">こたえ</div>
+    <div class="k">${[...it.k].map(c => isKanji(c) ? esc(c) : `<span class="ok2">${esc(c)}</span>`).join("")}<span class="ok2">${esc(it.oku)}</span></div>
+    <div class="sent" style="font-size:20px;margin:0">${esc(it.pre)}<u>${esc(it.k)}</u>${esc(it.oku)}${esc(it.post)}</div>${meanBtn(it)}</div>`;
+  if (WORD_NOTES[it.k]) h += `<div class="wn">💡 ${esc(WORD_NOTES[it.k])}</div>`;
+  if (it.oku) h += `<div class="wn">💡 送りがなは「${esc(it.oku)}」。ノートに 書くときは 送りがなまで 書こう</div>`;
+  h += `<div style="font-weight:800;margin-top:10px">ここに 気をつけて！（×に ならないために）</div>`;
+  h += kanjiCardsHTML(uniq);
+  h += `<div style="font-weight:800;margin-top:12px">自分で 丸つけ しよう</div>
+    <div class="grade"><button class="g-o" data-g="o"><b>○</b>ばっちり</button><button class="g-s" data-g="s"><b>△</b>形が<br>あやしい</button><button class="g-x" data-g="x"><b>×</b>書けな<br>かった</button></div></div>`;
+  const rev = document.getElementById("rev");
+  rev.innerHTML = h;
+  bindKanjiCards(rev, uniq);
+  W.slots.forEach((s, k) => playRef(k, results ? results[k] : null));
+  rev.querySelectorAll("[data-replay]").forEach(b => b.onclick = () => { const k = +b.dataset.replay; playRef(k, results ? results[k] : null); });
+  document.getElementById("rewrite").onclick = () => {
+    // 判定のあと＝消して書きなおす（下は消す）／わからない のあと＝お手本・答えを 残したまま 見ながら書く
+    W.slots.forEach(s => s.strokes = []); W.done = false; W.sel = 0; if (results) rev.innerHTML = "";
+    document.getElementById("go").classList.remove("hidden"); document.getElementById("dk").classList.remove("hidden");
+    tgRefresh(); document.getElementById("qcard").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  rev.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const g = b.dataset.g; record(it, g, g === "o"); next(); });
+  rev.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function playRef(k, r) {
+  const st = STROKES[W.slots[k].c] || [], svg = document.getElementById("jv" + k);
+  if (!svg) return;
+  const hl = r && r.count.ok ? r.order.bad.map(b => b.i) : [];
+  (jtimers[k] || []).forEach(clearTimeout); jtimers[k] = [];
+  svg.innerHTML = GRID + st.map(d => `<path d="${d}" fill="none" stroke="#eee6da" stroke-width="3.4" stroke-linecap="round"/>`).join("")
+    + st.map((d, i) => `<path class="an" d="${d}" fill="none" stroke="${hl.includes(i) ? "#e02424" : "#333"}" stroke-width="${hl.includes(i) ? 4.2 : 3.4}" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/>`).join("");
+  let t = 0;
+  [...svg.querySelectorAll("path.an")].forEach((p, i) => {
+    const L = p.getTotalLength(), dur = Math.max(300, L * 8);
+    p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+    jtimers[k].push(setTimeout(() => {
+      p.style.opacity = 1; p.style.transition = `stroke-dashoffset ${dur}ms linear`;
+      requestAnimationFrame(() => { p.style.strokeDashoffset = 0; });
+      const [x, y] = startPt(st[i]);
+      svg.insertAdjacentHTML("beforeend", `<text x="${Math.max(3, x - 5)}" y="${Math.max(8, y - 2)}" font-size="8" font-family="sans-serif" font-weight="700" fill="${hl.includes(i) ? "#d62020" : "#9a8a76"}">${i + 1}</text>`);
+    }, t));
+    t += dur + 200;
+  });
+}
+
+// ---- 字ごとのカード（画数・注意・書き順）：練習・テスト・じてんで使う ----
+function kanjiCardsHTML(chars, opt) {
+  opt = opt || {};
+  return chars.map((c, ci) => {
+    const N = NOTES[c], st = STROKES[c] || [];
+    let h = `<div class="kc">${opt.noHead ? "" : `<div class="hd"><div class="gl">${esc(c)}</div><div class="meta"><b>${st.length}画</b>${WEAK.includes(c) ? ` <span class="wk">⚠️ 要注意の字</span>` : ""}${NEW_KANJI.includes(c) ? "" : ` <span class="sub">（3年までに ならった字）</span>`}<br>${N ? "★をタップすると その画が 赤くなるよ" : ""}</div></div>`}
+      <div class="sv"><svg viewBox="0 0 109 109" id="sv${ci}"></svg><div class="ctl">
+      <button class="btn g" data-play="${ci}">▶ 書き順を見る</button>
+      <button class="btn g" data-all="${ci}">ぜんぶ表示</button></div></div>`;
+    if (N) h += `<ul class="pt">${N.p.map((p, pi) => `<li class="${p.s.length ? "tap" : ""}" data-c="${ci}" data-p="${pi}"><div>${esc(p.t)}${p.s.length ? ` <span class="s">（${p.s.join("・")}画目）</span>` : ""}</div></li>`).join("")}</ul>`;
+    else h += `<div class="nonote">前の学年までに ならった字。形を 見て たしかめよう。</div>`;
+    return h + `</div>`;
+  }).join("");
+}
+function bindKanjiCards(root, chars) {
+  chars.forEach((c, ci) => drawStatic(ci, c, []));
+  root.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { const ci = +b.dataset.play; const c = chars[ci]; animate(ci, c, NOTES[c] ? NOTES[c].p.flatMap(p => p.s) : []); });
+  root.querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const ci = +b.dataset.all; root.querySelectorAll(`li[data-c="${ci}"]`).forEach(x => x.classList.remove("sel")); drawStatic(ci, chars[ci], []); });
+  root.querySelectorAll("li.tap").forEach(li => li.onclick = () => {
+    const ci = +li.dataset.c, c = chars[ci];
+    root.querySelectorAll(`li[data-c="${ci}"]`).forEach(x => x.classList.toggle("sel", x === li));
+    drawStatic(ci, c, NOTES[c].p[+li.dataset.p].s, true);
+  });
+}
+
+// ---- 書き順の描画 ----
+const GRID = `<rect x="1" y="1" width="107" height="107" fill="none" stroke="#e3c9a8" stroke-width="1"/><line x1="54.5" y1="1" x2="54.5" y2="108" stroke="#efdcc4" stroke-dasharray="3 3"/><line x1="1" y1="54.5" x2="108" y2="54.5" stroke="#efdcc4" stroke-dasharray="3 3"/>`;
+function startPt(d) { const m = d.match(/M\s*([\d.]+)[ ,]([\d.]+)/); return m ? [+m[1], +m[2]] : [0, 0]; }
+function numLabels(st, hl) {
+  return st.map((d, i) => { const [x, y] = startPt(d); return `<text x="${Math.max(3, x - 5)}" y="${Math.max(8, y - 2)}" font-size="8" font-family="sans-serif" fill="${hl.includes(i + 1) ? "#d62020" : "#9a8a76"}" font-weight="700">${i + 1}</text>`; }).join("");
+}
+function drawStatic(ci, c, hl, only) {
+  const st = STROKES[c] || [], svg = document.getElementById("sv" + ci);
+  if (!svg) return;
+  svg.innerHTML = GRID + st.map((d, i) => `<path d="${d}" fill="none" stroke="${hl.includes(i + 1) ? "#e02424" : (only ? "#b9b2a8" : "#333")}" stroke-width="${hl.includes(i + 1) ? 4.2 : 3.4}" stroke-linecap="round" stroke-linejoin="round"/>`).join("") + numLabels(st, hl);
+}
+const timers = {};
+function animate(ci, c, hl) {
+  const st = STROKES[c] || [], svg = document.getElementById("sv" + ci);
+  (timers[ci] || []).forEach(clearTimeout); timers[ci] = [];
+  svg.innerHTML = GRID + st.map(d => `<path d="${d}" fill="none" stroke="#eee6da" stroke-width="3.4" stroke-linecap="round"/>`).join("")
+    + st.map((d, i) => `<path class="an" d="${d}" fill="none" stroke="${hl.includes(i + 1) ? "#e02424" : "#333"}" stroke-width="${hl.includes(i + 1) ? 4.2 : 3.4}" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/>`).join("");
+  const paths = [...svg.querySelectorAll("path.an")];
+  let t = 0;
+  paths.forEach((p, i) => {
+    const L = p.getTotalLength();
+    p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+    const dur = Math.max(350, L * 9);
+    timers[ci].push(setTimeout(() => {
+      p.style.opacity = 1;
+      p.style.transition = `stroke-dashoffset ${dur}ms linear`;
+      requestAnimationFrame(() => { p.style.strokeDashoffset = 0; });
+      const [x, y] = startPt(st[i]);
+      svg.insertAdjacentHTML("beforeend", `<text x="${Math.max(3, x - 5)}" y="${Math.max(8, y - 2)}" font-size="8" font-family="sans-serif" fill="${hl.includes(i + 1) ? "#d62020" : "#9a8a76"}" font-weight="700">${i + 1}</text>`);
+    }, t));
+    t += dur + 220;
+  });
+}
+
+// ---- 結果 ----
+function result() {
+  QLOG.done(logRec());
+  const pct = Math.round(S.ok / S.firstTotal * 100);
+  const msg = pct === 100 ? "パーフェクト！🎉" : pct >= 80 ? "よくできました！" : pct >= 50 ? "あと少し！" : "まちがえた所を もう一回 やろう";
+  const nextTip = S.mode === "r" && pct === 100 && S.nos ? `<div class="tip" style="margin-top:10px">読みが ぜんぶ ○！ つぎは <b>書き</b> に チャレンジしよう ✏️</div>` : "";
+  const uniqMiss = [...new Map(S.miss.map(x => [x.id, x])).values()];
+  $app.innerHTML = `<div class="card center"><div class="sub">${esc(S.title)}（${S.mode === "w" ? "書き" : "読み"}）</div>
+    <div class="score">${S.ok} / ${S.firstTotal}</div><div style="font-size:20px;font-weight:800">${msg}</div>${nextTip}
+    ${uniqMiss.length ? `<div style="font-weight:800;margin-top:14px;text-align:left">まちがえた（${S.mode === "w" ? "△×" : "×"}）問題</div><ul class="mlist">${uniqMiss.map(x => `<li data-mean="${esc(x.id)}"><i class="mi">📘</i>${esc(x.k)}${esc(x.oku)}<span>${esc(x.yomi + x.oku)}</span></li>`).join("")}</ul>` : ""}
+    <div class="row2" style="margin-top:12px">
+      ${uniqMiss.length ? `<button class="btn ${S.mode === "w" ? "" : "y"}" id="again">まちがえたのを<br>もう一回</button>` : ""}
+      ${S.mode === "r" && S.nos ? `<button class="btn" id="toW">書きへ すすむ</button>` : ""}
+      <button class="btn g" id="home">ホームへ</button></div>
+    ${S.from === "nb" ? `<button class="link" id="toNb2">📒 まちがいノートへ もどる</button>` : ""}</div>`;
+  document.getElementById("home").onclick = home;
+  const nb2 = document.getElementById("toNb2"); if (nb2) nb2.onclick = () => notebook();
+  const a = document.getElementById("again");
+  if (a) a.onclick = () => { const mode = S.mode; const list = uniqMiss; S = { mode, title: "まちがえた問題", q: list.map(it => ({ it })), i: 0, ok: 0, answered: 0, firstTotal: list.length, miss: [], t0: Date.now() }; mode === "w" ? prep() : show(); };
+  const tw = document.getElementById("toW");
+  if (tw) tw.onclick = () => start("w", S.nos);
+}
+
+// ---- 記録のリセットは 先生だけ（kanji4-529 と同じ）。画面には ボタンを出さない ----
+// 先生用リンク（?id=xxxx&reset=q8m3t。IDなしの端末は ?reset=q8m3t）を その子の スマホで 開いたときだけ 消せる。
+(() => {
+  const p = new URLSearchParams(location.search);
+  if (p.get("reset") !== "q8m3t") return;
+  p.delete("reset"); history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);  // 読みこみ直しで もう一回 出ないように
+  if (confirm(`【先生用】${ID ? "ID " + ID + " の " : ""}記録（練習の 進み具合・まちがいノート・テストの きろく）を この端末から 消します。よろしいですか？`)) {
+    ALL.d = { r: {}, w: {}, test: me().test, nb: {}, tests: [] }; save();
+    QLOG.mark("リセット（先生）");
+    alert("消しました");
+  }
+})();
+QLOG.open();
+home();
+})();
+</script>
+</body>
+</html>
