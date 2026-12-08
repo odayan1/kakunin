@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>確率マスター（入試 大問2・3）｜KATE APP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+// スマホの Chrome で「PC版サイト」がオンだと、幅 980px あつかいになって字が小さく見える（CHECKLIST P-13）→ 画面の幅に倍率を合わせる
+(function () {
+  function fit() {
+    var d = document.documentElement, sw = screen.width, z = 1;
+    d.style.zoom = "";
+    if (sw && sw < 760 && innerWidth > sw * 1.3) z = innerWidth / sw;
+    d.style.zoom = z === 1 ? "" : z.toFixed(3);
+    window.APPZ = z;
+  }
+  fit(); addEventListener("resize", fit);
+})();
+</script>
+<style>
+:root{--mizu:#2fbdea;--midori:#8dc63f;--ki:#f7d000;--ink:#1d2b36;--sub:#5b6b78;--line:#d5dde3;--ng:#d9534f;--ok:#3c9a2e;--bg:#f4f8fb;--ao:#2b6fd0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--mizu);display:flex;align-items:center;gap:8px;padding:8px 12px}
+.logo{background:var(--mizu);color:#fff;font-weight:800;border-radius:6px;padding:2px 8px;font-size:13px;white-space:nowrap;flex:none}
+.logo span{color:var(--ki)}
+header .ttl{flex:1;min-width:0}
+header .ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .ttl small{color:var(--sub);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.homebtn{border:2px solid var(--mizu);background:#fff;color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:bold;cursor:pointer;flex:none}
+main{max-width:720px;margin:0 auto;padding:12px 12px 24px}
+main.withbub{padding-bottom:300px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+h2{font-size:18px;margin:4px 0 8px;border-left:6px solid var(--mizu);padding-left:8px}
+h3{font-size:16px;margin:12px 0 6px}
+.small{font-size:13px;color:var(--sub)}
+.road{font-size:13px;background:#f7fafc;border:1px dashed #9fb0bd;border-radius:8px;padding:6px 8px;margin-top:8px;line-height:1.7}
+.road b{color:var(--ink)}
+.setrow{display:flex;gap:6px;align-items:stretch;margin:0 0 8px}
+.setbtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);border-left:7px solid var(--mizu);background:#fff;border-radius:8px;padding:10px;cursor:pointer;font-size:15px;color:var(--ink)}
+.setbtn.s2,.setbtn.s3{border-left-color:var(--ao)}
+.setbtn.s4,.setbtn.s5{border-left-color:var(--midori)}
+.setbtn.omake{border-left-color:#b9c4cc}
+.setbtn.mix{border-left-color:var(--ki)}
+.setbtn .st{flex:1;min-width:0}.setbtn .st b{display:block}.setbtn .st small{display:block;color:var(--sub);font-size:12px}
+.setbtn .sc{flex:none;font-size:12px;color:var(--sub);text-align:right;max-width:76px}
+.setbtn .sc.done{color:var(--ok);font-weight:bold}
+.setbtn .sc .mid{color:#a0522d;font-weight:normal}
+.ptbtn{flex:none;width:82px;border:2px solid var(--mizu);background:#eef9fd;color:var(--ink);border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;line-height:1.35;padding:4px}
+.ptbtn small{display:block;font-weight:normal;color:var(--ok);font-size:11px}
+.labbtn{display:block;width:100%;border:2px dashed var(--midori);background:#f6fbef;border-radius:8px;padding:10px;margin:0 0 10px;font-size:15px;cursor:pointer;color:var(--ink);text-align:left}
+.introbtn{display:block;width:100%;border:2px solid var(--mizu);background:#fff;border-radius:8px;padding:9px;margin:0 0 12px;font-size:15px;font-weight:bold;cursor:pointer;color:var(--ink);text-align:left}
+.tag{display:inline-block;font-size:12px;font-weight:bold;padding:1px 8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.tag.nashi{background:#eef7e2;border:1px solid var(--midori)}.tag.ari{background:#fde9e8;border:1px solid #e3908d}.tag.dice{background:#e8f0fd;border:1px solid #8fb0e8}
+.hint{background:#fffbe0;border:1px solid #eadb7a;border-radius:8px;padding:8px 10px;font-size:14px;margin:0 0 10px}
+.prog{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.prog i{width:14px;height:14px;border-radius:3px;background:#dde5eb;display:inline-block}
+.prog i.ok{background:var(--ok)}.prog i.ng{background:var(--ng)}.prog i.now{outline:2px solid var(--mizu);outline-offset:1px}
+.qno{font-weight:bold;color:var(--sub);font-size:14px}
+.qtext{font-size:17px;margin:6px 0 10px}
+.src{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+.pre{display:block;font-size:14px;color:var(--sub);background:#f7fafc;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:6px}
+.ansrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.zrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:6px 0}
+.zrow .zl{font-size:15px;min-width:9.5em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.frac .bar{width:84px;height:3px;background:var(--ink)}
+input.num{width:84px;height:44px;font-size:22px;text-align:center;border:2px solid #9fb0bd;border-radius:6px;font-family:inherit}
+input.num:focus{outline:none;border-color:var(--mizu)}
+.lbl{font-size:18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.seg button.sel{border-color:var(--mizu);background:#e9f8fd;font-weight:bold}
+.seg button:disabled{opacity:.45;cursor:default}
+.seg button.sel:disabled{opacity:1}
+.clsq .small{margin-top:6px}
+.opts button{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit;margin:0 0 6px;line-height:1.5}
+.opts button.sel{border-color:var(--mizu);background:#e9f8fd;font-weight:bold}
+.opts button:disabled{cursor:default}
+.pickfb{font-size:14px;margin:2px 0 10px;padding:6px 10px;border-radius:6px}.pickfb.ok{background:#eaf7e6;border:1px solid var(--ok)}.pickfb.ng{background:#fdeceb;border:1px solid var(--ng)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:none;border-radius:8px;padding:12px 16px;font-size:16px;font-weight:bold;cursor:pointer;color:#fff;background:var(--mizu);font-family:inherit}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{padding:8px 12px;font-size:14px}
+.btn.go{background:var(--midori)}
+.btn.pt{background:#eef9fd;color:var(--ink);border:2px solid var(--mizu)}
+.btn:disabled{opacity:.45;cursor:default}
+.linkrow{display:flex;gap:4px 14px;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:#1b6f91;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px 2px 2px;font-family:inherit}
+.fb{border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.fb.ok{background:#eaf7e6;border:2px solid var(--ok)}.fb.ng{background:#fdeceb;border:2px solid var(--ng)}.fb.osii{background:#fff6cc;border:2px solid #d9b800}
+.fb b.big{font-size:18px}
+.expl{background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;font-size:15px}
+.expl .ln{padding:3px 0;border-bottom:1px dotted #e1e7ec}
+.expl .ln .m{font-size:17px;margin-right:8px}.expl .ln .note{color:#a0522d;font-size:13px}
+.expl .ans{font-weight:bold;margin-top:6px;font-size:17px}
+details summary{cursor:pointer;color:#1b6f91;font-size:14px}
+.result-big{font-size:28px;font-weight:bold;text-align:center;margin:8px 0}
+.mlist .mi{border-top:1px solid var(--line);padding:8px 0}
+.ptlist button{display:block;width:100%;text-align:left;border:2px solid var(--mizu);background:#eef9fd;border-radius:8px;padding:10px;margin:0 0 8px;font-size:15px;font-weight:bold;cursor:pointer;color:var(--ink);font-family:inherit}
+.ptlist button small{display:block;font-weight:normal;color:var(--sub);font-size:12.5px}
+.ptlist button .sn{color:var(--ok);font-size:12px;font-weight:normal}
+/* 表 */
+.tablewrap{overflow-x:auto;margin:6px 0}
+table.pt{border-collapse:collapse;font-size:13px}
+table.pt th,table.pt td{border:1px solid #9fb0bd;width:42px;height:36px;text-align:center;padding:0}
+table.pt th{background:#eef3f6;font-weight:bold;font-size:12.5px}
+table.pt th.corner{background:#fff;font-size:10px;color:var(--sub);line-height:1.1}
+table.pt td.x{background:#c9d2d9;color:#7b8a96}
+table.pt td.gr{background:#dfe5ea}
+table.pt td.c{cursor:pointer;background:#fff;color:#8796a2;font-size:12px}
+table.pt td.c.mk{background:#ffe9a8;color:var(--ink);font-size:18px;font-weight:bold}
+table.pt td.okc{background:#d9f0cf;color:var(--ok);font-size:17px;font-weight:bold}
+table.pt td.miss{background:#fff;color:#e08a00;font-size:17px;font-weight:bold;outline:2px dashed #e08a00;outline-offset:-4px}
+table.pt td.bad{background:#fde3e0;color:var(--ng);font-size:15px;font-weight:bold}
+table.pt td.ans{background:#eaf7e6;color:var(--ok);font-size:17px;font-weight:bold}
+table.pt.lb td.c.mk,table.pt.lb td.okc,table.pt.lb td.miss,table.pt.lb td.ans,table.pt.lb td.bad{font-size:14px}
+.tblinfo{font-size:14px;margin:4px 0}
+.tblmsg{font-size:14px;color:#a0522d;min-height:1.2em}
+.legend{font-size:12.5px;color:var(--sub);margin:4px 0}
+.legend b.g{color:var(--ok)}.legend b.o{color:#e08a00}.legend b.r{color:var(--ng)}
+/* 樹形図 */
+.treewrap{overflow-x:auto;margin:6px 0}
+svg.tree{display:block;max-width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg.tree text{font-family:inherit;font-size:15px;fill:var(--ink)}
+svg.tree text.hd{font-size:11.5px;fill:var(--sub)}
+svg.tree .ed{stroke:#6e7f8c;stroke-width:1.6;pointer-events:none}
+svg.tree .ed.eg{stroke:var(--ok);stroke-width:3.2}
+svg.tree .nd rect.bx{fill:#fff;stroke:none}
+svg.tree .nd rect.hit2{fill:transparent;stroke:none}
+svg.tree .nd.lfn{pointer-events:none}
+svg.tree .nd.grow{cursor:pointer}
+svg.tree .nd.grow rect.bx{fill:#eef9fd;stroke:var(--mizu);stroke-width:2;stroke-dasharray:4 2}
+svg.tree .th{opacity:0;pointer-events:none}
+svg.tree .trv{opacity:0}
+svg.tree .trv.on{opacity:1;transition:opacity .2s}
+svg.tree .lf rect.hit{fill:transparent;stroke:none}
+svg.tree .lf text,svg.tree .nd text{pointer-events:none}
+svg.tree .lf.tap{cursor:pointer}
+svg.tree .lf text.lt{fill:#52616d;font-size:14px}
+svg.tree .lf text.mkt{font-weight:bold;font-size:16px;fill:#9a6a00}
+svg.tree .lf.mk rect.hit{fill:#ffe9a8}
+svg.tree .lf.xx rect.hit{fill:#fde3e0}
+svg.tree .lf.xx text.mkt{fill:var(--ng)}
+svg.tree .lf.gd rect.hit{fill:#fff3b0}
+svg.tree .lf.okc rect.hit{fill:#d9f0cf}
+svg.tree .lf.okc text.mkt{fill:var(--ok)}
+svg.tree .lf.miss rect.hit{fill:#fff;stroke:#e08a00;stroke-width:2;stroke-dasharray:4 3}
+svg.tree .lf.miss text.mkt{fill:#e08a00}
+svg.tree .lf.bad rect.hit{fill:#fde3e0}
+svg.tree .lf.bad text.mkt{fill:var(--ng)}
+svg.tree .lf.ans rect.hit{fill:#eaf7e6}
+svg.tree .lf.ans text.mkt{fill:var(--ok)}
+svg.tree .lf.dd text.lt{fill:#a5b1ba;text-decoration:line-through}
+svg.tree .lf.dd text.mkt{fill:var(--ng)}
+svg.tree .lf.thl rect.hit{stroke:#f08c00;stroke-width:3;animation:blink2 1.2s ease-in-out infinite}
+@keyframes blink2{50%{stroke-opacity:.25}}
+svg.sim{display:block;max-width:100%;height:auto}
+/* チュートリアル */
+.tclose{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;gap:8px}
+.tclose .tt{font-weight:bold;color:#1b6f91;font-size:15px;min-width:0}
+.tprob{font-size:15.5px}
+.kw{border-bottom:2px solid transparent}
+.kwon .kw{background:#fff3a6;border-bottom-color:#e0b800;font-weight:bold}
+.stage{min-height:40px}
+table.tt td{font-size:18px;font-weight:bold}
+table.tt td.ct{color:var(--mizu)}
+table.tt td.gd{background:#fff3b0;color:#9a6a00}
+table.tt td.cp{background:#dbe8fb;color:var(--ao)}
+table.tt td.lab{font-size:13px;color:#7b8a96;font-weight:normal}
+table.tt.lb td.gd,table.tt.lb td.cp{font-size:15px}
+table.tt td.hl,table.tt th.hl{box-shadow:inset 0 0 0 3px #f08c00;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{box-shadow:inset 0 0 0 3px rgba(240,140,0,.25)}}
+.rv{opacity:0;transform:scale(.4)}
+.rv.on{opacity:1;transform:none;transition:opacity .15s,transform .15s}
+.tcount{font-weight:bold;font-size:15px;margin-top:4px;min-height:1.4em}
+.swap{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.slot{border:2px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:112px;background:#fff}
+.slot .role{font-size:13px;color:var(--sub);font-weight:bold}
+.slot .nm{font-size:20px;font-weight:bold;display:inline-block}
+.slot .nm.mv{transition:transform .8s ease-in-out}
+.swarrow{font-size:22px;color:var(--sub)}
+.swmsg{text-align:center;font-size:15px;min-height:1.5em}
+.words{border-collapse:collapse;font-size:13px;width:100%}
+.words th,.words td{border:1px solid #9fb0bd;padding:5px 6px;text-align:left;vertical-align:top}
+.words th{background:#eef3f6;white-space:nowrap}
+.calc .cl{font-size:15px;padding:3px 8px;border-radius:6px;margin:2px 0}
+.calc .cl.now{background:#fff6c7}
+.calc .empty{font-size:12.5px;color:#9ab}
+.tans{margin-top:6px;padding:7px 10px;border-radius:8px;background:#eef9e2;border:2px solid var(--midori);font-weight:bold;font-size:15px}
+.fade{opacity:.4;transition:opacity .3s}
+.spot{position:relative;animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 3px rgba(247,208,0,.95)}50%{box-shadow:0 0 0 6px rgba(247,208,0,.5)}}
+#bub{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:0 8px 8px}
+#bub.hidden{display:none}
+#bub .in{max-width:720px;margin:0 auto;background:#1c3a47;color:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 -2px 14px rgba(0,0,0,.25)}
+.btop{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.who{font-size:11.5px;font-weight:800;color:var(--ki);white-space:nowrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.dots i{width:8px;height:8px;border-radius:50%;background:#4f6b77;display:block}
+.dots i.on{background:var(--ki)}.dots i.past{background:#9fd4e6}
+.cnt{font-size:11.5px;color:#bcd;white-space:nowrap}
+#bText{font-size:14.5px;line-height:1.65}
+#bText b{color:#ffe35c}
+#bQuiz{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#bQuiz:empty{display:none}
+#bQuiz button{flex:1;min-width:76px;border:2px solid #9fd4e6;background:#fff;color:var(--ink);border-radius:8px;padding:7px 6px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+#bQuiz button.ok{background:#e4f6cf;border-color:var(--midori)}
+#bQuiz button.ng{background:#fde3e0;border-color:var(--ng);opacity:.75}
+#bQuiz button.act{font-size:13.5px;background:#eaf7fc}
+#bFb{font-size:13.5px;margin-top:6px;padding:6px 9px;border-radius:8px;background:#28505f}
+#bFb:empty{display:none}
+.bctl{display:flex;gap:6px;margin-top:8px}
+.bctl button{border:none;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+#bBack{background:#3c5a66;color:#fff;flex:1}
+#bNext{background:var(--ki);color:#1c3a47;flex:1.6}
+.bctl button:disabled{opacity:.4;cursor:default}
+/* 教材 */
+.readout{font-size:16px;background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+table.mtm{border-collapse:collapse;font-size:13px;margin:8px 0;width:100%}
+table.mtm th,table.mtm td{border:1px solid #9fb0bd;padding:5px 6px;text-align:left;vertical-align:top}
+table.mtm th{background:#eef3f6}
+.mt{font-family:"Times New Roman","Noto Serif JP",serif;white-space:nowrap}
+.mf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.2;font-size:.92em}
+.mf>span{padding:0 3px}.mf .mfb{border-top:1.5px solid currentColor}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:16px}
+@media(max-width:420px){.zrow .zl{font-size:14px}input.num{width:72px}.frac .bar{width:72px}table.pt th,table.pt td{width:38px;height:34px}.slot{min-width:96px}.zrow .zl{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KATE <span>APP</span></div>
+  <div class="ttl"><b>確率マスター</b><small>入試 大問2・3｜2つなら表・3つ以上なら樹形図</small></div>
+  <button class="homebtn" id="homeBtn" type="button">🏠 ホーム</button>
+</header>
+<main id="app"></main>
+<div id="bub" class="hidden">
+  <div class="in">
+    <div class="btop"><span class="who">👨‍🏫 先生</span><div class="dots" id="bDots"></div><span class="cnt" id="bCnt"></span></div>
+    <div id="bText"></div>
+    <div id="bQuiz"></div>
+    <div id="bFb"></div>
+    <div class="bctl"><button id="bBack" type="button">◀ もどる</button><button id="bNext" type="button">つぎへ ▶</button></div>
+  </div>
+</div>
+<footer>Step5 は山梨県公立高校入試（2023〜2026年度）の原題の形で、数字や色を変えて出しています。おまけは教達検の原題の形です。ほかの問題は入試の形を参考に作った問題です。</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const app=$('app');
+
+/* ---------- 数・分数 ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1}
+function fr(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
+function feq(a,b){return a[0]*b[1]===b[0]*a[1]}
+function ftex(f){f=fr(f[0],f[1]);return f[1]===1?String(f[0]):'\\dfrac{'+f[0]+'}{'+f[1]+'}'}
+function dfr(n,d){return '\\dfrac{'+n+'}{'+d+'}'}
+const M=t=>'\\('+t+'\\)';
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fact(n){let f=1;for(let i=2;i<=n;i++)f*=i;return f}
+function nPk(n,k){let f=1;for(let i=0;i<k;i++)f*=n-i;return f}
+const nCk=(n,k)=>nPk(n,k)/fact(k);
+
+/* ---------- 式の表示（KaTeX。読みこめないときは、かんたんな表示） ---------- */
+function texHtml(s){
+  let i=0,h='';
+  function grp(){if(s[i]!=='{')return esc(s[i++]);let d=0;const st=++i;for(;i<s.length;i++){if(s[i]==='{')d++;else if(s[i]==='}'){if(d===0)break;d--}}const inner=s.slice(st,i);i++;return texHtml(inner)}
+  while(i<s.length){
+    const c=s[i];
+    if(c==='\\'){const mm=s.slice(i).match(/^\\([a-zA-Z]+|.)/);const cmd=mm[1];i+=mm[0].length;
+      if(cmd==='frac'||cmd==='dfrac'){const a=grp(),b=grp();h+='<span class="mf"><span>'+a+'</span><span class="mfb">'+b+'</span></span>'}
+      else if(cmd==='times')h+=' × ';else if(cmd==='div')h+=' ÷ ';else if(cmd==='text'){if(s[i]==='{'){const e=s.indexOf('}',i);h+=esc(s.slice(i+1,e));i=e+1}}
+      continue}
+    if(c==='{'){h+=grp();continue}
+    i++;h+=(c==='='?' = ':c==='-'?' − ':c==='+'?' + ':esc(c));
+  }
+  return h;
+}
+function typeset(el){
+  el=el||app;
+  try{
+    if(window.renderMathInElement){renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});return}
+    // 予備の表示：文字の部分だけを置きかえる（ボタンの動きを消さない）
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let t;
+    while((t=w.nextNode()))if(t.nodeValue.indexOf('\\(')>=0)ns.push(t);
+    for(const n of ns){
+      const sp=document.createElement('span');
+      sp.innerHTML=esc(n.nodeValue).replace(/\\\(([\s\S]+?)\\\)/g,(m0,x)=>'<span class="mt">'+texHtml(x.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"'))+'</span>');
+      n.parentNode.replaceChild(sp,n);
+    }
+  }catch(e){}
+}
+
+/* ---------- もの（人・カード・球・くじ・さいころ・立方体） ---------- */
+function gPeople(n){const it='ABCDEF'.slice(0,n).split('');return {type:'people',items:it,desc:n<=4?it.join(', ')+' の'+n+'人':'A〜'+it[n-1]+' の'+n+'人'}}
+function gCards(n){const it=[];for(let i=1;i<=n;i++)it.push(String(i));return {type:'cards',items:it,desc:n<=4?it.join(', ')+' のカード'+n+'枚':'1〜'+n+' のカード'+n+'枚'}}
+function gBalls(cols){const it=[];for(const [c,k] of cols){if(k===1)it.push(c);else for(let i=1;i<=k;i++)it.push(c+i)}return {type:'balls',items:it,cols:cols,desc:cols.map(x=>x[0]+'球'+x[1]+'個').join('・')}}
+function gLots(a,h){const it=[];for(let i=1;i<=a;i++)it.push(a===1?'あ':'あ'+i);for(let i=1;i<=h;i++)it.push(h===1?'は':'は'+i);return {type:'lots',items:it,a:a,h:h,desc:'当たり'+a+'本・はずれ'+h+'本の'+(a+h)+'本のくじ'}}
+function gDice(){return {type:'dice',items:['1','2','3','4','5','6'],desc:'大小2つのさいころ'}}
+function gCube(cols){
+  const it=[];for(const [c,k] of cols){if(k===1)it.push(c);else for(let i=1;i<=k;i++)it.push(c+i)}
+  const desc=cols.length===2?'6つの面のうち、'+cols[0][1]+'つが'+cols[0][0]+'・'+cols[1][1]+'つが'+cols[1][0]+'の立方体':'6つの面のうち，'+cols.map(x=>x[1]+'つが'+x[0]+'色の面').join('，')+'の立方体';
+  return {type:'cube',items:it,cols:cols,desc:desc};
+}
+function ballCols(n){
+  const m=rint(2,Math.min(3,n));const cs=['赤','白','青'].slice(0,m);const k=cs.map(()=>1);
+  for(let r=n-m;r>0;r--)k[rint(0,m-1)]++;
+  return cs.map((c,i)=>[c,k[i]]);
+}
+function makeG(t,n){
+  if(t==='people')return gPeople(n);
+  if(t==='cards')return gCards(n);
+  if(t==='lots'){const a=rint(1,Math.max(1,Math.min(3,n-2)));return gLots(a,n-a)}
+  if(t==='balls')return gBalls(ballCols(n));
+  return gDice();
+}
+const col=l=>l.replace(/\d+$/,'');
+const num=l=>parseInt(l,10);
+const at=l=>col(l)==='あ';
+
+const R_NASHI=['そうじ当番を2人','代表を2人','図書委員を2人','係を2人'];
+const R_ARI=[['委員長','副委員長'],['班長','副班長'],['リレーの1番走者','2番走者'],['部長','副部長']];
+
+/* 場面の文・数え方の理由・表のたてよこ（kind：なし＝右上半分／あり＝対角線以外／さいころ＝全部（また出る）） */
+function scene(g,kind,role){
+  const t=g.type;
+  if(t==='people'){
+    if(kind==='なし')return {t:g.desc+'から、'+role+'選ぶ。',tw:'選び方',why:'同じ係を2人選ぶ → 2人を入れかえても同じ → 順番なし（表の右上半分）',axis:'たて・よこ＝選ぶ2人'};
+    return {t:g.desc+'から、'+role[0]+'と'+role[1]+'を1人ずつ選ぶ。',tw:'選び方',why:'役がちがう（'+role[0]+'と'+role[1]+'）→ 入れかえると意味が変わる → 順番あり。同じ人は2回選べない（対角線以外）',axis:'たて＝'+role[0]+'、よこ＝'+role[1]};
+  }
+  if(t==='cards'){
+    if(kind==='なし')return {t:g.desc+'から、同時に2枚ひく。',tw:'ひき方',why:'「同時に」ひく → 2枚を入れかえても同じ → 順番なし（表の右上半分）',axis:'たて・よこ＝ひく2枚'};
+    return {t:g.desc+'から1枚ずつ続けて2枚ひき、1枚目を十の位、2枚目を一の位にして2けたの整数をつくる。',tw:'2けたの整数のつくり方',why:'1枚目が十の位、2枚目が一の位（12 と 21 はちがう数）→ 順番あり。同じカードは2回ひけない（対角線以外）',axis:'たて＝十の位（1枚目）、よこ＝一の位（2枚目）'};
+  }
+  if(t==='balls'){
+    if(kind==='なし')return {t:g.desc+'が入った袋から、同時に2個取り出す。',tw:'取り出し方',why:'「同時に」取り出す → 2個を入れかえても同じ → 順番なし（表の右上半分）',axis:'たて・よこ＝取り出す2個'};
+    return {t:g.desc+'が入った袋から1個取り出し、もどさずに続けてもう1個取り出す。',tw:'取り出し方',why:'1個目と2個目が決まっている → 順番あり。もどさない（対角線以外）',axis:'たて＝1個目、よこ＝2個目'};
+  }
+  if(t==='lots'){
+    if(kind==='なし')return {t:g.desc+'から、同時に2本ひく。',tw:'ひき方',why:'「同時に」ひく → 2本を入れかえても同じ → 順番なし（表の右上半分）',axis:'たて・よこ＝ひく2本'};
+    if(kind==='さいころ')return {t:g.desc+'がある。Aさんが1本ひいて、<b>くじをもどしてから</b>、Bさんが1本ひく。',tw:'ひき方',why:'Aさん → Bさんの順（順番あり）。もどすので同じくじがまた出る → 表の全部',axis:'たて＝Aさんのくじ、よこ＝Bさんのくじ'};
+    return {t:g.desc+'がある。Aさんが1本ひいて、<b>くじをもどさずに</b>、続けてBさんが1本ひく。',tw:'ひき方',why:'Aさん → Bさんの順（順番あり）。もどさないので同じくじは2回出ない → 対角線以外',axis:'たて＝Aさんのくじ、よこ＝Bさんのくじ'};
+  }
+  if(t==='cube')return {t:g.desc+'を2つ投げる（1つ目・2つ目と区別する）。',tw:'面の出方',why:'1つ目と2つ目を区別する（順番あり）。同じ面がまた出る → 表の全部',axis:'たて＝1つ目、よこ＝2つ目'};
+  return {t:'大小2つのさいころを同時に1回投げる。',tw:'目の出方',why:'大小の区別がある＋同じ目（1と1 など）も出る → 表の全部（6×6）',axis:'たて＝大きいさいころ、よこ＝小さいさいころ'};
+}
+
+/* 条件（あてはまる組）。なしは a,b の順番に関係ない形。ありは a＝1つ目、b＝2つ目。neg＝「ない・少なくとも」の形（1 からひくと早い）。lab＝表のマスに書くもの */
+const tv=(a,b)=>num(a)*10+num(b);
+const cSelA={q:'Aさんが選ばれる',f:(a,b)=>a==='A'||b==='A',comp:'Aさんが選ばれない'};
+const cNotA={q:'Aさんが選ばれない',f:(a,b)=>a!=='A'&&b!=='A',comp:'Aさんが選ばれる',neg:1};
+const cNoAB={q:'AさんもBさんも選ばれない',f:(a,b)=>'AB'.indexOf(a)<0&&'AB'.indexOf(b)<0,comp:'AさんかBさんが選ばれる',neg:1};
+const cAr0=r=>({q:'Aさんが'+r[0]+'になる',f:(a,b)=>a==='A'});
+const cAany=r=>({q:'Aさんが'+r[0]+'か'+r[1]+'になる',f:(a,b)=>a==='A'||b==='A',comp:'Aさんが'+r[0]+'にも'+r[1]+'にもならない'});
+const cSum=k=>({q:'2枚の数の和が '+k+' になる',f:(a,b)=>num(a)+num(b)===k,lab:'sum'});
+const cSumEven={q:'2枚の数の和が偶数になる',f:(a,b)=>(num(a)+num(b))%2===0,lab:'sum'};
+const cSumOdd={q:'2枚の数の和が奇数になる',f:(a,b)=>(num(a)+num(b))%2===1,lab:'sum'};
+const cProdEven={q:'2枚の数の積が偶数になる',f:(a,b)=>num(a)*num(b)%2===0,comp:'2枚の数の積が奇数になる',lab:'prod'};
+const cHas1c={q:'1 のカードがふくまれる',f:(a,b)=>a==='1'||b==='1',comp:'1 のカードがふくまれない'};
+const cEven={q:'できた整数が偶数になる',f:(a,b)=>num(b)%2===0};
+const cOdd={q:'できた整数が奇数になる',f:(a,b)=>num(b)%2===1};
+const cTensGt={q:'十の位の数が一の位の数より大きくなる',f:(a,b)=>num(a)>num(b)};
+const cMul3={q:'できた整数が3の倍数になる',f:(a,b)=>tv(a,b)%3===0};
+const cMul4={q:'できた整数が4の倍数になる',f:(a,b)=>tv(a,b)%4===0};
+const cBoth=c=>({q:'2個とも'+c+'球になる',f:(a,b)=>col(a)===c&&col(b)===c});
+const cHasC=c=>({q:'取り出した球の中に'+c+'球がふくまれる',f:(a,b)=>col(a)===c||col(b)===c,comp:c+'球がふくまれない'});
+const cNoC=c=>({q:'取り出した球の中に'+c+'球がふくまれない',f:(a,b)=>col(a)!==c&&col(b)!==c,comp:c+'球がふくまれる',neg:1});
+const cDiff={q:'2個の球の色がちがう',f:(a,b)=>col(a)!==col(b),comp:'2個が同じ色'};
+const lBoth={q:'2人とも当たる',f:(a,b)=>at(a)&&at(b)};
+const lHH={q:'2人ともはずれる',f:(a,b)=>!at(a)&&!at(b)};
+const lLeast={q:'少なくとも1人が当たる',f:(a,b)=>at(a)||at(b),comp:'2人ともはずれる',neg:1};
+const lOnly1={q:'1人だけが当たる',f:(a,b)=>at(a)!==at(b)};
+const lOnly1n={q:'1本だけが当たりになる',f:(a,b)=>at(a)!==at(b)};
+const lBothn={q:'2本とも当たりになる',f:(a,b)=>at(a)&&at(b)};
+const lAhBa={q:'Aさんがはずれ、Bさんが当たる',f:(a,b)=>!at(a)&&at(b)};
+const dSum=k=>({q:'出た目の数の和が '+k+' になる',f:(a,b)=>num(a)+num(b)===k,lab:'sum'});
+const dSumMul=m=>({q:'出た目の数の和が '+m+' の倍数になる',f:(a,b)=>(num(a)+num(b))%m===0,lab:'sum'});
+const dProdMul=m=>({q:'出た目の数の積が '+m+' の倍数になる',f:(a,b)=>num(a)*num(b)%m===0,lab:'prod'});
+const dProdEven={q:'出た目の数の積が偶数になる',f:(a,b)=>num(a)*num(b)%2===0,comp:'積が奇数になる',lab:'prod'};
+const dSame={q:'同じ目が出る',f:(a,b)=>a===b,comp:'ちがう目が出る'};
+const kSame={q:'2つが同じ色になる',f:(a,b)=>col(a)===col(b),comp:'2つがちがう色になる'};
+const kDiff={q:'2つがちがう色になる',f:(a,b)=>col(a)!==col(b),comp:'2つが同じ色になる'};
+
+function sumsOK(n){const r=[];for(let k=3;k<=2*n-1;k++){let c=0;for(let a=1;a<=n;a++)for(let b=a+1;b<=n;b++)if(a+b===k)c++;if(c>=2)r.push(k)}return r.length?r:[n+1]}
+function condsFor(g,kind,role){
+  const L=[],n=g.items.length;
+  if(g.type==='people'){if(kind==='なし'){L.push(cSelA,cNotA);if(n>=5)L.push(cNoAB)}else L.push(cAr0(role),cAany(role))}
+  if(g.type==='cards'){if(kind==='なし')L.push(cSum(pick(sumsOK(n))),cSumEven,cSumOdd,cProdEven,cHas1c);else L.push(cEven,cOdd,cTensGt,cMul3,cMul4)}
+  if(g.type==='balls'){const cs=g.cols.map(x=>x[0]);const c=pick(cs);const c2=g.cols.filter(x=>x[1]>=2).map(x=>x[0]);
+    L.push(cHasC(c),cNoC(c),cDiff);if(c2.length)L.push(cBoth(pick(c2)))}
+  if(g.type==='lots'){if(kind==='なし'){L.push(lOnly1n);if(g.a>=2)L.push(lBothn)}else{L.push(lOnly1,lAhBa,lHH);if(g.a>=2)L.push(lBoth,lLeast)}}
+  if(g.type==='dice')L.push(dSum(rint(3,11)),dSame);
+  return L;
+}
+
+/* ---------- 問題を作る（表） ---------- */
+let PID=0;
+function newId(){return 'q'+(++PID)+Math.random().toString(36).slice(2,6)}
+function cellsOf(kind,n){const c=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(kind==='さいころ'||(kind==='あり'&&i!==j)||(kind==='なし'&&i<j))c.push([i,j])}return c}
+function mkP(o){
+  const sc=scene(o.g,o.kind,o.role),items=o.g.items;
+  const cells=cellsOf(o.kind,items.length);
+  const good=o.ask==='total'?cells:cells.filter(c=>o.cond.f(items[c[0]],items[c[1]]));
+  if(o.ask!=='total'&&(good.length<1||good.length>=cells.length))return null;
+  const ask=o.ask==='total'?sc.tw+'は全部で何通り？':o.ask==='count'?o.cond.q+'のは何通り？':o.cond.q+'確率は？';
+  const two=o.g.type==='cards'&&o.kind==='あり';
+  return {id:newId(),kind:o.kind,type:o.g.type,items:items,k:2,fmt:two?'2けた':null,lab:two?'2けた':(o.cond&&o.cond.lab)||null,
+    ask:o.ask,T:cells.length,good:good.map(c=>c[0]+'-'+c[1]),nGood:good.length,scene:sc.t,askText:ask,why:sc.why,axis:sc.axis,
+    cq:o.cond?o.cond.q:'',comp:o.cond&&o.cond.comp&&o.ask==='prob'?o.cond.comp:null,neg:!!(o.cond&&o.cond.neg),role:o.role||null,desc:o.g.desc};
+}
+const needRed=p=>p.ask==='prob'&&gcd(p.nGood,p.T)>1;
+const noRed=p=>p.ask==='prob'&&gcd(p.nGood,p.T)===1;
+/* types から1つ、人数 nr、数え方 kind、聞き方 ask。filt＝条件のしぼり、want＝できた問題のしぼり */
+function bQ(types,kind,nr,ask,filt,want){return function(){
+  const t=pick(types),n=rint(nr[0],nr[1]);const g=makeG(t,n);
+  const k=t==='dice'?'さいころ':kind;
+  const role=g.type==='people'?(k==='なし'?pick(R_NASHI):pick(R_ARI)):null;
+  let p;
+  if(ask==='total')p=mkP({g:g,kind:k,ask:ask,role:role});
+  else{let L=condsFor(g,k,role);if(filt)L=L.filter(filt);if(!L.length)return null;p=mkP({g:g,kind:k,ask:ask,cond:pick(L),role:role})}
+  if(p&&want&&!want(p))return null;
+  return p;
+}}
+function qText(p){return p.scene+(p.askText?' '+p.askText:'')}
+function tryGen(f){for(let i=0;i<200;i++){const p=f();if(p)return p}return null}
+function slots(list,avoid){
+  const out=[],seen=new Set(avoid||[]);
+  for(const b of list){let p=null;for(let t=0;t<200&&!p;t++){const q=b();if(q&&!seen.has(qText(q)))p=q}if(!p)p=tryGen(b);seen.add(qText(p));out.push(p)}
+  return out;
+}
+
+/* ---------- 樹形図のもと ---------- */
+function perms(a,k){const out=[];(function rec(p,rest){if(p.length===k){out.push(p);return}for(const x of rest)rec(p.concat([x]),rest.filter(y=>y!==x))})([],a);return out}
+function combs(a,k){const out=[];(function rec(p,st){if(p.length===k){out.push(p);return}for(let i=st;i<a.length;i++)rec(p.concat([a[i]]),i+1)})([],0);return out}
+function prods(a,k){let out=[[]];for(let i=0;i<k;i++){const nx=[];for(const p of out)for(const x of a)nx.push(p.concat([x]));out=nx}return out}
+function pathsOf(kind,a,k){return kind==='なし'?combs(a,k):kind==='あり'?perms(a,k):prods(a,k)}
+const tKey=a=>a.join(',');
+const cntOf=(a,x)=>a.filter(y=>y===x).length;
+/* 樹形図の問題：kind（なし＝自分より後ろだけ／あり＝同じものは1回／さいころ＝また出る）・k 段・roots（かく枝の1つ目だけ） */
+function mkT(o){
+  const all=pathsOf(o.kind,o.items,o.k);
+  const good=o.ask==='total'?all:all.filter(o.cond.f);
+  if(o.ask!=='total'&&(good.length<1||good.length>=all.length))return null;
+  const draw=o.roots?all.filter(a=>o.roots.indexOf(a[0])>=0):all;
+  const ask=o.askText!=null?o.askText:(o.ask==='total'?(o.tw||'選び方')+'は全部で何通り？':o.ask==='count'?o.cond.q+'のは何通り？':o.cond.q+'確率は？');
+  return {id:newId(),tree:1,kind:o.kind,type:o.type||'tree',items:o.items,k:o.k,headers:o.headers,paths:draw,part:o.part||null,leaf:o.leaf||'join',
+    ask:o.ask,T:all.length,good:good.map(tKey),nGood:good.length,scene:o.scene,askText:ask,why:o.why,
+    cq:o.cond?o.cond.q:'',comp:o.cond&&o.cond.comp&&o.ask==='prob'?o.cond.comp:null,neg:!!(o.cond&&o.cond.neg),
+    totTex:o.totTex||null,totNote:o.totNote||null,src:o.src||null,pre:o.pre||null,ateNote:o.ateNote||null};
+}
+function leafText(p,a){
+  if(p.leaf==='sum')return a.join('')+'（和'+a.reduce((s,x)=>s+num(x),0)+'）';
+  if(p.leaf==='prod')return a.join('')+'（積'+a.reduce((s,x)=>s*num(x),1)+'）';
+  return a.join('');
+}
+
+/* ---------- 樹形図をかく（SVG） ---------- */
+function cw(s){let w=0;for(const ch of String(s))w+=/[\x00-\x7f]/.test(ch)?8.6:15;return w}
+function treeSvg(p,o){
+  o=o||{};
+  const P=p.paths,k=p.k,dy=o.dy||(P.length>12?27:31),top=26;
+  const lw=Math.max.apply(null,p.items.map(cw)),colW=Math.max(56,lw+36),hw=p.headers&&p.headers[0]?cw(p.headers[0])*0.77:0,x0=8+Math.max(lw/2,hw/2-4);
+  const X=d=>x0+(d-1)*colW;
+  const nodes=new Map(),order=[];
+  P.forEach((a,i)=>{for(let d=1;d<=k;d++){const key=tKey(a.slice(0,d));let n=nodes.get(key);if(!n){n={key:key,d:d,lab:a[d-1],f:i,l:i,par:d>1?tKey(a.slice(0,d-1)):''};nodes.set(key,n);order.push(n)}n.l=i}});
+  const LY=i=>top+i*dy+dy/2;
+  nodes.forEach(n=>n.y=(LY(n.f)+LY(n.l))/2);
+  const lt=P.map(a=>leafText(p,a));
+  const labX=X(k)+lw/2+18,labW=Math.max.apply(null,lt.map(cw));
+  const mkX=labX+labW+16,W=Math.ceil(mkX+14),H=top+P.length*dy+4;
+  const vis=(key,d,par)=>!o.vis||o.vis(key,d,par);
+  const cls=(key,d,par)=>!vis(key,d,par)?' th':(o.anim&&o.anim(key,d,par)?' trv':'');
+  let ed='',nd='',lf='';
+  const hd=(p.headers||[]).map((t,i)=>'<text x="'+X(i+1)+'" y="14" text-anchor="middle" class="hd">'+esc(t)+'</text>').join('');
+  order.forEach(n=>{
+    const c=cls(n.key,n.d,n.par),od=n.f*10+n.d;
+    if(n.d>1){const pn=nodes.get(n.par);ed+='<line class="ed'+c+(o.eg&&o.eg.has(n.key)?' eg':'')+'" data-n="'+esc(n.key)+'" data-par="'+esc(n.par)+'" data-o="'+od+'" x1="'+(X(n.d-1)+cw(pn.lab)/2+5)+'" y1="'+pn.y+'" x2="'+(X(n.d)-cw(n.lab)/2-5)+'" y2="'+n.y+'"/>'}
+    const w=cw(n.lab)+10,gr=o.grow&&n.d<k&&o.grow(n.key);
+    nd+='<g class="nd'+c+(gr?' grow':'')+(n.d===k?' lfn':'')+'" data-n="'+esc(n.key)+'" data-par="'+esc(n.par)+'" data-d="'+n.d+'" data-o="'+od+'">'+(gr?'<rect class="hit2" x="'+(X(n.d)-Math.max(w,40)/2)+'" y="'+(n.y-18)+'" width="'+Math.max(w,40)+'" height="36"/>':'')+'<rect class="bx" x="'+(X(n.d)-w/2)+'" y="'+(n.y-12)+'" width="'+w+'" height="24" rx="5"/><text x="'+X(n.d)+'" y="'+(n.y+5)+'" text-anchor="middle">'+esc(n.lab)+'</text></g>';
+  });
+  P.forEach((a,i)=>{
+    const key=tKey(a),par=tKey(a.slice(0,k-1)),c=cls(key,k,par),y=LY(i),m=o.mark?o.mark(key):null;
+    const hx=X(k)-lw/2-9;
+    lf+='<g class="lf'+c+(m&&m.c?' '+m.c:'')+(o.hl&&o.hl.has(key)?' thl':'')+(o.tap?' tap':'')+'" data-k="'+esc(key)+'" data-par="'+esc(par)+'" data-o="'+(i*10+k+0.5)+'"><rect class="hit" x="'+hx+'" y="'+(y-dy/2+1)+'" width="'+(W-hx-2)+'" height="'+(dy-2)+'" rx="5"/><text class="lt" x="'+labX+'" y="'+(y+5)+'">'+esc(lt[i])+'</text><text class="mkt'+(m&&m.anim?' trv':'')+'" x="'+mkX+'" y="'+(y+5)+'" text-anchor="middle"'+(m&&m.cnt?' data-c="'+m.t+'"':'')+'>'+(m&&m.t?m.t:'')+'</text></g>';
+  });
+  return '<svg class="tree" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+hd+lf+ed+nd+'</svg>';
+}
+/* 正しい枝（あてはまる枝の先までの道）を緑にする */
+function egSet(p,keys){const s=new Set();for(const k of keys||p.good){const a=k.split(',');for(let d=2;d<=a.length;d++)s.add(tKey(a.slice(0,d)))}return s}
+
+/* ---------- Step0：順番・また出る・道具を決める ---------- */
+const S0POOL=[
+ {t:'5人から、<b>班長と副班長</b>を1人ずつ選ぶ。',j:'あり',m:'いいえ',d:'表',w:['役がちがう → 入れかえると意味が変わる','同じ人を2回は選べない','選ぶのは2人＝2つ']},
+ {t:'6人から、<b>委員長と副委員長</b>を1人ずつ選ぶ。',j:'あり',m:'いいえ',d:'表',w:['だれが委員長になるかが変わる','同じ人を2回は選べない','2人＝2つ']},
+ {t:'袋から球を<b>同時に2個</b>取り出す。',j:'なし',m:'いいえ',d:'表',w:['「同時に」→ 入れかえても同じ取り出し方','取り出した球は2回出ない','2個＝2つ']},
+ {t:'<b>大小2つ</b>のさいころを投げる。',j:'あり',m:'はい',d:'表',w:['「大1・小2」と「大2・小1」はちがう','同じ目（1と1 など）も出る','さいころ2つ＝2つ']},
+ {t:'硬貨を<b>3回</b>投げる。',j:'あり',m:'はい',d:'樹形図',w:['「表裏」と「裏表」はちがう（1回目・2回目を区別）','表も裏も何回でも出る','3回＝3つ以上']},
+ {t:'4人から、そうじ当番を<b>3人</b>選ぶ。',j:'なし',m:'いいえ',d:'樹形図',w:['同じ当番なので、入れかえても同じ','同じ人を2回は選べない','3人＝3つ以上']},
+ {t:'Aさんがくじをひき、<b>もどさずに</b>Bさんがひく。',j:'あり',m:'いいえ',d:'表',w:['「Aさん当たり・Bさんはずれ」と逆はちがう','もどさないので、同じくじは2回出ない','2人がひく＝2つ']},
+ {t:'Aさんがくじをひき、<b>もどしてから</b>Bさんがひく。',j:'あり',m:'はい',d:'表',w:['Aさんが先、Bさんがあと','もどすので、同じくじがまた出る','2人がひく＝2つ']},
+ {t:'立方体を<b>2つ</b>投げる（1つ目・2つ目と区別する）。',j:'あり',m:'はい',d:'表',w:['1つ目と2つ目を区別する','同じ面がまた出る','2つ']},
+ {t:'A, B, C の<b>3人が1列に並ぶ</b>。',j:'あり',m:'いいえ',d:'樹形図',w:['並ぶ場所がちがう → 入れかえると意味が変わる','同じ人は2回並べない','3人の並び＝3つ以上']},
+ {t:'1, 2, 3, 4 のカードから<b>3枚</b>を並べて、3けたの整数をつくる。',j:'あり',m:'いいえ',d:'樹形図',w:['123 と 321 はちがう数','同じカードは2回使えない','3枚＝3つ以上']},
+ {t:'5人から、代表を<b>2人</b>選ぶ。',j:'なし',m:'いいえ',d:'表',w:['同じ代表なので、入れかえても同じ','同じ人を2回は選べない','2人＝2つ']},
+ {t:'1〜5 のカードから、<b>同時に3枚</b>ひく。',j:'なし',m:'いいえ',d:'樹形図',w:['「同時に」→ 入れかえても同じ','同じカードは2回ひけない','3枚＝3つ以上']},
+ {t:'<b>3人</b>で1回じゃんけんをする。',j:'あり',m:'はい',d:'樹形図',w:['「Aさんグー・Bさんチョキ」と逆はちがう（人を区別）','同じ手を何人でも出せる','3人＝3つ以上']},
+ {t:'1〜4 のカードを<b>2枚</b>並べて、2けたの整数をつくる。',j:'あり',m:'いいえ',d:'表',w:['12 と 21 はちがう数','同じカードは2回使えない','2枚＝2つ']},
+ {t:'5人の中の2人が、1回<b>あくしゅ</b>をする。',j:'なし',m:'いいえ',d:'表',w:['「AさんとBさんのあくしゅ」は、どちらを先に言っても同じ','自分とはあくしゅしない','2人＝2つ']},
+ {t:'さいころを1つ、<b>2回続けて</b>投げる。',j:'あり',m:'はい',d:'表',w:['「1回目1・2回目2」と逆はちがう','同じ目がまた出る','2回＝2つ']},
+ {t:'5種類の味から、アイスを<b>3種類</b>選んで買う。',j:'なし',m:'いいえ',d:'樹形図',w:['選ぶ順番は関係ない','同じ味を2回は選ばない','3種類＝3つ以上']}
+];
+function clsQ(d){return {id:newId(),cls:1,j:d.j,m:d.m,d:d.d,w:d.w,scene:d.t,askText:''}}
+function genS0(av){
+  const A=new Set(av||[]);let L=null;
+  for(let t=0;t<200;t++){
+    L=shuffle(S0POOL).slice(0,8);
+    const tr=L.filter(x=>x.d==='樹形図').length,na=L.filter(x=>x.j==='なし').length,ma=L.filter(x=>x.m==='はい').length;
+    if(tr>=3&&tr<=5&&na>=2&&ma>=2&&!L.some(x=>A.has(x.t)))break;
+  }
+  return L.map(clsQ);
+}
+
+/* ---------- Step1：2つなら表 ---------- */
+function s1Dice(){const c=pick([dSum(rint(4,10)),dSumMul(pick([3,4])),dSame]);return mkP({g:gDice(),kind:'さいころ',ask:'prob',cond:c})}
+function s1DiceProd(){return mkP({g:gDice(),kind:'さいころ',ask:'prob',cond:pick([dProdMul(6),dProdEven,dProdMul(4)])})}
+function s1Card2(){return mkP({g:gCards(4),kind:'あり',ask:'prob',cond:pick([cMul4,cMul3,cEven,cTensGt])})}
+function s1Balls(){const g=gBalls(ballCols(rint(4,5)));const c2=g.cols.filter(x=>x[1]>=2).map(x=>x[0]);return mkP({g:g,kind:'なし',ask:'prob',cond:pick(c2.length?[cDiff,cBoth(pick(c2))]:[cDiff])})}
+function s1Cube(){const cs=shuffle(['赤','白','青','黄']).slice(0,2),a=pick([1,2]);return mkP({g:gCube([[cs[0],a],[cs[1],6-a]]),kind:'さいころ',ask:'prob',cond:pick([kSame,kDiff])})}
+/* くじ：もどす → もどさない（同じくじで、対の問題として続けて出す） */
+function s1LotsPair(){
+  const a=rint(1,2),h=rint(2,3),g=gLots(a,h);
+  const p1=mkP({g:g,kind:'さいころ',ask:'prob',cond:lHH}),p2=mkP({g:g,kind:'あり',ask:'prob',cond:lHH});
+  if(!p1||!p2)return null;
+  p2.pre='【前の問題と同じくじ】こんどは、もどさない。';
+  return [p1,p2];
+}
+function genS1(av){
+  const A=new Set(av||[]);let pair=null;for(let t=0;t<50;t++){pair=s1LotsPair();if(pair&&!pair.some(p=>A.has(qText(p))))break}
+  const L=slots([bQ(['people','cards'],'なし',[4,5],'total'),bQ(['people'],'あり',[4,5],'total'),s1Dice,s1DiceProd,s1Card2,s1Balls],av);
+  const c=slots([s1Cube],av.concat(L.map(qText)));
+  return L.concat(pair,c);
+}
+
+/* ---------- Step2：樹形図（順番あり・また出る） ---------- */
+function treeCoin(){
+  const c=pick([{q:'表がちょうど1回出る',f:a=>cntOf(a,'表')===1},{q:'表がちょうど2回出る',f:a=>cntOf(a,'表')===2},{q:'3回とも同じ面が出る',f:a=>a[0]===a[1]&&a[1]===a[2],comp:'3回とも同じ面ではない'},{q:'1回目と3回目に同じ面が出る',f:a=>a[0]===a[2]},{q:'裏より表が多く出る',f:a=>cntOf(a,'表')>=2}]);
+  return mkT({kind:'さいころ',items:['表','裏'],k:3,headers:['1回目','2回目','3回目'],ask:'prob',cond:c,scene:'1枚の硬貨を3回投げる。',
+    why:'1回目・2回目・3回目を区別する（順番あり）。表も裏も何回でも出る → また出る → 毎回2本ずつ枝を分ける'});
+}
+function treeLine(){
+  const it=['A','B','C'],x=pick(it),y=pick(it.filter(z=>z!==x));
+  const c=pick([{q:x+'さんがまん中になる',f:a=>a[1]===x},{q:x+'さんが左はしになる',f:a=>a[0]===x},{q:x+'さんと'+y+'さんがとなりになる',f:a=>Math.abs(a.indexOf(x)-a.indexOf(y))===1},{q:x+'さんが'+y+'さんより左になる',f:a=>a.indexOf(x)<a.indexOf(y)}]);
+  return mkT({kind:'あり',items:it,k:3,headers:['左','まん中','右'],ask:'prob',cond:c,scene:'A, B, C の3人が、くじで横1列に並ぶ。',
+    why:'左・まん中・右の場所がちがう（順番あり）。同じ人は2回並べない → 枝が 3 → 2 → 1 本とへる'});
+}
+function treeCard3(){
+  const it=pick([['1','2','3'],['1','2','4'],['2','3','5'],['1','3','4']]);const thr=num(it[1])*100;
+  const c=pick([{q:'できた整数が偶数になる',f:a=>num(a[2])%2===0},{q:'できた整数が奇数になる',f:a=>num(a[2])%2===1},{q:'できた整数が '+thr+' より大きくなる',f:a=>num(a.join(''))>thr}]);
+  return mkT({kind:'あり',items:it,k:3,headers:['百の位','十の位','一の位'],ask:'prob',cond:c,scene:it.join(', ')+' の3枚のカードを並べて、3けたの整数をつくる。',
+    why:'百・十・一の位を区別する（順番あり）。同じカードは2回使えない → 枝が 3 → 2 → 1 本'});
+}
+const JK=['グ','チ','パ'];
+const beats=(x,y)=>(x==='グ'&&y==='チ')||(x==='チ'&&y==='パ')||(x==='パ'&&y==='グ');
+function jkWin(a){const s=[...new Set(a)];if(s.length!==2)return null;return beats(s[0],s[1])?s[0]:s[1]}
+function treeJanken3(){
+  const c=pick([{q:'あなただけが勝つ',f:a=>beats(a[0],a[1])&&beats(a[0],a[2])},{q:'あいこになる',f:a=>new Set(a).size!==2},{q:'あなたが勝つ（勝つ人が2人のときもふくむ）',f:a=>jkWin(a)===a[0]}]);
+  return mkT({kind:'さいころ',items:JK,k:3,headers:['あなた','Aさん','Bさん'],ask:'prob',cond:c,roots:['グ'],
+    part:'あなたがグーの枝だけかいてある（チョキ・パーのときも同じ形が1つずつある）',scene:'あなた・Aさん・Bさんの3人で、じゃんけんを1回する（グ＝グー、チ＝チョキ、パ＝パー）。',
+    totTex:'3\\times 3\\times 3=27',totNote:'全事象：1人3本ずつ（また出る）。かいたのは、あなたがグーの9本 → ×3',
+    ateNote:'かいた9本（あなたがグー）の中のあてはまる数 × 3（チョキ・パーも同じ形）',
+    why:'3人を区別する（順番あり）。同じ手を何人でも出せる → また出る → 1人3本ずつ'});
+}
+function treeCard4(){
+  const thr=pick([313,320,322,330,340]);
+  return mkT({kind:'あり',items:['1','2','3','4'],k:3,headers:['百の位','十の位','一の位'],ask:'prob',cond:{q:'できた整数が '+thr+' より大きくなる',f:a=>num(a.join(''))>thr},roots:['3','4'],
+    part:'百の位が 1・2 の枝は、どれも '+thr+' より小さいので、かいていない',scene:'1, 2, 3, 4 の4枚のカードから3枚を選んで並べ、3けたの整数をつくる。',
+    totNote:'全事象：同じカードは2回使えない → 枝が 4 → 3 → 2 本（かいていない枝もふくめる）',ateNote:'かいていない百の位 1・2 の枝には、あてはまるものはない。かいた百の位 3・4 の枝を1本ずつ確かめよう。',
+    why:'百・十・一の位を区別する（順番あり）。同じカードは2回使えない'});
+}
+function genS2(av){return slots([treeCoin,treeLine,treeCard3,treeJanken3,treeCard4],av)}
+
+/* ---------- Step3：樹形図（順番なし・候補が減っていく） ---------- */
+function peopleDesc(n){return n===4?'A, B, C, D の4人':'A, B, C, D, E の5人'}
+function treeFix(){
+  const n=pick([4,5]),it='ABCDE'.slice(0,n).split(''),role=pick(['委員を2人','代表を2人','係を2人']);
+  const p=mkT({kind:'なし',items:it,k:2,headers:['1人目','2人目'],ask:'total',scene:'まゆさんは「'+peopleDesc(n)+'から'+role+'選ぶ」選び方を、樹形図にかいた。',
+    askText:'まちがっている枝の先に ✕ をつけ、正しい選び方は全部で何通りか答えなさい。',why:'順番なし → 枝には自分より後ろの名前だけ'});
+  const fi=rint(1,n-2),bi=rint(0,fi-1),w=[it[fi],it[bi]];
+  p.paths=p.paths.concat([w]).sort((x,y)=>it.indexOf(x[0])-it.indexOf(y[0])||it.indexOf(x[1])-it.indexOf(y[1]));
+  p.wrong=[tKey(w)];p.fix=1;
+  p.fixHint=w[0]+'のあとの'+w[1]+'（'+w.join('')+'）は、'+w[1]+w[0]+'と同じ組。前の名前にもどる枝を探そう。';
+  p.why='順番なし → 自分より後ろの名前だけ。'+w[0]+'のあとの'+w[1]+'は、'+w[1]+w[0]+'と同じ組なので ✕';
+  return p;
+}
+function treeComb2(){
+  const n=5,it='ABCDE'.split(''),x=pick(it),role=pick(['代表を2人','委員を2人','そうじ当番を2人']);
+  const c=pick([{q:x+'さんが選ばれる',f:a=>a.indexOf(x)>=0,comp:x+'さんが選ばれない'},{q:x+'さんが選ばれない',f:a=>a.indexOf(x)<0,comp:x+'さんが選ばれる',neg:1},{q:'AさんもBさんも選ばれない',f:a=>a.indexOf('A')<0&&a.indexOf('B')<0,comp:'AさんかBさんが選ばれる',neg:1}]);
+  return mkT({kind:'なし',items:it,k:2,headers:['1人目','2人目'],ask:'prob',cond:c,scene:peopleDesc(n)+'から、'+role+'選ぶ。',why:'同じ係を2人 → 順番なし → 枝には自分より後ろの名前だけ（4 → 3 → 2 → 1 本と減る）'});
+}
+function treeComb3Total(){
+  const n=pick([4,5]),it='ABCDE'.slice(0,n).split('');
+  return mkT({kind:'なし',items:it,k:3,headers:['1人目','2人目','3人目'],ask:'total',scene:peopleDesc(n)+'から、そうじ当番を3人選ぶ。',why:'同じ当番を3人 → 順番なし → 枝には自分より後ろの名前だけ'});
+}
+function treeComb3(){
+  const it='ABCDE'.split(''),x=pick(it.slice(0,3)),y=pick(it.filter(z=>z!==x));
+  const c=pick([{q:x+'さんと'+y+'さんの両方が選ばれる',f:a=>a.indexOf(x)>=0&&a.indexOf(y)>=0},{q:x+'さんが選ばれる',f:a=>a.indexOf(x)>=0,comp:x+'さんが選ばれない'},{q:x+'さんが選ばれない',f:a=>a.indexOf(x)<0,comp:x+'さんが選ばれる',neg:1}]);
+  return mkT({kind:'なし',items:it,k:3,headers:['1人目','2人目','3人目'],ask:'prob',cond:c,scene:peopleDesc(5)+'から、そうじ当番を3人選ぶ。',why:'同じ当番を3人 → 順番なし → 枝には自分より後ろの名前だけ'});
+}
+function treeCardSum(){
+  const c=pick([{q:'3枚の数の和が偶数になる',f:a=>a.reduce((s,x)=>s+num(x),0)%2===0,l:'sum'},{q:'3枚の数の和が奇数になる',f:a=>a.reduce((s,x)=>s+num(x),0)%2===1,l:'sum'},{q:'3枚の数の和が 10 以上になる',f:a=>a.reduce((s,x)=>s+num(x),0)>=10,l:'sum'},{q:'3枚の数の積が偶数になる',f:a=>a.reduce((s,x)=>s*num(x),1)%2===0,l:'prod',comp:'3枚の数の積が奇数になる'}]);
+  return mkT({kind:'なし',items:['1','2','3','4','5'],k:3,headers:['1枚目','2枚目','3枚目'],ask:'prob',cond:c,leaf:c.l,scene:'1, 2, 3, 4, 5 の5枚のカードから、同時に3枚ひく。',why:'「同時に」→ 順番なし → 枝には自分より後ろの数だけ。枝の先に'+(c.l==='sum'?'和':'積')+'を書いて数える'});
+}
+function genS3(av){return slots([treeFix,treeComb2,treeComb3Total,treeComb3,treeCardSum],av)}
+
+/* ---------- Step4：確率の意味 ---------- */
+function m4Dice(){
+  const f=rint(1,6),N=pick([300,600,120]);
+  const opts=[{t:'6回投げると、必ず1回は'+f+'の目が出る。',ok:0,why:'「必ず」は×。6回投げても1回も出ないことも、2回以上出ることもある。'},
+    {t:N+'回投げると、'+f+'の目はおよそ'+(N/6)+'回出ると考えられる。',ok:1,why:M(N+'\\times \\dfrac{1}{6}='+(N/6))+'。たくさん投げると、出た割合が '+M('\\dfrac{1}{6}')+' に近づく。'},
+    {t:'5回続けて'+f+'の目が出なかったので、次は'+f+'の目が出やすい。',ok:0,why:'さいころは前の結果をおぼえていない。次も '+M('\\dfrac{1}{6}')+' のまま。'},
+    {t:f+'の目は6回に1回しか出ないので、2回続けて出ることはない。',ok:0,why:'2回続けて出ることもある（大小のさいころの表に '+f+'・'+f+' のマスがある）。'}];
+  return {id:newId(),ch:1,opts:shuffle(opts),scene:'さいころを投げるとき、'+f+'の目が出る確率は '+M('\\dfrac{1}{6}')+' である。このことについて正しく述べたものを、1つ選びなさい。',askText:''};
+}
+function m4Coin(){
+  const r=rint(3,6);
+  const opts=[{t:'次に表が出る確率は、'+M('\\dfrac{1}{2}')+' のままである。',ok:1,why:'硬貨は前の結果をおぼえていない。何回続いても '+M('\\dfrac{1}{2}')+' のまま。'},
+    {t:'表が続いたので、次は裏が出やすい。',ok:0,why:'前の結果で、次の出やすさは変わらない。'},
+    {t:'表が続いたので、次も表が出やすい。',ok:0,why:'前の結果で、次の出やすさは変わらない。'},
+    {t:(r+1)+'回目は、必ず裏が出る。',ok:0,why:'「必ず」は×。表が出ることもある。'}];
+  return {id:newId(),ch:1,opts:shuffle(opts),scene:'1枚の硬貨を投げたら、'+r+'回続けて表が出た。次に投げるときについて正しく述べたものを、1つ選びなさい。',askText:''};
+}
+function m4Balls(){
+  const a=rint(2,4),b=pick([1,2].filter(x=>x!==a)),T=a+b;
+  return {id:newId(),mx:'×',simple:1,ask:'prob',T:T,nGood:a,scene:'赤球'+a+'個・白球'+b+'個が入った袋から1個取り出す。ゆうきさんは「赤か白かの2通りだから、赤が出る確率は '+M('\\dfrac{1}{2}')+'」と考えた。',
+    askText:'ア この考えは正しい？　イ 赤が出る正しい確率を求めなさい。',
+    mxWhy:'赤と白は、同じくらい出るわけではない（赤のほうが'+(a>b?'多い':'少ない')+'）。赤1・赤2… と名前をつけて数えよう。',
+    mxLines:['ア　<b>×</b>：「赤か白か」の2通りは、どちらも同じくらい起こりやすいわけではない（同様に確からしくない）。','イ　赤1, 赤2'+(a>2?', …':'')+'・白'+(b>1?'1, 白2':'')+' と名前をつけると、全事象は '+T+' 通りで、どれも同じくらい出る。赤は '+a+' 通り。'],why:''};
+}
+function m4Dice21(){
+  const same=Math.random()<.5,x=rint(1,5),y=same?x:rint(x+1,6),k=same?1:2;
+  return {id:newId(),mx:'×',simple:1,ask:'prob',T:36,nGood:k,scene:'大小2つのさいころを投げる。ゆうきさんは「目の組み合わせは（1と1）（1と2）…（6と6）の21通りだから、'+x+'と'+y+'が出る確率は '+M('\\dfrac{1}{21}')+'」と考えた。',
+    askText:'ア この考えは正しい？　イ '+x+'と'+y+'が出る正しい確率を求めなさい。',
+    mxWhy:'21通りは、どれも同じくらい出るものではない。「1と2」は（大1・小2）（大2・小1）の2マス、「1と1」は1マスだけ。',
+    mxLines:['ア　<b>×</b>：21通りは同じくらい出るものではない（同様に確からしくない）。','イ　大小を区別すると全事象は 36 通り。'+x+'と'+y+'は'+(same?'（大'+x+'・小'+x+'）の1マスだけ':'（大'+x+'・小'+y+'）と（大'+y+'・小'+x+'）の2マス')+'。'],why:''};
+}
+function genS4(av){return slots([m4Dice,m4Coin,m4Balls,m4Dice21],av)}
+
+/* ---------- Step5：山梨県入試の原題（数字・色を変える） ---------- */
+function chg(nc,ac,nw){const w=[];if(nc)w.push(nw||'数字');if(ac)w.push('聞き方');return w.length?'（'+w.join('・')+'を変えています）':'（原題のまま）'}
+function eLots(){
+  const N=rint(4,6),a=rint(2,Math.min(3,N-1));const g=gLots(a,N-a);
+  const c=pick([[lBoth,'2人とも当たりくじをひく'],[lOnly1,'どちらか1人だけが当たりくじをひく'],[lAhBa,'Aさんがはずれくじをひき，Bさんが当たりくじをひく']]);
+  const p=mkP({g:g,kind:'あり',ask:'prob',cond:c[0]});if(!p)return null;
+  p.scene='箱の中に'+N+'本のくじがあり，そのうち'+a+'本が当たりくじである。箱の中から，Aさんが1本ひく。ひいたくじを箱の中に戻さないで，続けてBさんが1本ひく。このとき，'+c[1]+'確率を求めなさい。ただし，どのくじをひくことも同様に確からしいものとする。';
+  p.askText='';p.src='2025年度 大問2-5 の形'+chg(!(N===5&&a===3),c[0]!==lBoth);p.why='Aさんがひいて、続けてBさんがひく → 順番あり。戻さない → 対角線以外（当たりくじは あ1, あ2…と名前をつけて区別）';return p;
+}
+function eBalls(){
+  const cnt={赤:rint(1,2),青:rint(1,2),白:rint(1,2)};if(cnt.赤+cnt.青+cnt.白<4)return null;
+  const g=gBalls([['赤',cnt.赤],['青',cnt.青],['白',cnt.白]]);
+  const t=pick(['赤','青','白']),neg=Math.random()<.4;
+  const p=mkP({g:g,kind:'なし',ask:'prob',cond:neg?cNoC(t):cHasC(t)});if(!p)return null;
+  p.scene='箱の中に，赤球'+cnt.赤+'個，青球'+cnt.青+'個，白球'+cnt.白+'個が入っている。この箱の中から球を同時に2個取り出したとき，取り出した球の中に'+t+'球が'+(neg?'含まれない':'含まれる')+'確率を求めなさい。ただし，どの球を取り出すことも同様に確からしいものとする。';
+  p.askText='';p.src='2024年度 大問2-5 の形'+chg(!(cnt.赤===2&&cnt.青===1&&cnt.白===2),!(t==='青'&&!neg));p.why='「同時に2個」→ 順番なし → 表の右上半分（同じ色の球も 赤1, 赤2…と名前をつけて区別）';return p;
+}
+function eHana(){
+  const N=rint(5,6),g=gPeople(N);const names=g.items.map(x=>x+'さん').join('，');
+  const setting='生徒会役員'+names+'の'+N+'人の中から，花束贈呈を担当する人を2人選ぶ。箱の中に'+N+'人それぞれの名前が書かれたカードが1枚ずつ入っている。箱の中のカードをよくかきまぜてから，一度に2枚のカードを取り出し，カードに名前が書かれている人が花束贈呈を担当する。';
+  const p1=mkP({g:g,kind:'なし',ask:'total',role:'花束贈呈の担当を2人'});
+  p1.scene=setting+'<br>(ア) '+N+'人の中から花束贈呈を担当する2人を選ぶときの選び方は，全部で何通りあるか求めなさい。';p1.askText='';p1.src='2023年度 大問3-2(1) の形'+chg(N!==6,false,'人数');p1.why='「一度に2枚」取り出す → 順番なし → 表の右上半分';
+  const c=pick([[cNoAB,'Aさん，Bさんのどちらも花束贈呈の担当に選ばれない'],[cSelA,'Aさんが花束贈呈の担当に選ばれる'],[{q:'',f:(a,b)=>a==='A'&&b==='B'},'AさんとBさんの2人が花束贈呈の担当に選ばれる']]);
+  const p2=mkP({g:g,kind:'なし',ask:'prob',cond:c[0],role:'花束贈呈の担当を2人'});
+  p2.pre='【(ア) と同じ場面】'+setting;
+  p2.scene='(イ) (ア) のとき，'+c[1]+'確率を求めなさい。';p2.askText='';p2.src='2023年度 大問3-2(2) の形'+chg(N!==6,c[0]!==cNoAB,'人数');p2.why='「一度に2枚」→ 順番なし。全事象は (ア) の答え';
+  return [p1,p2];
+}
+const CUBE_COLS=['青','黄','赤','白','緑'];
+/* 面の数：原題は 1・2・3。1・1・4 でも「最も出やすい組」が1つに決まる（M-44：答えが毎回同じにならないように） */
+const CUBE_K=[[1,2,3],[1,1,4]];
+function cubeDesc(cs,K){return '6つの面のうち，'+cs.map((c,i)=>K[i]+'つが'+c+'色の面').join('，')+'の立方体'}
+function cubePairs(cs,K){const g=gCube(cs.map((c,i)=>[c,K[i]])),pk=(a,b)=>{const x=col(a),y=col(b);return cs.indexOf(x)<=cs.indexOf(y)?x+'|'+y:y+'|'+x};const cnt={};g.items.forEach(a=>g.items.forEach(b=>{const k=pk(a,b);cnt[k]=(cnt[k]||0)+1}));const keys=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]);return {g:g,pk:pk,cnt:cnt,keys:keys,best:keys[0]}}
+function cubeSetting(cs,K){return cubeDesc(cs,K)+'がある。この立方体を投げるときの面の出方について考える。ただし，6つの面の出方は，どの面が出ることも同様に確からしいものとする。'}
+function pairName(x,y){return x+'色と'+y+'色'}
+function eCube(){
+  const cs=shuffle(CUBE_COLS).slice(0,3),K=pick(CUBE_K),orig=K[1]===2,set=cubeSetting(cs,K),CP=cubePairs(cs,K),g=CP.g,cw=orig?'（色を変えています）':'（色と面の数を変えています）';
+  const o1=[{t:'1回投げるとき，'+cs[0]+'色の面が出ることはない。',ok:0,why:cs[0]+'色は1面あるので、出る確率は '+M('\\dfrac{1}{6}')+'。「出ることはない」は×。'},
+    {t:'1回投げるとき，'+cs[2]+'色の面が最も出やすい。',ok:1,why:cs[2]+'色は '+M('\\dfrac{'+K[2]+'}{6}')+'、'+cs[1]+'色は '+M('\\dfrac{'+K[1]+'}{6}')+'、'+cs[0]+'色は '+M('\\dfrac{1}{6}')+'。'+cs[2]+'色が最も出やすい。'},
+    {t:'3回投げるとき，必ず'+cs[1]+'色の面が2回出る。',ok:0,why:'「必ず」は×。3回とも'+cs[2]+'色のこともある。'},
+    {t:'3回投げるとき，3回目は'+cs[0]+'色の面が最も出やすい。',ok:0,why:'前の結果をおぼえていないので、3回目も'+cs[2]+'色が最も出やすい。'}];
+  const q1={id:newId(),ch:1,opts:shuffle(o1),scene:'① この立方体を1つ投げるときの面の出方について，正しく述べたものを1つ選びなさい。',askText:'',pre:set,src:'2026年度 大問3-1① の形'+cw};
+  const order=cs,pk=CP.pk,cnt=CP.cnt,best=CP.best,bn=pairName.apply(null,best.split('|'));
+  const q2=mkP({g:g,kind:'さいころ',ask:'prob',cond:{q:'',f:(a,b)=>pk(a,b)===best}});
+  const opts=[];for(let i=0;i<3;i++)for(let j=i;j<3;j++)opts.push(pairName(cs[i],cs[j]));
+  q2.scene='② この立方体を2つ投げるときについて考える。このとき，最も出やすいと考えられる面の色の組み合わせは何色と何色か。また，そのときの確率を求めなさい。';q2.askText='';
+  q2.pre='【①と同じ立方体】'+set;q2.lab='color';q2.colOrder=order;q2.cubeK=K.join('');q2.src='2026年度 大問3-1② の形'+cw;
+  q2.pairQ={opts:opts,ans:bn,note:'表で '+cnt[best]+' マス。色の組ごとに数えると '+Object.keys(cnt).map(k=>k.replace('|','')+cnt[k]).join('・')};
+  q2.why='1つ目と2つ目を区別、同じ面もまた出る → 表の全部（6×6）。面に '+g.items.join(', ')+' と名前をつけて区別する';
+  q2.axis='たて＝1つ目、よこ＝2つ目（マスには色の組）';
+  const q3=mkP({g:g,kind:'さいころ',ask:'prob',cond:kSame});
+  q3.scene='チャレンジ　この立方体を2つ投げるとき，2つが同じ色になる確率を求めなさい。';q3.askText='';q3.pre='【①と同じ立方体】'+set;q3.lab='color';q3.colOrder=order;q3.src='2026年度 大問3-1 の立方体で（チャレンジ）';
+  q3.why='② と同じ表（36マス）。同じ色の組（'+cs.map(c=>c+c).join('・')+'）を数える';q3.axis=q2.axis;
+  return [q1,q2,q3];
+}
+function genS5(av){
+  const A=new Set(av||[]);let L=null;
+  for(let t=0;t<30;t++){const h=eHana(),c=eCube();L=[tryGen(eLots),tryGen(eBalls),h[0],h[1]].concat(c);if(!L.some(p=>A.has(qText(p))))break}
+  return L;
+}
+
+/* ---------- おまけ：教達検の原題 ---------- */
+function oCoin(){
+  const n=pick([3,4]),T=Math.pow(2,n);
+  return mkT({kind:'さいころ',items:['表','裏'],k:n,headers:['1回目','2回目','3回目','4回目'].slice(0,n),ask:'prob',cond:{q:'少なくとも1回は表が出る',f:a=>a.indexOf('表')>=0,comp:'1回も表が出ない',neg:1},
+    scene:'1枚の硬貨を'+n+'回続けて投げたとき，少なくとも1回は表が出る確率を求めなさい。ただし，硬貨は表と裏のどちらが出ることも同様に確からしいものとする。',askText:'',
+    src:'教達検 令和5年度 第1回 2-7 の形'+(n===3?'（回数を変えています）':''),why:'1回目・2回目…を区別、表も裏も何回でも出る → '+n+'回なので樹形図（枝は 2 → 4 → … とふえる）',
+    ateNote:'反対の「1回も表が出ない」は 裏'+'裏'.repeat(n-1)+' の1通りだけ → '+T+'−1＝'+(T-1)+' 通り'});
+}
+function oBalls(){
+  const a=rint(2,3),b=rint(2,3),g=gBalls([['赤',a],['白',b]]);
+  const p=mkP({g:g,kind:'なし',ask:'prob',cond:{q:'少なくとも1個は赤球が出る',f:(x,y)=>col(x)==='赤'||col(y)==='赤',comp:'2個とも白球',neg:1}});
+  p.scene='袋の中に赤球'+a+'個，白球'+b+'個が入っている。この袋の中から球を同時に2個取り出すとき，少なくとも1個は赤球が出る確率を求めなさい。ただし，どの球を取り出すことも同様に確からしいものとする。';
+  p.askText='';p.src='教達検 令和7年度 第1回 2-7 の形'+(a===2&&b===2?'':'（数字を変えています）');return p;
+}
+function oJanken(){
+  const c=pick([{q:'あなたが負けない',f:a=>jkWin(['グ'].concat(a))!=='パ',comp:'あなたが負ける'},{q:'あなたが勝つ',f:a=>jkWin(['グ'].concat(a))==='グ'},{q:'あいこになる',f:a=>new Set(['グ'].concat(a)).size!==2}]);
+  const p=mkT({kind:'さいころ',items:JK,k:2,headers:['Aさん','Bさん'],ask:'prob',cond:c,scene:'あなたとAさん，Bさんの3人で，1回だけじゃんけんをする。あなたがグーを出すとき，その1回のじゃんけんで'+c.q+'確率を求めなさい。ただし，Aさん，Bさんそれぞれについて，グー，チョキ，パーのどの手を出すことも同様に確からしいものとする。',askText:'',
+    src:'教達検 令和4年度 第2回 2-7 の形'+(c.q==='あなたが負けない'?'':'（聞き方を変えています）'),why:'あなたはグーに決まっている → Aさん・Bさんの2人の手（3本ずつ・また出る）'});
+  return p;
+}
+function oRelay(){
+  const c=pick([{q:'あなたが，Aさんからバトンを受け取り，Bさんにバトンを渡すことになる',f:a=>a.indexOf('A')+1===a.indexOf('あなた')&&a.indexOf('あなた')+1===a.indexOf('B'),n:'A・あなた・B が続く並びは、A・あなた・B・C と C・A・あなた・B の2通り'},
+    {q:'あなたが，Aさんからバトンを受け取ることになる',f:a=>a.indexOf('A')+1===a.indexOf('あなた'),n:'「A・あなた」を1人と考えると、3人の並び方 3×2×1＝6 通り'}]);
+  const all=perms(['あなた','A','B','C'],4),good=all.filter(c.f);
+  return {id:newId(),plain:1,kind:'あり',items:['あなた','A','B','C'],k:4,ask:'prob',T:24,nGood:good.length,good:good.map(tKey),
+    scene:'あなたとAさん，Bさん，Cさんの4人がリレーのチームを組み，走る順番をくじ引きで決めることにした。このとき，'+c.q+'確率を求めなさい。ただし，走る順番を決めるくじ引きにおいて，4人それぞれがどの順番になることも同様に確からしいものとする。',askText:'',
+    src:'教達検 令和5年度 第2回 2-7 の形'+(good.length===2?'':'（聞き方を変えています）'),why:'走る順番 → 順番あり。4人の並び → 樹形図（4 → 3 → 2 → 1 本）',totTex:'4\\times 3\\times 2\\times 1=24',totNote:'全事象：4人の並び方',ateNote:c.n,hideList:good.length>2};
+}
+function genOmake(av){return slots([oCoin,oBalls,oJanken,oRelay],av)}
+
+/* ---------- ミックス ---------- */
+function genMix(av){return slots([
+  ()=>clsQ(pick(S0POOL)),bQ(['people','cards'],'なし',[4,5],'total'),s1Dice,treeCoin,treeLine,treeComb2,m4Balls,
+  bQ(['cards','balls'],'なし',[4,5],'prob',null,needRed),eLots,eBalls],av)}
+
+const SETS=[
+ {key:'s0',title:'Step0 順番・また出る・道具',sub:'解かずに、3つを決めるだけ（8問）',gen:genS0,hint:'① 順番は？（入れかえテスト） ② 同じものがまた出る？ ③ 2つなら表・3つ以上なら樹形図。',star:'解く前に「順番」「また出る」「道具」の3つを決める。'},
+ {key:'s1',title:'Step1 2つなら表',sub:'順番あり・なし・また出る（9問）',gen:genS1,pick:1,hint:'まず数え方をえらぶ → 表のマスをタップして数える → 全事象 → あてはまる場合 → 確率。',star:'表の数え方は3つ：右上半分（順番なし）・対角線以外（順番あり・もどさない）・全部（また出る）。'},
+ {key:'s2',title:'Step2 樹形図（順番あり）',sub:'枝をのばして数える（5問）',gen:genS2,pick:1,tree:'grow',hint:'点線の四角をタップすると枝がのびる。また出るなら毎回ぜんぶ、もどさないなら枝が1本ずつへる。',star:'樹形図：また出るなら毎回ぜんぶの枝（かけ算）、同じものが2回出ないなら枝が1本ずつへる。'},
+ {key:'s3',title:'Step3 樹形図（順番なし）',sub:'候補が減っていく樹形図（5問）',gen:genS3,tag:1,tree:'grow',hint:'枝には自分より後ろの名前（数）だけ。かいたら、同じ組が2回出ていないか確かめよう。',star:'順番なしの樹形図は、自分より後ろの名前だけ。同じ組が2回出ていないか確かめる。'},
+ {key:'s4',title:'Step4 確率の意味',sub:'正しい文を選ぶ・○×（4問）',gen:genS4,hint:'「必ず」と言い切る文・前の結果で次が変わるという文は、まず疑う。',star:'「必ず」は×。前の結果で次は変わらない。どれも同じくらい起こりやすいものを数える（名前をつけて区別）。'},
+ {key:'s5',title:'Step5 入試の原題',sub:'山梨県入試 2023〜2026年度（7問）',gen:genS5,pick:1,hint:'4年とも「2つ」の問題。名前をつけて区別 → 数え方をえらぶ → 表 → 全事象 → あてはまる場合 → 確率。',star:'山梨の確率は4年とも「2つ」の問題で、表で解ける。答えは「全事象 → あてはまる場合 → 確率」の順に。'},
+ {key:'omake',title:'おまけ 教達検の原題',sub:'入試の練習が終わってから（4問）',gen:genOmake,tag:1,tbl:'btn',tree:'btn',hint:'「少なくとも」は、反対（1つもない）を数えて全事象からひくと早い。',star:'「少なくとも」は 1 −（1つもない確率）。'},
+ {key:'mix',title:'🎯 ミックス（テスト対策）',sub:'Step0〜5 がまざる（10問）',gen:genMix,pick:1,tree:'grow',hint:'まず数え方をえらぶ → 表か樹形図で数える → 全事象 → あてはまる場合 → 確率。'}
+];
+const TUT_OF={s0:['t0'],s1:['t1','t1b','t2','t3'],s2:['tA'],s3:['tB'],s4:['t7'],s5:['t6'],omake:['t5'],mix:['t0','t1','t1b','tA','tB','t7','t6']};
+const TUT_TITLE={t0:['順番・また出る・道具を決める','入れかえテスト → また出る？ → 2つなら表・3つ以上なら樹形図'],t1:['表の3つの数え方','右上半分・対角線以外・全部'],t1b:['マスに和・積を書いて数える','さいころ2つの和・積'],t2:['◎を1マスずつつける','条件に合うマスだけを数える'],t3:['確率を出して約分','あてはまる場合 ÷ 全事象 → 約分'],
+  tA:['樹形図（順番あり・また出る）','枝が1本ずつのびる・かけ算'],tB:['樹形図（順番なし）','同じ組を消す・候補が減っていく'],t7:['確率の意味','「必ず」は×・前の結果・同様に確からしい'],t6:['入試の原題の読み方','2024年度・2026年度の形'],t5:['少なくとも（1からひく）','反対を数える']};
+const setOf=k=>SETS.find(s=>s.key===k);
+
+/* ---------- 入力のゆれをそろえる ---------- */
+function normDigits(s){
+  s=String(s==null?'':s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[．｡]/g,'.').replace(/／/g,'/');
+  s=s.replace(/[\s　]/g,'').replace(/[、。,]+$/,'').replace(/(通り|とおり|個|こ|本)$/,'');
+  if(s==='')return {err:'empty'};
+  if(/^[-−ー－‐]/.test(s))return {err:'neg'};
+  s=s.replace(/^[+＋]+/,'');
+  if(/^\d*[.,、。]\d*$/.test(s)&&/\d/.test(s))return {err:'dec'};
+  if(s.indexOf('/')>=0)return {err:'slash'};
+  if(!/^\d+$/.test(s))return {err:'nan'};
+  return {v:parseInt(s,10)};
+}
+function numErr(n,kind){
+  if(n.err==='empty')return '答えの数を入れてね。';
+  if(n.err==='neg')return '確率・場合の数はマイナスにならない。';
+  if(n.err==='dec')return kind==='int'?'小数にはならないはず。もう一度数えよう。':'小数ではなく、分数で答えよう（上の欄に分子・下の欄に分母）。';
+  if(n.err==='slash')return '「/」は使わずに、上の欄に分子・下の欄に分母を入れてね。';
+  return '数字だけ入れてね。';
+}
+
+/* ---------- 答え・解説 ---------- */
+function ansOf(p){if(p.cls||p.ch)return null;return p.ask==='prob'?fr(p.nGood,p.T):[p.ask==='total'?p.T:p.nGood,1]}
+function ansTex(p){
+  if(p.cls)return '順番'+p.j+'・また出る'+p.m+'・'+p.d;
+  if(p.ch)return p.opts.filter(o=>o.ok)[0].t;
+  let s='';
+  if(p.mx)s+=p.mx+'，正しい確率 ';
+  if(p.pairQ)s+=p.pairQ.ans+'，';
+  if(p.ask==='prob'&&!p.simple)s+='全事象 '+p.T+'通り，あてはまる場合 '+p.nGood+'通り，確率 ';
+  return s+(p.ask==='prob'?M(ftex(ansOf(p))):ansOf(p)[0]+'通り');
+}
+function kTag(p){return p.kind==='なし'?'<span class="tag nashi">順番なし</span>':p.kind==='あり'?'<span class="tag ari">順番あり</span>':'<span class="tag dice">また出る</span>'}
+function pairStr(p,k){
+  if(p.tree||p.plain)return leafText(p,k.split(','));
+  const ij=k.split('-').map(Number),a=p.items[ij[0]],b=p.items[ij[1]];
+  if(p.fmt==='2けた')return a+b;if(p.kind==='なし')return a+'と'+b;if(p.type==='dice')return '(大'+a+', 小'+b+')';return a+'→'+b;
+}
+function totalTex(p){
+  if(p.totTex)return p.totTex;
+  const n=p.items.length,k=p.k||2,T=p.T;
+  if(!p.tree)return p.kind==='なし'?n+'\\times '+(n-1)+'\\div 2='+T:p.kind==='あり'?n+'\\times '+(n-1)+'='+T:n+'\\times '+n+'='+T;
+  if(p.kind==='さいころ')return Array(k).fill(n).join('\\times ')+'='+T;
+  const f=[];for(let i=0;i<k;i++)f.push(n-i);
+  if(p.kind==='あり')return f.join('\\times ')+'='+T;
+  if(k===2){const g=[];for(let i=n-1;i>=1;i--)g.push(i);return g.join('+')+'='+T}
+  return f.join('\\times ')+'\\div '+fact(k)+'='+T;
+}
+function totalNote(p){
+  if(p.totNote)return p.totNote;
+  if(!p.tree)return p.kind==='なし'?'全事象：表の右上半分（順番なし）':p.kind==='あり'?'全事象：対角線以外ぜんぶ（順番あり・もどさない）':'全事象：同じものもまた出るので、表の全部';
+  if(p.kind==='さいころ')return '全事象：また出るので毎回ぜんぶの枝 → かけ算';
+  if(p.kind==='あり')return '全事象：同じものは2回出ない → 枝が1本ずつへる';
+  return p.k===2?'全事象：自分より後ろの名前だけ（候補が減っていく）':'全事象：枝の先を数える（式なら、順番ありの数 ÷ 同じ'+p.k+'つの並び方 '+fact(p.k)+'通り）';
+}
+function goodList(p){return p.good.map(k=>pairStr(p,k))}
+function explTreeP(p){if(!p.fix)return p;return Object.assign({},p,{paths:p.paths.filter(a=>p.wrong.indexOf(tKey(a))<0)})}
+function explHtml(p){
+  let h='<div class="expl">';
+  const ln=(m,note)=>{h+='<div class="ln">'+(m?'<span class="m">'+M(m)+'</span>':'')+(note?'<span class="note">'+note+'</span>':'')+'</div>'};
+  const tx=t=>{h+='<div class="ln">'+t+'</div>'};
+  if(p.cls){tx('順番：<b>'+p.j+'</b>　'+p.w[0]);tx('同じものがまた出る：<b>'+p.m+'</b>　'+p.w[1]);tx('道具：<b>'+p.d+'</b>　'+p.w[2]+(p.d==='表'?' → 表':' → 樹形図'));h+='<div class="ans">答え　'+ansTex(p)+'</div></div>';return h}
+  if(p.ch){p.opts.forEach(o=>tx((o.ok?'<b>○</b> ':'× ')+o.t+'<br><span class="note">'+o.why+'</span>'));h+='<div class="ans">答え　'+ansTex(p)+'</div></div>';return h}
+  if(p.mx)p.mxLines.forEach(tx);
+  else{
+    if(p.why)tx('数え方：'+p.why);
+    if(p.part)tx('樹形図：'+p.part);
+    ln(totalTex(p),totalNote(p));
+    if(p.ask!=='total'){const L=goodList(p);tx('あてはまる場合：<b>'+p.nGood+'通り</b>'+(L.length<=15&&!p.hideList?'　'+L.join('，'):''));if(p.ateNote)tx('<span class="note">'+p.ateNote+'</span>')}
+    if(p.pairQ)tx('最も出やすい組：<b>'+p.pairQ.ans+'</b>（'+p.pairQ.note+'）');
+    if(p.fix)tx('<span class="note">'+p.fixHint+'</span>');
+  }
+  if(p.ask==='prob'){const g=gcd(p.nGood,p.T);
+    ln(dfr(p.nGood,p.T)+(g>1?'='+dfr(p.nGood+'\\div '+g,p.T+'\\div '+g)+'='+ftex(ansOf(p)):''),g>1?'約分：分子と分母を同じ '+g+' でわる':'確率 ＝ あてはまる場合 ÷ 全事象（これ以上約分できない）');
+    if(p.comp){const c=p.T-p.nGood;ln('1-'+dfr(c,p.T)+'='+dfr(p.nGood,p.T)+(g>1?'='+ftex(ansOf(p)):''),'1 からひく方法：反対（'+p.comp+'）は '+c+'通り')}
+  }
+  if(p.tree){const q=explTreeP(p);if(q.paths.length<=16){const G=new Set(q.good);h+='<div class="treewrap">'+treeSvg(q,{dy:22,mark:k=>G.has(k)?{c:'gd',t:p.ask==='total'?'○':'◎'}:null,eg:p.ask==='total'?null:egSet(q,q.good.filter(k=>q.paths.some(a=>tKey(a)===k)))})+'</div>'}}
+  h+='<div class="ans">答え　'+ansTex(p)+'</div></div>';
+  return h;
+}
+
+/* ---------- 判定 ---------- */
+function altCounts(p){const n=p.items.length,k=p.k||2;return {P:nPk(n,k),C:nCk(n,k),R:Math.pow(n,k)}}
+/* 全事象（何通り）をまちがえたときの一言 */
+function totalMsg(p,x){
+  const A=altCounts(p),n=p.items.length,k=p.k||2,tr=!!(p.tree||p.plain);
+  if(p.kind==='なし'&&x===A.P)return tr?'順番なしなのに、同じ組（ABとBA）を別々に数えていない？ 枝には自分より後ろの名前だけ。':'順番なしなのに、同じ組（「AとB」と「BとA」）を2回数えていない？ 表の右上半分だけ数える。';
+  if(p.kind==='なし'&&x===A.R)return tr?'同じ人を2回選んだり、同じ組を何回も数えたりしていない？ 自分より後ろの名前だけ。':'表の全部のマスを数えていない？ 対角線（同じものどうし）は×、左下は右上と同じ組。';
+  if(p.kind==='あり'&&x===A.C)return tr?'順番ありなのに、後ろの名前だけにしていない？「ABC」と「BAC」はちがう並び。':'順番ありなのに、右上半分だけ数えていない？「A→B」と「B→A」はちがう。';
+  if(p.kind==='あり'&&x===A.R)return tr?'同じものは2回出ない。枝は1本ずつへる（'+n+' → '+(n-1)+' → …）。':'表の全部のマスを数えていない？ 同じものどうし（対角線）は選べないので数えない。';
+  if(p.kind==='さいころ'&&x===A.P)return tr?'同じものもまた出る。毎回ぜんぶの枝をかく。':'同じもの（同じ目・同じくじ）もまた出る。対角線も数えて、表の全部。';
+  if(p.kind==='さいころ'&&x===A.C)return '半分にはしない。1つ目と2つ目を区別し、同じものもまた出るので'+(tr?'毎回ぜんぶの枝':'表の全部')+'。';
+  if(p.fix&&x===p.T+1)return 'まちがいの枝（✕ をつけた枝）も数えていない？ ✕ の枝は数えない。';
+  if(p.part&&x===p.paths.length)return 'かいてある枝だけでなく、かいていない枝の分も数えよう（'+p.part+'）。';
+  if(tr&&k>=3&&x===n*k&&x!==p.T)return 'たし算ではなく、かけ算。枝は分かれるたびに '+(p.kind==='さいころ'?n+'倍':'ふえる')+'。';
+  if(p.part&&x<p.T)return 'かいてある枝だけでなく、かいていない枝の分も数えよう（'+p.part+'）。';
+  return '';
+}
+/* あてはまる場合の数をまちがえたときの一言 */
+function ateMsg(p,x){
+  const T=p.T,k=p.nGood;
+  if(x===T)return '全事象の数になっている。条件に合うものだけに◎をつけて数える。';
+  if(x===T-k)return '反対のほう（条件に合わないほう）を数えていない？';
+  if(!p.tree&&p.kind==='なし'&&x===2*k)return '同じ組（右上と左下）を2回数えていない？';
+  if(p.part&&p.paths.length&&x<k)return '数え落とし。'+(p.ateNote||'かいていない枝の分も数えた？');
+  if(x>k)return '数えすぎ（'+x+'通り）。1つずつ、条件に合うかを確かめよう。';
+  return '数え落とし（'+x+'通り）。1つずつ、もう一度見直そう。';
+}
+function judgeFrac(p,v){
+  const a=fr(p.nGood,p.T),T=p.T,k=p.nGood;
+  if(feq(v,a)){
+    if(v[1]!==1&&gcd(v[0],v[1])>1)return {res:'retry',msg:'値は合っている！ 最後に約分しよう（分子と分母を同じ数でわる）。'};
+    return {res:'ok'};
+  }
+  const g=gcd(k,T);
+  if(v[1]===1&&v[0]===k)return {res:'ng',msg:'あてはまる場合の数だけになっている。確率は あてはまる場合 ÷ 全事象（分数）で答える。'};
+  if(v[0]>v[1])return {res:'ng',msg:'確率は1より大きくならない。分子と分母が逆になっていない？ 全事象が下（分母）。'};
+  if(g>1&&v[1]===T/g&&v[0]!==k/g)return {res:'ng',msg:'分母は '+T+'÷'+g+'＝'+T/g+' で合っている。約分では、分子も同じ '+g+' でわる：'+k+'÷'+g+'＝'+k/g+'。'};
+  if(g>1&&v[0]===k&&v[1]===T/g)return {res:'ng',msg:'分母だけわっている。約分は、分子と分母を同じ数でわる。'};
+  if(feq(v,fr(T-k,T)))return {res:'ng',msg:'反対のほう（あてはまらないほう）の確率になっていない？'+(p.comp?'「1 からひく」の、ひく前の数を答えていない？':'')};
+  if(p.items){const A=altCounts(p);for(const alt of [A.P,A.C,A.R])if(alt!==T&&(feq(v,fr(k,alt))))return {res:'ng',msg:'分母は全事象の数（'+T+'通り）。'+totalMsg(p,alt)}}
+  return {res:'ng',msg:''};
+}
+function judgeAll(p,r){
+  if(p.cls){const w=[];
+    if(r.j!==p.j)w.push('順番：入れかえテスト。2つを入れかえて意味が変わる → あり、同じ → なし。');
+    if(r.m!==p.m)w.push('また出る：さいころ・硬貨・もどすくじ・じゃんけんの手は、同じものがまた出る。人や、もどさないくじ・カードは2回出ない。');
+    if(r.d!==p.d)w.push('道具：2つ（2回・2個・2人）なら表、3つ以上なら樹形図。');
+    return w.length?{res:'ng',msg:w.join('<br>')}:{res:'ok'}}
+  if(p.ch){const o=p.opts[r];return o.ok?{res:'ok'}:{res:'ng',msg:o.why}}
+  if(p.mx&&r.mx!==p.mx)return {res:'ng',msg:'ア：'+p.mxWhy};
+  if(p.pairQ&&r.pr!==p.pairQ.ans)return {res:'ng',msg:'色の組み合わせがちがう。表のマスに色の組を書いて、いちばん多い組を数えよう（色の組6種類は、同じくらい出るわけではない）。'};
+  if(r.z!=null&&r.z!==p.T)return {res:'ng',msg:'全事象：'+(totalMsg(p,r.z)||'全事象の数がちがう（'+r.z+'通り）。もう一度数えよう。')};
+  if(r.a!=null&&r.a!==p.nGood)return {res:'ng',msg:'あてはまる場合：'+ateMsg(p,r.a)};
+  if(p.ask==='total'){const x=r.v[0];return x===p.T?{res:'ok'}:{res:'ng',msg:totalMsg(p,x)}}
+  if(p.ask==='count'){const x=r.v[0];return x===p.nGood?{res:'ok'}:{res:'ng',msg:ateMsg(p,x)}}
+  const j=judgeFrac(p,r.v);
+  if(p.mx&&j.msg)j.msg='イ：'+j.msg;
+  return j;
+}
+
+/* ---------- 保存 ---------- */
+const STORE='kate-kakuritsu-v2',RUNS='kate-kakuritsu-run-v2',SEEN='kate-kakuritsu-seen-v2',INTRO='kate-kakuritsu-intro-v2';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function saveRun(){if(!QUIZ||QUIZ.mode!=='all')return;const r=ls.get(RUNS,{});if(QUIZ.finished)delete r[QUIZ.key];else r[QUIZ.key]=QUIZ;ls.set(RUNS,r)}
+function clearRun(key){const r=ls.get(RUNS,{});delete r[key];ls.set(RUNS,r)}
+
+/* ---------- 画面 ---------- */
+let QUIZ=null,VIEW='home';
+function show(html){app.innerHTML=html;typeset(app);window.scrollTo(0,0)}
+function midway(){return QUIZ&&!QUIZ.finished&&QUIZ.answered>0}
+function goHome(){
+  if(VIEW==='quiz'&&midway()&&QUIZ.mode==='redo'&&!confirm('いま解いている途中です。ホームにもどりますか？（このやり直しは保存されません）'))return;
+  closeTut();QUIZ=null;renderHome();
+}
+$('homeBtn').onclick=goHome;
+
+function renderHome(){
+  VIEW='home';
+  const st=ls.get(STORE,{}),runs=ls.get(RUNS,{}),seen=ls.get(SEEN,{});
+  let h='<div class="card" id="hTop"><h2>確率（入試 大問2・3）</h2><div class="small">Step0 から順に進もう。数字は毎回かわる。</div>'+
+    '<div class="road">流れ：<b>① 順番は？ また出る？</b> → <b>② 2つなら表・3つ以上なら樹形図</b> → <b>③ 全事象を数える</b> → <b>④ あてはまる場合を数える</b> → 確率 ＝ ④ ÷ ③ → 約分</div></div>';
+  h+='<button class="introbtn" id="introBtn" type="button">📘 はじめに（このアプリの使い方）</button>';
+  h+='<div id="hSets">';
+  for(const s of SETS){
+    const r=st[s.key],run=runs[s.key];
+    let sc='';
+    if(run&&!run.finished&&run.answered>0)sc='<span class="mid">つづき<br>'+Object.keys(run.status).length+'/'+run.total+'問</span>';
+    else if(r)sc='<span>ベスト<br>'+r.best+'/'+r.n+'</span>';
+    const allSeen=TUT_OF[s.key].every(t=>seen[t]);
+    h+='<div class="setrow" id="row-'+s.key+'"><button class="setbtn '+s.key+'" data-set="'+s.key+'" type="button"><span class="st"><b>'+s.title+'</b><small>'+s.sub+'</small></span><span class="sc'+(r&&r.best===r.n?' done':'')+'">'+sc+'</span></button>'+
+      '<button class="ptbtn" id="pt-'+s.key+'" data-pt="'+s.key+'" type="button">📘 ポイント'+(allSeen?'<small>✔ 見た</small>':'')+'</button></div>';
+  }
+  h+='</div><button class="labbtn" id="hLab" type="button">🧪 <b>表で数える</b>（自分で動かす）<br><span class="small">数え方と人数を選んで、マスをタップ。マスに和・積も書ける。確率がその場で出る。</span></button>';
+  h+='<button class="labbtn" id="hLabT" type="button">🧪 <b>樹形図で数える</b>（自分で動かす）<br><span class="small">ものと数え方を選ぶと、枝が1本ずつのびる。順番なしは候補が減っていく。</span></button>';
+  h+='<details class="card"><summary><b>確率の型（まとめ）</b></summary>'+matomeHtml()+'</details>';
+  show(h);
+  app.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>openSet(b.dataset.set));
+  app.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>openPt(b.dataset.pt,{type:'home'}));
+  $('hLab').onclick=()=>renderLab({type:'home'});
+  $('hLabT').onclick=()=>renderLabT({type:'home'});
+  $('introBtn').onclick=()=>openIntro();
+}
+function matomeHtml(){
+  return '<ol class="small" style="padding-left:1.3em;color:var(--ink)"><li><b>順番</b>は？（入れかえテスト）・<b>同じものがまた出る</b>？</li><li><b>2つ</b>（2回・2個・2人）なら<b>表</b>、<b>3つ以上</b>なら<b>樹形図</b></li><li>同じ色の球・同じ当たりくじも、名前をつけて区別する（赤1・赤2、あ1・あ2）</li><li><b>全事象</b>（起こりうるすべての場合）を数える → <b>あてはまる場合</b>を数える → 確率 ＝ あてはまる場合 ÷ 全事象 → 約分</li></ol>'+
+  '<table class="mtm"><tr><th></th><th>問題文のことば</th><th>表</th><th>樹形図</th></tr>'+
+  '<tr><th>順番なし</th><td>「同時に」「一度に」「◯人を選ぶ」「2個取り出す」</td><td>右上半分<br>'+M('n\\times(n-1)\\div 2')+'</td><td>自分より後ろの名前だけ（候補が減る）</td></tr>'+
+  '<tr><th>順番あり<br>（もどさない）</th><td>「続けて」「AさんがひいてBさんがひく」「委員長と副委員長」「並ぶ」</td><td>対角線以外<br>'+M('n\\times(n-1)')+'</td><td>同じものは1回だけ（枝が1本ずつへる）</td></tr>'+
+  '<tr><th>また出る</th><td>「さいころ」「硬貨」「もどしてから」「じゃんけん」</td><td>表の全部<br>'+M('n\\times n')+'</td><td>毎回ぜんぶの枝（かけ算）</td></tr></table>'+
+  '<div class="small">「〜ない」「少なくとも1つ」は、数えやすいほう（少ないほう）を数える。反対のほうが少なければ、反対を数えて 1 からひく。確率 '+M('\\dfrac{1}{6}')+' は「必ず6回に1回」ではない。</div>';
+}
+
+function openSet(key){
+  closeTut();
+  const run=ls.get(RUNS,{})[key];
+  if(run&&!run.finished&&run.answered>0){
+    const s=setOf(key);
+    show('<div class="card"><h2>'+s.title+'</h2><p>前のつづきがあります（'+Object.keys(run.status).length+'/'+run.total+'問 答えた）。</p><div class="btns"><button class="btn" id="resume" type="button">つづきから</button><button class="btn sub" id="fresh" type="button">はじめから（数字を変えて）</button><button class="btn sub" id="bk" type="button">ホームにもどる</button></div></div>');
+    $('resume').onclick=()=>{QUIZ=run;renderQ()};
+    $('fresh').onclick=()=>{clearRun(key);startSet(key)};
+    $('bk').onclick=renderHome;return;
+  }
+  startSet(key);
+}
+function startSet(key,redoProbs){
+  const s=setOf(key);
+  const list=redoProbs||s.gen(TUT_TEXTS());
+  const probs={};list.forEach((p,i)=>{p.no='('+(i+1)+')';probs[p.id]=p});
+  QUIZ={key:key,probs:probs,order:list.map(p=>p.id),queue:list.map(p=>p.id),status:{},retried:{},miss:{},firstOk:0,answered:0,total:list.length,mode:redoProbs?'redo':'all',finished:false};
+  saveRun();renderQ();
+}
+function progHtml(){const Q=QUIZ;return '<div class="prog">'+Q.order.map(id=>'<i class="'+(Q.status[id]||'')+(Q.queue[0]===id?' now':'')+'"></i>').join('')+'</div>'}
+function fracIn(){return '<span class="frac"><input class="num" id="inN" inputmode="numeric" autocomplete="off" aria-label="分子（整数のときはここだけ）"><span class="bar"></span><input class="num" id="inD" inputmode="numeric" autocomplete="off" aria-label="分母"></span>'}
+function intIn(id,lab){return '<input class="num" id="'+id+'" inputmode="numeric" autocomplete="off" aria-label="'+lab+'">'}
+function qHtml(p,s){
+  let h='';
+  if(s&&s.tag&&(p.tree||p.kind)&&!p.cls&&!p.ch&&!p.mx)h+=kTag(p);
+  if(p.pre)h+='<span class="pre">'+p.pre+'</span>';
+  h+=qText(p);
+  if(p.src)h+='<span class="src">'+p.src+'</span>';
+  return h;
+}
+function hasTool(p){return !p.cls&&!p.ch&&!p.mx&&!p.plain}
+function inputsHtml(p,pickOn){
+  if(p.cls)return '<div class="clsq"><div class="small">順番</div><div class="seg" data-g="j"><button type="button" data-v="あり">あり</button><button type="button" data-v="なし">なし</button></div>'+
+    '<div class="small">同じものがまた出る</div><div class="seg" data-g="m"><button type="button" data-v="はい">はい</button><button type="button" data-v="いいえ">いいえ</button></div>'+
+    '<div class="small">道具</div><div class="seg" data-g="d"><button type="button" data-v="表">表</button><button type="button" data-v="樹形図">樹形図</button></div></div>';
+  if(p.ch)return '<div class="opts" id="opts">'+p.opts.map((o,i)=>'<button type="button" data-o="'+i+'">'+o.t+'</button>').join('')+'</div>';
+  let h='';
+  if(p.mx)h+='<div class="small">ア　この考えは正しい？</div><div class="seg" id="mxs"><button type="button" data-mx="○">○ 正しい</button><button type="button" data-mx="×">× まちがい</button></div><div class="small">イ　正しい確率</div>';
+  if(p.pairQ)h+='<div class="small">'+(pickOn?'② ':'')+'最も出やすい色の組み合わせ</div><div class="seg" id="prs">'+p.pairQ.opts.map(o=>'<button type="button" data-pr="'+o+'">'+o+'</button>').join('')+'</div>';
+  if(p.ask==='prob'){
+    if(!p.simple)h+=(pickOn&&!p.pairQ?'<div class="small">② 数えて、確率を出す</div>':'')+'<div class="zrow"><span class="zl">全事象（起こりうるすべての場合）の数</span>'+intIn('inZ','全事象の場合の数')+'<span class="lbl">通り</span></div><div class="zrow"><span class="zl">あてはまる場合の数</span>'+intIn('inA','あてはまる場合の数')+'<span class="lbl">通り</span></div><div class="small">確率</div>';
+    h+='<div class="ansrow">'+fracIn()+'</div><div class="small">分数は、上の欄に分子・下の欄に分母。</div>';
+  }else h+=(pickOn?'<div class="small">② 答え</div>':'')+'<div class="ansrow">'+intIn('inN','答え')+'<span class="lbl">通り</span></div>';
+  return h;
+}
+function pickLabels(p){return p.tree?[['なし','順番なし'],['あり','順番あり（同じものは1回）'],['さいころ','また出る（毎回ぜんぶ）']]:[['なし','順番なし'],['あり','順番あり（もどさない）'],['さいころ','また出る（同じものも）']]}
+function renderQ(){
+  VIEW='quiz';
+  const Q=QUIZ;if(!Q.queue.length)return finish();
+  const p=Q.probs[Q.queue[0]],s=setOf(Q.key);
+  const again=!!Q.retried[p.id]||Q.mode==='redo';
+  const tool=hasTool(p),pickOn=tool&&!!s.pick,btnMode=tool&&!pickOn&&(p.tree?s.tree==='btn':s.tbl==='btn');
+  let h='<div class="card"><div class="small">'+s.title+(Q.mode==='redo'?'（まちがえた問題）':'')+'</div>'+progHtml();
+  if(again)h+='<div class="hint">まちがえた問題をもう一度。</div>';else if(s.hint)h+='<div class="hint">★ '+s.hint+'</div>';
+  h+='<div class="qno">'+p.no+'</div><div class="qtext">'+qHtml(p,s)+'</div>';
+  if(pickOn)h+='<div class="small">① まず、どの数え方？（問題文のことばを見て）</div><div class="seg" id="pick">'+pickLabels(p).map(x=>'<button type="button" data-pick="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div id="pickfb"></div>';
+  if(btnMode)h+='<button class="btn sub" id="showTbl" type="button">'+(p.tree?'樹形図を出す':'表を出す')+'</button>';
+  if(tool)h+='<div id="tbl"></div>';
+  h+='<div id="inp">'+inputsHtml(p,pickOn)+'</div><div id="fb"></div><div class="btns" id="act"><button class="btn" id="ansBtn" type="button">答え合わせ</button><button class="btn sub" id="idk" type="button">わからない</button></div>';
+  h+='<div class="linkrow"><button class="linkbtn" id="toPt" type="button">📘 この Step のポイント</button><button class="linkbtn" id="toList" type="button">ホームにもどる</button></div></div>';
+  show(h);
+  p._pickOk=!pickOn;p._sel=p.cls?{}:undefined;p._mx=null;p._pr=null;
+  const drawTool=()=>{if(p.tree)drawTree($('tbl'),p,p.fix?'fix':(s.tree==='btn'?'show':'grow'));else drawTable($('tbl'),p)};
+  if(tool&&!pickOn&&!btnMode)drawTool();
+  if(btnMode)$('showTbl').onclick=()=>{drawTool();$('showTbl').style.display='none'};
+  if(pickOn)app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    if(p._pickOk)return;
+    app.querySelectorAll('[data-pick]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    const r=pickMsg(p,b.dataset.pick);const pf=$('pickfb');pf.className='pickfb '+(r.ok?'ok':'ng');pf.textContent=r.msg;
+    if(r.ok){p._pickOk=true;app.querySelectorAll('[data-pick]').forEach(x=>x.disabled=true);drawTool()}
+    else{Q.miss[p.id]=true;b.disabled=true}
+  });
+  app.querySelectorAll('.clsq .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');p._sel[g.dataset.g]=b.dataset.v}));
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-o]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');p._sel=+b.dataset.o});
+  app.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-mx]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');p._mx=b.dataset.mx});
+  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-pr]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');p._pr=b.dataset.pr});
+  app.querySelectorAll('input.num').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();const b=$('ansBtn');if(b&&!b.disabled)b.click()}}));
+  $('ansBtn').onclick=()=>submit(p);
+  $('idk').onclick=()=>giveUp(p);
+  $('toPt').onclick=()=>openPt(Q.key,{type:'quiz'});
+  $('toList').onclick=()=>{if(Q.mode==='redo'&&midway()&&!confirm('ホームにもどりますか？（このやり直しは保存されません）'))return;QUIZ=null;renderHome()};
+}
+function pickMsg(p,v){
+  const ans=p.kind,tr=!!p.tree;
+  if(v===ans){
+    if(v==='なし')return {ok:true,msg:'○ 順番なし。入れかえても同じ → '+(tr?'枝には自分より後ろの名前だけ（候補が減っていく）。':'表の右上半分だけ数える。')};
+    if(v==='あり')return {ok:true,msg:'○ 順番あり。入れかえると意味が変わる。同じものは2回出ない → '+(tr?'枝が1本ずつへる。':'対角線以外ぜんぶ数える。')};
+    return {ok:true,msg:'○ '+(tr&&p.headers?p.headers.join('・')+'を区別して':'1つ目・2つ目を区別して')+'、同じものもまた出る → '+(tr?'毎回ぜんぶの枝をかく（かけ算）。':'表の全部（対角線も）を数える。')};
+  }
+  if(ans==='さいころ'&&v==='あり')return {ok:false,msg:'おしい。区別があるので「順番あり」のなかま。でも、'+(p.type==='lots'?'くじをもどすので同じくじ':p.tree?'同じ面・同じ手':'同じ目・同じ面')+'もまた出る。もう一度えらぼう。'};
+  if(ans==='あり'&&v==='さいころ')return {ok:false,msg:'順番ありは合っている。でも、同じ人・同じカード・もどさないくじは2回出ない。もう一度えらぼう。'};
+  if(ans==='さいころ'&&v==='なし'){const who=p.type==='dice'?'大小':p.type==='lots'?'Aさん・Bさん':p.tree&&p.headers?p.headers.join('・'):'1つ目・2つ目',same=p.type==='dice'?'目':p.type==='lots'?'くじ':p.type==='cube'?'面':JK.indexOf(p.items[0])>=0?'手':'面';
+    return {ok:false,msg:(/同時に/.test(p.scene)?'「同時に」でも、':'')+who+'の区別がある（入れかえると別の出方）。そのうえ、同じ'+same+'もまた出る。もう一度えらぼう。'}}
+  if(v==='さいころ')return {ok:false,msg:'同じ人・同じカード・同じ球を2回取ることはできない。入れかえテストで「あり」か「なし」かを決めよう。'};
+  return {ok:false,msg:'入れかえテスト：2つを入れかえた例を作って、意味が変わるか考えよう（変わる → あり、同じ → なし）。問題文のことばにも注目。'};
+}
+function readInt(id,label){const n=normDigits($(id).value);if(n.err)return {err:label+numErr(n,'int')};return {v:n.v}}
+function readAns(p){
+  if(p.cls){const s=p._sel||{};if(!s.j||!s.m||!s.d)return {err:'「順番」「また出る」「道具」の3つをえらんでね。'};return {v:s}}
+  if(p.ch){if(p._sel==null)return {err:'1つえらんでね。'};return {v:p._sel}}
+  const r={};
+  if(p.mx){if(!p._mx)return {err:'ア の ○ か × をえらんでね。'};r.mx=p._mx}
+  if(p.pairQ){if(!p._pr)return {err:'色の組み合わせをえらんでね。'};r.pr=p._pr}
+  if(p.ask==='prob'&&!p.simple){const z=readInt('inZ','全事象の場合の数：');if(z.err)return z;const a=readInt('inA','あてはまる場合の数：');if(a.err)return a;r.z=z.v;r.a=a.v}
+  const n=normDigits($('inN').value);if(n.err)return {err:(p.ask==='prob'?'確率：':'')+numErr(n,p.ask==='prob'?'frac':'int')};
+  if(p.ask!=='prob'){r.v=[n.v,1];return {v:r}}
+  const dEl=$('inD');let d={v:1};
+  if(dEl){d=normDigits(dEl.value);if(d.err==='empty')d={v:1};else if(d.err)return {err:'確率：'+numErr(d,'frac')}}
+  if(d.v===0)return {err:'分母に 0 は入れられない。'};
+  r.v=[n.v,d.v];return {v:r};
+}
+function lockInputs(){app.querySelectorAll('#inp input,#inp button,#pick button,#showTbl,#growAll').forEach(el=>el.disabled=true)}
+function submit(p){
+  const Q=QUIZ,fb=$('fb');
+  const warn=t=>{fb.innerHTML='<div class="fb osii">'+t+'</div>';typeset(fb)};
+  if(!p._pickOk){warn('先に ① で数え方をえらんでね。合ってから答えを入れよう。');return}
+  const box=$('tbl');
+  if(p.fix&&(!box||!box._st||!box._st.mk.size)){warn('まちがっている枝の先をタップして ✕ をつけてから答えよう。');return}
+  const r=readAns(p);if(r.err){warn(r.err);return}
+  let j=judgeAll(p,r.v);
+  if(p.fix&&j.res!=='retry'){const w=new Set(p.wrong),mk=box._st.mk;if(!(mk.size===w.size&&[...mk].every(x=>w.has(x))))j={res:'ng',msg:'✕ をつける枝がちがう。'+p.fixHint}}
+  if(j.res==='retry'){fb.innerHTML='<div class="fb osii"><b class="big">おしい！</b> '+j.msg+'</div>';return}
+  Q.answered++;lockInputs();
+  const ok=j.res==='ok';
+  if(ok){if(!Q.retried[p.id]&&!Q.miss[p.id])Q.firstOk++;Q.status[p.id]='ok';
+    fb.innerHTML='<div class="fb ok"><b class="big">○ 正解！</b>'+(Q.miss[p.id]&&!Q.retried[p.id]?'<div class="small">数え方のえらび直しがあったので、「はじめて正解」には数えない。</div>':'')+'</div><details><summary>解説を見る</summary>'+explHtml(p)+'</details>'}
+  else{markWrong(p);
+    fb.innerHTML='<div class="fb ng"><b class="big">× ちがう</b>'+(j.msg?'<div>'+j.msg+'</div>':'')+'<div>正しい答え：'+ansTex(p)+'</div></div>'+explHtml(p)+ptLink()}
+  if(box)markTool(box,p);
+  typeset(fb);setNext(!ok);
+}
+function ptLink(){return '<div class="btns"><button class="btn pt" id="ptAfter" type="button">📘 動く解説（この Step のポイント）を見る</button></div>'}
+function giveUp(p){
+  const Q=QUIZ,fb=$('fb');Q.answered++;lockInputs();markWrong(p);
+  fb.innerHTML='<div class="fb ng"><b class="big">解き方を見よう</b><div>答え：'+ansTex(p)+'</div></div>'+explHtml(p)+ptLink();
+  const box=$('tbl');if(box&&hasTool(p))markTool(box,p);
+  typeset(fb);setNext(true);
+}
+function markTool(box,p){if(p.tree)markTree(box,p);else markAnswer(box,p)}
+function markWrong(p){const Q=QUIZ;Q.status[p.id]='ng';if(!Q.retried[p.id]){Q.retried[p.id]=true;Q.queue.push(p.id)}}
+function setNext(wrong){
+  const Q=QUIZ;Q.queue.shift();
+  saveRun();
+  const pa=$('ptAfter');if(pa)pa.onclick=()=>openPt(Q.key,{type:'quiz'});
+  const act=$('act');
+  act.innerHTML='<button class="btn go" id="nextBtn" type="button">'+(Q.queue.length?'次へ':'結果を見る')+'</button>';
+  const b=$('nextBtn');b.onclick=renderQ;
+  try{b.focus({preventScroll:true})}catch(e){}
+  const fb=$('fb'),hd=document.querySelector('header');
+  const top=fb.getBoundingClientRect().top,bottom=b.getBoundingClientRect().bottom,hh=hd?hd.getBoundingClientRect().height:0;
+  if(bottom>window.innerHeight){const need=bottom-window.innerHeight+12;const maxUp=top-hh-8;window.scrollBy(0,Math.max(0,wrong?Math.min(need,maxUp):need))}
+}
+function finish(){
+  VIEW='result';
+  const Q=QUIZ;Q.finished=true;
+  const wrongIds=Q.order.filter(id=>Q.retried[id]);
+  if(Q.mode==='all'){const st=ls.get(STORE,{});const prev=st[Q.key];st[Q.key]={best:Math.max(prev?prev.best:0,Q.firstOk),n:Q.total};ls.set(STORE,st);clearRun(Q.key)}
+  const s=setOf(Q.key);
+  let h='<div class="card"><div class="small">'+s.title+'</div><div class="result-big">'+Q.firstOk+' / '+Q.total+' 問</div><div class="small" style="text-align:center">はじめて解いて正解した数'+(Q.mode==='redo'?'（まちがえた問題だけ）':'')+'</div>';
+  if(!wrongIds.length&&Q.firstOk===Q.total)h+='<div class="fb ok" style="text-align:center"><b class="big">全問正解！</b></div>';
+  if(wrongIds.length){h+='<h3>まちがえた問題（'+wrongIds.length+'問）</h3><div class="mlist">';
+    for(const id of wrongIds){const p=Q.probs[id];h+='<div class="mi"><div class="qno">'+p.no+'</div><div class="qtext">'+qHtml(p,s)+'</div><div>答え：'+ansTex(p)+'</div><details><summary>解説を見る</summary>'+explHtml(p)+'</details></div>'}
+    h+='</div>'}
+  if(s.star)h+='<div class="hint">★ '+s.star+'</div>';
+  h+='<div class="btns">';
+  if(wrongIds.length)h+='<button class="btn" id="redo" type="button">まちがえた問題だけもう一度</button>';
+  h+='<button class="btn sub" id="again" type="button">もう一度（数字を変えて）</button><button class="btn pt" id="rPt" type="button">📘 この Step のポイント</button><button class="btn sub" id="rLab" type="button">🧪 表で数える</button><button class="btn sub" id="rLabT" type="button">🧪 樹形図で数える</button><button class="btn sub" id="rHome" type="button">ホームにもどる</button></div></div>';
+  show(h);
+  const key=Q.key;
+  if(wrongIds.length)$('redo').onclick=()=>startSet(key,wrongIds.map(id=>Object.assign({},Q.probs[id])));
+  $('again').onclick=()=>startSet(key);
+  $('rPt').onclick=()=>openPt(key,{type:'result'});
+  $('rLab').onclick=()=>renderLab({type:'result'});
+  $('rLabT').onclick=()=>renderLabT({type:'result'});
+  $('rHome').onclick=()=>{QUIZ=null;renderHome()};
+}
+
+/* ---------- 問題の表 ---------- */
+function cellKind(p,i,j){if(p.kind!=='さいころ'&&i===j)return 'd';if(p.kind==='なし'&&j<i)return 'l';return ''}
+function cellLab(p,i,j){
+  const a=p.items[i],b=p.items[j];
+  if(p.lab==='2けた')return a+b;if(p.lab==='sum')return String(num(a)+num(b));if(p.lab==='prod')return String(num(a)*num(b));
+  if(p.lab==='color'){const o=p.colOrder,x=col(a),y=col(b);return o.indexOf(x)<=o.indexOf(y)?x+y:y+x}
+  return '';
+}
+function labNote(p){return p.lab==='sum'?'マスの数＝2つの和。':p.lab==='prod'?'マスの数＝2つの積。':p.lab==='color'?'マスの字＝2つの色の組。':p.lab==='2けた'?'マスの数＝できる2けたの整数。':''}
+function drawTable(box,p){
+  const items=p.items,n=items.length,mark=p.ask==='total'?'○':'◎';
+  let h='<div class="tblinfo">'+p.axis+'。'+labNote(p)+'数えるマスをタップすると'+mark+'がつく（もう一度タップで消える）。灰色のマスをタップすると、数えない理由が出る。</div><div class="tablewrap"><table class="pt'+(p.lab&&p.lab!=='2けた'?' lb':'')+'"><tr><th class="corner"></th>'+items.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
+  for(let i=0;i<n;i++){h+='<tr><th>'+esc(items[i])+'</th>';
+    for(let j=0;j<n;j++){const ck=cellKind(p,i,j);
+      if(ck)h+='<td class="'+(ck==='d'?'x':'gr')+'" data-k="'+i+'-'+j+'" data-off="'+ck+'">'+(ck==='d'?'×':'')+'</td>';
+      else h+='<td class="c" data-k="'+i+'-'+j+'">'+esc(cellLab(p,i,j))+'</td>'}
+    h+='</tr>'}
+  h+='</table></div><div class="tblinfo"><span id="mkc">'+mark+'：0個</span></div><div class="tblmsg" id="tblmsg"></div>';
+  box.innerHTML=h;box.dataset.on='1';
+  const msg=box.querySelector('#tblmsg');let mk=0;
+  box.querySelectorAll('td[data-off]').forEach(td=>td.onclick=()=>{
+    if(box.dataset.lock)return;
+    const ij=td.dataset.k.split('-').map(Number),A=items[ij[0]],B=items[ij[1]];
+    msg.textContent=td.dataset.off==='d'?'「'+A+'と'+A+'」：同じものを2回とることはできない → 数えない。':'「'+A+'と'+B+'」は「'+B+'と'+A+'」と同じ組（順番なし）→ 右上のマスで数えるので、ここは数えない。'});
+  box.querySelectorAll('td.c').forEach(td=>{td.dataset.lab=td.textContent;td.onclick=()=>{
+    if(box.dataset.lock)return;
+    const on=td.classList.toggle('mk');td.innerHTML=on?(td.dataset.lab?'<b>'+esc(td.dataset.lab)+'</b>':mark):esc(td.dataset.lab);mk+=on?1:-1;box.querySelector('#mkc').textContent=mark+'：'+mk+'個'}});
+}
+/* 答え合わせのあと、表に正しい◎を重ねる */
+function markAnswer(box,p){
+  if(!box.dataset.on)drawTable(box,p);
+  const sb=$('showTbl');if(sb)sb.style.display='none';
+  box.dataset.lock='1';
+  const good=new Set(p.good),mark=p.ask==='total'?'○':'◎';let used=false;
+  box.querySelectorAll('td[data-k]').forEach(td=>{
+    const k=td.dataset.k,ij=k.split('-').map(Number),ck=cellKind(p,ij[0],ij[1]),marked=td.classList.contains('mk');
+    if(marked)used=true;
+    if(ck){td.className=ck==='d'?'x':'gr';td.textContent=ck==='d'?'×':'';return}
+    const L=cellLab(p,ij[0],ij[1]);
+    if(good.has(k))td.className=marked?'okc':'miss';
+    else td.className=marked?'bad':'';
+    td.innerHTML=good.has(k)?(L?'<b>'+esc(L)+'</b>':mark):(marked?'✕':esc(L));
+  });
+  box.querySelector('.tblinfo').textContent='答え合わせの表（'+p.axis+'）';
+  box.querySelector('#mkc').textContent='正しい'+mark+'：'+p.nGood+'個';
+  box.querySelector('#tblmsg').innerHTML='<div class="legend">'+(used?'<b class="g">緑</b>＝合っている　<b class="o">点線</b>＝数え落とし　<b class="r">赤</b>＝あてはまらないのに数えた':'<b class="g">緑</b>が、'+(p.ask==='total'?'数えるマス':'あてはまるマス'))+'</div>';
+  if(!used)box.querySelectorAll('td.miss').forEach(td=>td.className='ans');
+}
+
+/* ---------- 問題の樹形図（タップで枝がのびる） ---------- */
+function revealSeq(els,iv,id,done){
+  els.forEach((e,i)=>{e.classList.remove('th');e.classList.add('trv')});
+  els.forEach((e,i)=>setTimeout(()=>{if(id!=null&&id!==TREE_ANIM)return;e.classList.add('on');if(i===els.length-1&&done)done()},40+i*iv));
+  if(!els.length&&done)done();
+}
+let TREE_ANIM=0;
+function childEls(svg,key){
+  const q='[data-par="'+key.replace(/"/g,'\\"')+'"]';
+  return [...svg.querySelectorAll(q)].sort((a,b)=>(+a.dataset.o)-(+b.dataset.o)||(a.tagName==='line'?-1:b.tagName==='line'?1:0));
+}
+function drawTree(box,p,mode){
+  const st={R:new Set(),mk:new Set()};box._st=st;
+  const fix=mode==='fix',sym=fix?'✕':(p.ask==='total'?'○':'◎');
+  if(mode!=='grow')p.paths.forEach(a=>{for(let d=1;d<p.k;d++)st.R.add(tKey(a.slice(0,d)))});
+  let h='<div class="tblinfo">'+(p.part?'<b>'+p.part+'</b><br>':'')+(fix?'まちがっている枝の先をタップすると ✕ がつく（もう一度タップで消える）。':(mode==='grow'?'点線の四角をタップすると、その先の枝がのびる。':'')+'枝の先をタップすると'+sym+'がつく。')+'</div>';
+  h+='<div class="treewrap">'+treeSvg(p,{vis:(key,d,par)=>d===1||st.R.has(par),grow:key=>!st.R.has(key),tap:1})+'</div>';
+  if(mode==='grow')h+='<button class="btn sub sm" id="growAll" type="button">全部の枝をのばす</button>';
+  h+='<div class="tblinfo"><span id="mkc">'+sym+'：0個</span></div><div class="tblmsg" id="tblmsg"></div>';
+  box.innerHTML=h;box.dataset.on='1';
+  const svg=box.querySelector('svg'),id=++TREE_ANIM;
+  const grow=key=>{if(st.R.has(key))return [];st.R.add(key);const g=svg.querySelector('.nd[data-n="'+key+'"]');if(g){g.classList.remove('grow');const h=g.querySelector('.hit2');if(h)h.remove()}return childEls(svg,key)};
+  svg.querySelectorAll('.nd').forEach(g=>{if(+g.dataset.d<p.k)g.addEventListener('click',()=>{if(box.dataset.lock||g.classList.contains('th'))return;revealSeq(grow(g.dataset.n),150,id)})});
+  if(mode==='grow')$('growAll').onclick=()=>{
+    $('growAll').disabled=true;
+    let d=1;const step=()=>{if(d>=p.k||box.dataset.lock)return;const els=[];svg.querySelectorAll('.nd[data-d="'+d+'"]').forEach(g=>{if(!g.classList.contains('th'))els.push(...grow(g.dataset.n))});d++;revealSeq(els,Math.max(40,Math.min(110,1200/Math.max(1,els.length))),id,step)};step()};
+  svg.querySelectorAll('.lf').forEach(g=>g.addEventListener('click',()=>{
+    if(box.dataset.lock||g.classList.contains('th'))return;
+    const k=g.dataset.k,on=!st.mk.has(k);if(on)st.mk.add(k);else st.mk.delete(k);
+    g.classList.toggle(fix?'xx':'mk',on);g.querySelector('.mkt').textContent=on?sym:'';
+    box.querySelector('#mkc').textContent=sym+'：'+st.mk.size+'個'}));
+}
+function markTree(box,p){
+  if(!box.dataset.on)drawTree(box,p,'show');
+  const sb=$('showTbl');if(sb)sb.style.display='none';
+  box.dataset.lock='1';TREE_ANIM++;
+  const svg=box.querySelector('svg'),st=box._st,good=new Set(p.good),wrong=new Set(p.wrong||[]),sym=p.ask==='total'?'○':'◎';
+  svg.querySelectorAll('.th,.trv').forEach(e=>{e.classList.remove('th');e.classList.add('trv','on')});
+  svg.querySelectorAll('.nd.grow').forEach(g=>g.classList.remove('grow'));
+  const used=st.mk.size>0;let shownGood=0;
+  svg.querySelectorAll('.lf').forEach(g=>{
+    const k=g.dataset.k,m=st.mk.has(k),t=g.querySelector('.mkt');g.classList.remove('mk','xx');
+    if(p.fix){if(wrong.has(k)){g.classList.add('dd');if(!m)g.classList.add('miss');t.textContent='✕'}else if(m){g.classList.add('bad');t.textContent='？'}return}
+    if(good.has(k)){shownGood++;g.classList.add(m?'okc':(used?'miss':'ans'));t.textContent=sym}
+    else{if(m){g.classList.add('bad');t.textContent='✕'}else t.textContent=''}
+  });
+  const eg=egSet(p,p.fix?p.paths.map(tKey).filter(k=>!wrong.has(k)):[...good].filter(k=>p.paths.some(a=>tKey(a)===k)));
+  if(p.ask!=='total'||p.fix)svg.querySelectorAll('line.ed').forEach(l=>{if(eg.has(l.dataset.n))l.classList.add('eg')});
+  box.querySelector('.tblinfo').innerHTML=(p.part?'<b>'+p.part+'</b><br>':'')+'答え合わせの樹形図';
+  box.querySelector('#mkc').textContent=p.fix?'まちがいの枝：'+wrong.size+'本　正しい枝の先：'+p.T+'本':'正しい'+sym+'：'+(p.part?'かいた枝の中に '+shownGood+'個（全部で '+p.nGood+'個）':p.nGood+'個');
+  box.querySelector('#tblmsg').innerHTML='<div class="legend">'+(p.fix?'<b class="r">✕</b>＝まちがいの枝（<b class="o">点線</b>＝✕ のつけ忘れ）　<b class="r">？</b>＝正しい枝に ✕ をつけた　<b class="g">緑の線</b>＝正しい枝':(used?'<b class="g">緑</b>＝合っている　<b class="o">点線</b>＝数え落とし　<b class="r">赤✕</b>＝あてはまらないのに数えた':'<b class="g">緑</b>が、'+(p.ask==='total'?'数える枝の先':'あてはまる枝の先'))+(p.ask!=='total'?'　<b class="g">緑の線</b>＝あてはまる枝の道':''))+'</div>';
+}
+
+/* ---------- 🧪 表で数える ---------- */
+function renderLab(ret){
+  VIEW='lab';closeTut();
+  let h='<div class="card"><h2>🧪 表で数える</h2><div class="small">数え方と人数を選んで、あてはまるマスをタップしよう。1マスをタップすると、入れかえたマス（反対側）も光る。</div>'+
+  '<div class="small" style="margin-top:6px">数え方</div><div class="seg" id="kk"><button data-k="なし" class="sel" type="button">順番なし</button><button data-k="あり" type="button">順番あり（もどさない）</button><button data-k="さいころ" type="button">また出る（全部）</button></div>'+
+  '<div class="small">いくつから選ぶ</div><div class="seg" id="kn"><button data-n="3" type="button">3</button><button data-n="4" class="sel" type="button">4</button><button data-n="5" type="button">5</button><button data-n="6" type="button">6</button></div>'+
+  '<div class="small">もの</div><div class="seg" id="km"><button data-m="abc" class="sel" type="button">A, B, C…</button><button data-m="num" type="button">1, 2, 3…</button></div>'+
+  '<div class="small">マスに書く（数のとき）</div><div class="seg" id="kl"><button data-l="" class="sel" type="button">書かない</button><button data-l="sum" type="button">和</button><button data-l="prod" type="button">積</button></div>'+
+  '<div class="hint" id="kexp"></div><div id="ktbl"></div><div class="readout" id="kro"></div><div class="tblmsg" id="kmsg"></div>'+
+  '<div class="btns"><button class="btn sub" id="kclr" type="button">◎を全部消す</button><button class="btn sub" id="lb" type="button">'+(ret.type==='result'?'結果にもどる':'ホームにもどる')+'</button></div></div>';
+  const saved=QUIZ;
+  show(h);
+  $('lb').onclick=()=>{if(ret.type==='result'&&saved){QUIZ=saved;finish()}else{QUIZ=null;renderHome()}};
+  let n=4,k='なし',m='abc',l='';
+  const sel=(id,attr,fn)=>app.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{if(b.disabled)return;app.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fn(b.dataset[attr]);draw()});
+  sel('kn','n',v=>n=parseInt(v,10));sel('kk','k',v=>k=v);sel('km','m',v=>{m=v;if(m!=='num'){l='';app.querySelectorAll('#kl button').forEach(x=>x.classList.toggle('sel',x.dataset.l===''))}});sel('kl','l',v=>l=v);
+  $('kclr').onclick=draw;
+  function draw(){
+    app.querySelectorAll('#kl button').forEach(b=>b.disabled=m!=='num'&&b.dataset.l!=='');
+    const items=(m==='num'?'123456':'ABCDEF').slice(0,n).split('');
+    const N=items.length,T=k==='なし'?N*(N-1)/2:k==='あり'?N*(N-1):N*N;
+    const P={items:items,lab:m==='num'?l:'',k:2};
+    $('kexp').innerHTML=k==='なし'?'順番なし：「AとB」と「BとA」は同じ → 右上半分だけ。全部 '+M(N+'\\times '+(N-1)+'\\div 2='+T)+' 通り':k==='あり'?'順番あり（もどさない）：「A→B」と「B→A」はちがう・同じものは2回出ない → 対角線以外ぜんぶ。全部 '+M(N+'\\times '+(N-1)+'='+T)+' 通り':'また出る：同じもの（1と1）も出る → 表の全部。全部 '+M(N+'\\times '+N+'='+T)+' 通り'+(N===6&&m==='num'?'（大小2つのさいころと同じ）':'');
+    let t='<div class="tblinfo">'+(k==='なし'?'たて・よこ＝選ぶ2つ':'たて＝1つ目（先）、よこ＝2つ目（あと）')+'</div><div class="tablewrap"><table class="pt tt'+(P.lab?' lb':'')+'"><tr><th class="corner"></th>'+items.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+    for(let i=0;i<N;i++){t+='<tr><th>'+items[i]+'</th>';for(let j=0;j<N;j++){const d=k!=='さいころ'&&i===j,lo=k==='なし'&&j<i;const L=cellLab(P,i,j);
+      t+=d?'<td class="x">×</td>':lo?'<td class="gr" data-k="'+i+'-'+j+'"></td>':'<td class="c" data-k="'+i+'-'+j+'" data-lab="'+L+'">'+L+'</td>'}t+='</tr>'}
+    $('ktbl').innerHTML=t+'</table></div>';
+    $('kmsg').textContent='';
+    const upd=()=>{const c=app.querySelectorAll('#ktbl td.mk').length;$('kro').innerHTML='◎ '+c+'個 ／ 全部 '+T+'通り　→　確率 '+M(dfr(c,T)+(c&&gcd(c,T)>1?' = '+ftex(fr(c,T)):''));typeset($('kro'))};
+    app.querySelectorAll('#ktbl td.c').forEach(td=>td.onclick=()=>{
+      const on=td.classList.toggle('mk');td.innerHTML=on?(td.dataset.lab?'<b>'+td.dataset.lab+'</b>':'◎'):td.dataset.lab;
+      const ij=td.dataset.k.split('-').map(Number),A=items[ij[0]],B=items[ij[1]];
+      app.querySelectorAll('#ktbl td.hl').forEach(x=>x.classList.remove('hl'));
+      const mir=app.querySelector('#ktbl td[data-k="'+ij[1]+'-'+ij[0]+'"]');
+      if(mir&&ij[0]!==ij[1])mir.classList.add('hl');
+      $('kmsg').textContent=k==='なし'?'「'+A+'と'+B+'」と「'+B+'と'+A+'」は同じ組。左下（光ったマス）は数えない。':k==='あり'?'「'+A+'→'+B+'」と「'+B+'→'+A+'」はちがう。光ったマスも別に数える。':(A===B?'「'+A+'→'+A+'」：また出るので、同じものどうしも数える。':'「'+A+'→'+B+'」と「'+B+'→'+A+'」はちがう。光ったマスも別に数える。');
+      upd()});
+    upd();typeset($('kexp'));
+  }
+  draw();
+}
+
+/* ---------- 🧪 樹形図で数える ---------- */
+function renderLabT(ret){
+  VIEW='lab';closeTut();
+  let h='<div class="card"><h2>🧪 樹形図で数える</h2><div class="small">ものと数え方を選ぶと、樹形図ができる。「▶ 1本ずつかく」で、枝がのびる様子が見られる。枝の先をタップすると◎。</div>'+
+  '<div class="small" style="margin-top:6px">もの</div><div class="seg" id="tm"><button data-m="abc" class="sel" type="button">A, B, C…</button><button data-m="num" type="button">1, 2, 3…</button><button data-m="coin" type="button">硬貨（表・裏）</button></div>'+
+  '<div class="small">数え方</div><div class="seg" id="tkk"><button data-k="なし" class="sel" type="button">順番なし</button><button data-k="あり" type="button">順番あり（同じものは1回）</button><button data-k="さいころ" type="button">また出る（毎回ぜんぶ）</button></div>'+
+  '<div class="small">いくつから</div><div class="seg" id="tn"><button data-n="3" type="button">3</button><button data-n="4" class="sel" type="button">4</button><button data-n="5" type="button">5</button></div>'+
+  '<div class="small">いくつ選ぶ（何回）</div><div class="seg" id="tk"><button data-k2="2" class="sel" type="button">2</button><button data-k2="3" type="button">3</button></div>'+
+  '<div class="hint" id="texp"></div><div class="btns" style="margin-top:0"><button class="btn sm" id="tplay" type="button">▶ 1本ずつかく</button><button class="btn sub sm" id="tclr" type="button">◎を全部消す</button></div><div id="ttree"></div><div class="readout" id="tro"></div>'+
+  '<div class="btns"><button class="btn sub" id="lbt" type="button">'+(ret.type==='result'?'結果にもどる':'ホームにもどる')+'</button></div></div>';
+  const saved=QUIZ;
+  show(h);
+  $('lbt').onclick=()=>{if(ret.type==='result'&&saved){QUIZ=saved;finish()}else{QUIZ=null;renderHome()}};
+  let m='abc',kind='なし',n=4,k=2;
+  const setSel=(id,attr,v)=>app.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('sel',x.dataset[attr]===String(v)));
+  const sel=(id,attr,fn)=>app.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{if(b.disabled)return;fn(b.dataset[attr]);draw()});
+  sel('tm','m',v=>m=v);sel('tkk','k',v=>kind=v);sel('tn','n',v=>n=parseInt(v,10));sel('tk','k2',v=>k=parseInt(v,10));
+  $('tclr').onclick=draw;
+  let P=null,mult=1;
+  function draw(){
+    if(m==='coin')kind='さいころ';
+    if(kind==='さいころ'&&k===3&&n===5&&m!=='coin')n=4;
+    setSel('tm','m',m);setSel('tkk','k',kind);setSel('tn','n',n);setSel('tk','k2',k);
+    app.querySelectorAll('#tkk button').forEach(b=>b.disabled=m==='coin'&&b.dataset.k!=='さいころ');
+    app.querySelectorAll('#tn button').forEach(b=>b.disabled=m==='coin'||(kind==='さいころ'&&k===3&&b.dataset.n==='5'));
+    const items=m==='coin'?['表','裏']:(m==='num'?'12345':'ABCDE').slice(0,n).split('');
+    const all=pathsOf(kind,items,k),T=all.length,part=T>24;
+    const draw0=part?all.filter(a=>a[0]===items[0]):all;mult=T/draw0.length;
+    P={tree:1,kind:kind,items:items,k:k,headers:m==='coin'?['1回目','2回目','3回目'].slice(0,k):['1つ目','2つ目','3つ目'].slice(0,k),paths:draw0,leaf:'join',good:[],T:T};
+    const N=items.length;
+    $('texp').innerHTML=(kind==='なし'?'順番なし：枝には<b>自分より後ろ</b>の名前だけ → 候補が減っていく。':kind==='あり'?'順番あり：同じものは2回出ない → 枝が1本ずつへる。':'また出る：毎回ぜんぶの枝 → かけ算。')+' 全部 '+M(totalTex(P))+' 通り'+(part?'<br>多いので、1つ目が '+items[0]+' の枝だけかいた（同じ形が '+mult+' つある）':'');
+    $('ttree').innerHTML='<div class="treewrap">'+treeSvg(P,{tap:1})+'</div>';
+    const svg=$('ttree').querySelector('svg');
+    svg.querySelectorAll('.lf').forEach(g=>g.addEventListener('click',()=>{const on=!g.classList.contains('mk');g.classList.toggle('mk',on);g.querySelector('.mkt').textContent=on?'◎':'';upd()}));
+    upd();typeset($('texp'));
+  }
+  function upd(){const c=$('ttree').querySelectorAll('.lf.mk').length,T=P.T,D=P.paths.length;
+    $('tro').innerHTML=mult>1?'◎ '+c+'個（かいた '+D+' 本の中）／ 全部 '+T+'通り<br><span class="small">かいていない枝（1つ目が '+P.items.slice(1).join('・')+'）にも、同じ形の枝がある。全部の数は、そこも数えてたす。</span>':'◎ '+c+'個 ／ 全部 '+T+'通り　→　確率 '+M(dfr(c,T)+(c&&gcd(c,T)>1?' = '+ftex(fr(c,T)):''));typeset($('tro'))}
+  $('tplay').onclick=()=>{
+    const svg=$('ttree').querySelector('svg');if(!svg)return;const id=++TREE_ANIM;
+    const els=[...svg.querySelectorAll('.nd,.ed,.lf')].sort((a,b)=>(+a.dataset.o)-(+b.dataset.o)||(a.tagName==='line'?-1:b.tagName==='line'?1:0));
+    els.forEach(e=>{e.classList.remove('on');e.classList.add('trv')});
+    els.forEach((e,i)=>setTimeout(()=>{if(id!==TREE_ANIM)return;e.classList.add('on')},60+i*Math.max(35,Math.min(140,2600/els.length))));
+  };
+  draw();
+}
+
+/* ---------- 📘 チュートリアル（先生といっしょに1手ずつ） ---------- */
+const TUT={sc:null,i:0,ok:{},ng:{},key:null,ret:null,anim:0};
+function TUT_TEXTS(){return TUT.texts||[]}
+function build(steps){const out=[];let cur={};for(const s of steps){cur=Object.assign({},cur,{quiz:null,anim:[],acts:null,hl:[],newCalc:0},s);if(('tb' in s)&&!('stage' in s))cur.stage=null;if(('tr' in s)&&!('stage' in s))cur.stage='tree';out.push(cur)}return out}
+function tb(p,o){return Object.assign({p:p,hdr:1,diag:0,lower:0,cnt:0,good:0,comp:0,lab:0,count:null},o||{})}
+function trO(p,o){return Object.assign({p:p,lv:p.k,good:0,dead:null,count:null,eg:0},o||{})}
+function cellsHtml(p,o,hl,anim){
+  const items=p.items,n=items.length,good=new Set(p.good);
+  const H=new Set(hl||[]);
+  let h='<div class="small">'+p.axis+'</div><div class="tablewrap"><table class="pt tt'+(p.lab&&p.lab!=='2けた'?' lb':'')+'"><tr><th class="corner"></th>'+items.map((x,j)=>'<th'+(H.has('c'+j)?' class="hl"':'')+'>'+esc(x)+'</th>').join('')+'</tr>';
+  for(let i=0;i<n;i++){h+='<tr><th'+(H.has('r'+i)?' class="hl"':'')+'>'+esc(items[i])+'</th>';
+    for(let j=0;j<n;j++){const ck=cellKind(p,i,j),k=i+'-'+j,L=o.lab?cellLab(p,i,j):'';let cls='',txt='',dc='';
+      if(ck==='d'){if(o.diag){cls='x';txt='×';if(anim.indexOf('diag')>=0)cls+=' rv'}}
+      else if(ck==='l'){if(o.lower){cls='gr';if(anim.indexOf('lower')>=0)cls+=' rv'}}
+      else if(o.comp&&!good.has(k)){cls='cp';txt=L?'<b>'+esc(L)+'</b>':'◎';dc='◎';if(anim.indexOf('comp')>=0)cls+=' rv'}
+      else if(o.good&&good.has(k)){cls='gd';txt=L?'<b>'+esc(L)+'</b>':'◎';dc='◎';if(anim.indexOf('good')>=0)cls+=' rv'}
+      else if(o.cnt){cls='ct';txt='○';dc='○';if(anim.indexOf('cnt')>=0)cls+=' rv'}
+      else if(L){cls='lab';txt=esc(L);if(anim.indexOf('lab')>=0)cls+=' rv'}
+      if(H.has(k))cls+=' hl';
+      h+='<td class="'+cls+'" data-k="'+k+'"'+(dc?' data-c="'+dc+'"':'')+'>'+txt+'</td>'}
+    h+='</tr>'}
+  return h+'</table></div><div class="tcount" id="tCount"></div>';
+}
+function treeStageHtml(o,hl,anim){
+  const p=o.p,good=new Set(p.good),dead=o.dead?new Set(o.dead):null,H=new Set(hl||[]),al=anim.indexOf('lv')>=0;
+  const svg=treeSvg(p,{dy:p.paths.length>12?23:27,vis:(key,d)=>d<=o.lv,anim:(key,d)=>al&&d===o.lv,hl:H,
+    mark:key=>{if(dead&&dead.has(key))return {c:'dd',t:'✕',anim:anim.indexOf('dead')>=0};if(o.good&&good.has(key))return {c:'gd',t:'◎',cnt:1,anim:anim.indexOf('good')>=0};return null},
+    eg:o.eg?egSet(p):null});
+  return '<div class="treewrap">'+svg+'</div><div class="tcount" id="tCount"></div>';
+}
+function countText(o,p){
+  if(!o.count)return '';
+  if(p.tree){
+    if(o.count==='leaves'){const N=p.paths.length-(o.dead?o.dead.length:0);return '枝の先：'+N+'本　→　全部で '+N+' 通り'}
+    if(o.count==='good')return '◎：'+p.nGood+'個　→　あてはまるのは '+p.nGood+' 通り';
+    return '';
+  }
+  if(o.count==='cnt')return '○：'+p.T+'個　→　全部で '+p.T+' 通り';
+  if(o.count==='good')return '◎：'+p.nGood+'個　→　あてはまるのは '+p.nGood+' 通り';
+  if(o.count==='comp')return '青の◎（反対）：'+(p.T-p.nGood)+'個';
+  return '';
+}
+function swapHtml(sw){
+  if(!sw||!sw.show)return '';
+  const nm=sw.sw?[sw.nm[1],sw.nm[0]]:sw.nm;
+  return '<div class="swap"><div class="slot"><div class="role">'+sw.r[0]+'</div><div class="nm" id="sw0">'+nm[0]+'</div></div><div class="swarrow">⇄</div><div class="slot"><div class="role">'+sw.r[1]+'</div><div class="nm" id="sw1">'+nm[1]+'</div></div></div><div class="swmsg" id="swmsg">'+(sw.msg||'')+'</div>';
+}
+function wordsHtml(){return '<table class="words"><tr><th>順番なし</th><td>「同時に」「一度に」「◯人を選ぶ（同じ係）」「ペア」「2個取り出す」</td></tr><tr><th>順番あり</th><td>「続けて」「Aさん → Bさんの順に」「委員長と副委員長」「十の位と一の位」「1個目・2個目」「大小2つのさいころ」「1列に並ぶ」</td></tr></table>'}
+function simHtml(sim){
+  if(sim.html)return sim.html;
+  const n=sim.n,pr=sim.p,W=320,H=150,l=34,r=10,t=10,b=24;
+  let c=0;const pts=[],stp=Math.max(1,Math.floor(n/160));
+  for(let i=1;i<=n;i++){if(Math.random()<pr)c++;if(i%stp===0||i===n)pts.push([i,c/i])}
+  const ym=Math.min(1,pr*3),X=i=>l+(W-l-r)*i/n,Y=v=>t+(H-t-b)*(1-Math.min(v,ym)/ym);
+  const line=pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ');
+  const s='<svg class="sim" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><line x1="'+l+'" y1="'+(H-b)+'" x2="'+(W-r)+'" y2="'+(H-b)+'" stroke="#6e7f8c"/><line x1="'+l+'" y1="'+t+'" x2="'+l+'" y2="'+(H-b)+'" stroke="#6e7f8c"/>'+
+    '<line x1="'+l+'" y1="'+Y(pr)+'" x2="'+(W-r)+'" y2="'+Y(pr)+'" stroke="#e08a00" stroke-width="2" stroke-dasharray="6 4"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="#2b6fd0" stroke-width="2"/>'+
+    '<text x="'+(l-4)+'" y="'+(Y(pr)+4)+'" text-anchor="end" font-size="11" fill="#5b6b78">'+pr.toFixed(2)+'</text><text x="'+(l-4)+'" y="'+(H-b+4)+'" text-anchor="end" font-size="11" fill="#5b6b78">0</text>'+
+    '<text x="'+(W-r)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="#5b6b78">'+n+'回</text><text x="'+l+'" y="'+(H-6)+'" font-size="11" fill="#5b6b78">投げた回数 →</text></svg>';
+  return sim.html=s+'<div class="small">'+n+'回投げて、'+sim.face+'の目は '+c+'回出た（割合 '+(c/n).toFixed(3)+'）。オレンジの点線＝'+M('\\dfrac{1}{6}')+'（約0.17）。少ない回数では上下にゆれ、回数がふえると点線に近づく。</div>';
+}
+
+function openPt(setKey,ret){
+  const L=TUT_OF[setKey];
+  if(L.length===1)return openTut(L[0],ret);
+  closeTut();VIEW='ptmenu';
+  const seen=ls.get(SEEN,{});
+  show('<div class="card"><h2>📘 '+setOf(setKey).title+' のポイント</h2><div class="small">見たい説明をえらぼう。どれも、先生といっしょに1手ずつ進む。</div><div class="ptlist" style="margin-top:8px">'+
+    L.map(t=>'<button type="button" data-tut="'+t+'">'+TUT_TITLE[t][0]+(seen[t]?' <span class="sn">✔ 見た</span>':'')+'<small>'+TUT_TITLE[t][1]+'</small></button>').join('')+
+    '</div><div class="btns"><button class="btn sub" id="ptBack" type="button">'+(ret.type==='quiz'?'問題にもどる':ret.type==='result'?'結果にもどる':'ホームにもどる')+'</button></div></div>');
+  app.querySelectorAll('[data-tut]').forEach(b=>b.onclick=()=>openTut(b.dataset.tut,Object.assign({},ret,{menu:setKey})));
+  $('ptBack').onclick=()=>{if(ret.type==='quiz'&&QUIZ&&!QUIZ.finished)return renderQ();if(ret.type==='result'&&QUIZ)return finish();QUIZ=null;renderHome()};
+}
+function openTut(key,ret){
+  TUT.key=key;TUT.ret=ret||{type:'home'};
+  TUT.sc=makeTut(key,false);
+  TUT.i=0;TUT.ok={};TUT.ng={};TUT.last={};
+  VIEW='tut';
+  show('<div class="tclose"><span class="tt" id="tTitle"></span><button class="btn sub" id="tClose" type="button" style="padding:6px 10px;font-size:14px">✕ とじる</button></div><div class="card tprob" id="tProb"></div><div class="card stage" id="tStage"></div><div class="card calc" id="tCalc"></div>');
+  app.classList.add('withbub');
+  $('tClose').onclick=()=>leaveTut();
+  $('bub').classList.remove('hidden');
+  renderStep(true);
+}
+function makeTut(key,fresh){
+  const avoid=new Set(QUIZ?Object.values(QUIZ.probs).map(qText):[]);
+  let sc=null;
+  for(let t=0;t<30;t++){sc=TUTS[key]();if(!(sc.texts||[]).some(x=>avoid.has(x)))break}
+  TUT.texts=sc.texts||[];
+  return sc;
+}
+function closeTut(){TUT.anim++;$('bub').classList.add('hidden');app.classList.remove('withbub');clearSpot()}
+function leaveTut(){
+  closeTut();const r=TUT.ret||{type:'home'};
+  if(r.type==='quiz'&&QUIZ&&!QUIZ.finished)return renderQ();
+  if(r.type==='result'&&QUIZ)return finish();
+  if(r.type==='intro')return renderHome();
+  QUIZ=null;renderHome();
+}
+function clearSpot(){document.querySelectorAll('.spot,.fade').forEach(e=>e.classList.remove('spot','fade'))}
+function renderStep(forward){
+  const sc=TUT.sc,s=sc.steps[TUT.i],id=++TUT.anim;
+  if(sc.home){renderIntroStep(s);}
+  else{
+    $('tTitle').textContent='📘 '+sc.title;
+    $('tProb').innerHTML=s.prob||'';$('tProb').className='card tprob'+(s.kw?' kwon':'');
+    const anim=forward?s.anim:[];
+    let st='',T0=null;
+    if(s.stage==='swap')st=swapHtml(s.sw);
+    else if(s.stage==='words')st=wordsHtml();
+    else if(s.stage==='sim')st=simHtml(s.sim);
+    else if(s.stage==='tree'&&s.tr){st=treeStageHtml(s.tr,s.hl,anim);T0=s.tr}
+    else if(s.tb&&s.stage!=='none'){st=cellsHtml(s.tb.p,s.tb,s.hl,anim);T0=s.tb}
+    $('tStage').innerHTML=st;$('tStage').style.display=st?'':'none';
+    $('tCalc').innerHTML=(s.calc&&s.calc.length?s.calc.map((c,i)=>'<div class="cl'+(i===s.calc.length-1&&forward&&s.newCalc?' now':'')+'">'+c+'</div>').join(''):'<div class="empty">（ここに式とまとめが出ます）</div>')+(s.ans?'<div class="tans">'+s.ans+'</div>':'');
+    typeset($('tProb'));typeset($('tCalc'));typeset($('tStage'));
+    for(const x of ['tProb','tStage','tCalc']){const on=(s.spot||[]).indexOf(x)>=0;$(x).classList.toggle('spot',on);$(x).classList.toggle('fade',(s.spot||[]).length>0&&!on)}
+    // 動き
+    const cnt=$('tCount');
+    if(T0&&cnt){
+      let rv=[...$('tStage').querySelectorAll('.rv,.trv')];
+      if(s.stage==='tree'){const ok=e=>+(e.dataset.o||(e.closest('[data-o]')||{dataset:{o:0}}).dataset.o),rk=e=>e.tagName==='line'?0:e.classList.contains('nd')?1:2;rv=rv.sort((a,b)=>ok(a)-ok(b)||rk(a)-rk(b))}
+      const hide=s.quiz&&TUT.ok[TUT.i]==null;
+      const fin=hide?'（自分で数えてから答えよう）':countText(T0,T0.p);
+      if(rv.length){
+        const marks=rv.filter(e=>e.getAttribute('data-c'));const sym=marks.length?marks[0].getAttribute('data-c'):'';
+        let c=0;const iv=s.stage==='tree'?Math.max(70,Math.min(200,2400/rv.length)):Math.max(45,Math.min(130,1800/rv.length));
+        rv.forEach((e,i)=>setTimeout(()=>{if(id!==TUT.anim)return;e.classList.add('on');if(e.getAttribute('data-c')&&!hide){c++;cnt.textContent=sym+'：'+c+'個'}if(i===rv.length-1)cnt.textContent=fin||cnt.textContent},120+i*iv));
+      }else cnt.textContent=fin;
+    }
+    if(forward&&s.anim.indexOf('swap')>=0)runSwap(s.sw,id);
+  }
+  // 吹き出し
+  $('bText').innerHTML=s.text;
+  const n=sc.steps.length;
+  $('bDots').innerHTML=sc.steps.map((_,i)=>'<i class="'+(i===TUT.i?'on':i<TUT.i?'past':'')+'"></i>').join('');
+  $('bCnt').textContent=(TUT.i+1)+' / '+n;
+  const qz=$('bQuiz'),fb=$('bFb');qz.innerHTML='';fb.innerHTML='';
+  if(s.quiz){
+    const okI=TUT.ok[TUT.i],ngs=TUT.ng[TUT.i]||[];
+    s.quiz.forEach((c,ci)=>{const b=document.createElement('button');b.type='button';b.innerHTML=c.t;
+      if(okI!=null){b.disabled=true;if(ci===okI)b.className='ok'}
+      else if(ngs.indexOf(ci)>=0){b.disabled=true;b.className='ng'}
+      b.onclick=()=>answerQuiz(ci);qz.appendChild(b)});
+    const last=TUT.last&&TUT.last[TUT.i];
+    if(last!=null)fb.innerHTML=(s.quiz[last].ok?'⭕ ':'❌ ')+s.quiz[last].fb;
+  }
+  if(s.acts)for(const a of s.acts){const b=document.createElement('button');b.type='button';b.className='act';b.textContent=a.t;b.onclick=()=>tutAct(a.go);qz.appendChild(b)}
+  typeset($('bub'));
+  $('bBack').disabled=TUT.i===0;
+  const wait=s.quiz&&TUT.ok[TUT.i]==null;
+  $('bNext').disabled=wait;
+  $('bNext').textContent=TUT.i===n-1?'おわり':wait?'答えてね':'つぎへ ▶';
+  if(TUT.i===n-1&&!sc.home){const seen=ls.get(SEEN,{});seen[TUT.key]=1;ls.set(SEEN,seen)}
+  requestAnimationFrame(()=>keepVisible((s.spot&&s.spot.length)||sc.home||TUT.i!==n-1?(s.spot||[]):['tCalc']));
+}
+function answerQuiz(ci){
+  const s=TUT.sc.steps[TUT.i];if(TUT.ok[TUT.i]!=null)return;
+  TUT.last=TUT.last||{};TUT.last[TUT.i]=ci;
+  if(s.quiz[ci].ok)TUT.ok[TUT.i]=ci;else{TUT.ng[TUT.i]=(TUT.ng[TUT.i]||[]).concat([ci])}
+  renderStep(false);
+}
+function tutNext(){const n=TUT.sc.steps.length;if($('bNext').disabled)return;if(TUT.i<n-1){TUT.i++;renderStep(true)}else leaveTut()}
+$('bNext').onclick=tutNext;
+$('bBack').onclick=()=>{if(TUT.i>0){TUT.i--;renderStep(false)}};
+document.addEventListener('keydown',e=>{if($('bub').classList.contains('hidden'))return;if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')tutNext();else if(e.key==='ArrowLeft')$('bBack').click()});
+function tutAct(go){
+  if(go==='again'){const prev=TUT.sc.text;let sc=null;for(let t=0;t<30;t++){sc=makeTut(TUT.key,true);if(sc.text!==prev)break}TUT.sc=sc;TUT.i=0;TUT.ok={};TUT.ng={};TUT.last={};return renderStep(true)}
+  if(go==='leave')return leaveTut();
+  if(go==='home'){closeTut();QUIZ=null;return renderHome()}
+  if(go==='menu'){closeTut();return openPt(TUT.ret.menu,Object.assign({},TUT.ret,{menu:null}))}
+  if(go.indexOf('set:')===0){closeTut();QUIZ=null;return openSet(go.slice(4))}
+  if(go.indexOf('tut:')===0){const r=TUT.ret;return openTut(go.slice(4),r)}
+}
+function endActs(setKey){
+  const r=TUT.ret||{type:'home'};
+  const a=[{t:'🔁 数字を変えてもう一回',go:'again'}];
+  if(r.menu)a.push({t:'📘 ほかのポイント',go:'menu'});
+  if(r.type==='quiz'&&QUIZ&&!QUIZ.finished)a.push({t:'✏️ 問題にもどる',go:'leave'});
+  else if(r.type==='result')a.push({t:'📊 結果にもどる',go:'leave'});
+  else a.push({t:'✏️ '+setOf(setKey).title.split(' ')[0]+' の問題へ',go:'set:'+setKey});
+  return a;
+}
+function runSwap(sw,id){
+  const a=$('sw0'),b=$('sw1');if(!a||!b)return;
+  // いったん入れかえる前の名前にもどして、動かしてから入れかえる
+  a.textContent=sw.nm[0];b.textContent=sw.nm[1];$('swmsg').textContent='';
+  const d=b.getBoundingClientRect().left-a.getBoundingClientRect().left;
+  setTimeout(()=>{if(id!==TUT.anim)return;a.classList.add('mv');b.classList.add('mv');a.style.transform='translateX('+d+'px)';b.style.transform='translateX('+(-d)+'px)'},250);
+  setTimeout(()=>{if(id!==TUT.anim)return;a.classList.remove('mv');b.classList.remove('mv');a.style.transform='';b.style.transform='';a.textContent=sw.nm[1];b.textContent=sw.nm[0];$('swmsg').textContent=sw.msg||''},1150);
+}
+function keepVisible(spot){
+  if(!spot.length)return;
+  const head=document.querySelector('header').getBoundingClientRect().bottom+6;
+  const bubTop=$('bub').querySelector('.in').getBoundingClientRect().top-6;
+  const els=spot.map(x=>$(x)).filter(Boolean);if(!els.length)return;
+  const rs=els.map(e=>e.getBoundingClientRect());
+  const top=Math.min(...rs.map(r=>r.top)),bot=Math.max(...rs.map(r=>r.bottom));
+  if(top>=head&&bot<=bubTop)return;
+  let dy;
+  if(bot-top<=bubTop-head)dy=bot>bubTop?bot-bubTop:top-head;
+  else if(spot[0]==='tProb')dy=rs[0].top-head;// 問題文も光るときは、問題文を読めるように上をそろえる
+  else{const L=rs[rs.length-1];// 入りきらないときは、あとに書いた箱（新しく出た所）を見せる
+    dy=L.bottom-L.top>bubTop-head?L.top-head:(L.bottom>bubTop?L.bottom-bubTop:(L.top<head?L.top-head:0))}
+  if(dy)window.scrollBy({top:dy,behavior:'auto'});
+}
+/* 例題の数字（練習問題と同じ文にならないように、作るたびに確かめる） */
+const Q_=(t,ok,fb)=>({t:t,ok:ok?1:0,fb:fb});
+const SW_ARI=[{t:'7人から、議長と書記を1人ずつ選ぶ。',r:['議長','書記']},{t:'8人から、キャプテンと副キャプテンを1人ずつ選ぶ。',r:['キャプテン','副キャプテン']},{t:'4人で、司会と記録係を1人ずつ決める。',r:['司会','記録係']},{t:'7人から、団長と副団長を1人ずつ選ぶ。',r:['団長','副団長']}];
+const SW_NASHI=[{t:'7人から、放送委員を2人選ぶ。',r:['放送委員','放送委員']},{t:'8人から、日直を2人選ぶ。',r:['日直','日直']},{t:'6人から、旗を持つ係を2人選ぶ。',r:['旗の係','旗の係']},{t:'7人から、受付の係を2人選ぶ。',r:['受付','受付']}];
+const MATA_PAIRS=[{y:'大小2つのさいころを投げる',n:'5人から2人を選ぶ',why:'さいころは（1と1）のように同じ目がまた出る。人は同じ人を2回選べない。'},{y:'くじをひいて、もどしてからもう1回ひく',n:'くじをひいて、もどさずにもう1回ひく',why:'もどすと、同じくじがまた出る。もどさないと、ひいたくじは2回出ない。'},{y:'硬貨を2回投げる',n:'カードを同時に2枚ひく',why:'硬貨は表が何回でも出る。同時にひいたカードは、同じ1枚が2回出ない。'}];
+const TOOL_POOL=[{t:'1枚の硬貨を4回投げる。',d:'樹形図',why:'4回＝3つ以上 → 樹形図'},{t:'袋から球を1個取り出し、もどさずにもう1個取り出す。',d:'表',why:'2個＝2つ → 表'},{t:'6人から、係を3人選ぶ。',d:'樹形図',why:'3人＝3つ以上 → 樹形図'},{t:'赤と白の2つのさいころを投げる。',d:'表',why:'さいころ2つ＝2つ → 表'},{t:'4人が1列に並ぶ。',d:'樹形図',why:'4人の並び＝3つ以上 → 樹形図'},{t:'6人から、ペアを1組つくる。',d:'表',why:'2人＝2つ → 表'}];
+/* クイズの選択肢：同じ表示・同じ値の×を外す */
+function uq(list){const out=[];for(const c of list){if(out.some(o=>o.t===c.t||(c.v&&o.v&&feq(c.v,o.v)&&!c.keep)))continue;out.push(c)}return out}
+const QF=(f,ok,fb)=>({t:M(dfr(f[0],f[1])),v:f,ok:ok?1:0,fb:fb});
+const QN=(n,ok,fb,u)=>({t:n+(u||'通り'),v:[n,1],ok:ok?1:0,fb:fb});
+
+const TUTS={
+ t0(){
+  const A=pick(SW_ARI),N=pick(SW_NASHI),MT=pick(MATA_PAIRS),D=pick(TOOL_POOL),yFirst=Math.random()<.5;
+  const nm=['Aさん','Bさん'];
+  const pa=yFirst?MT.y:MT.n,pb=yFirst?MT.n:MT.y;
+  const steps=build([
+   {prob:'<b>問題①</b> '+A.t,stage:'swap',sw:{r:A.r,nm:nm,sw:0,show:0},calc:[],spot:['tProb'],text:'確率の問題は、解く前に3つを決める。1つ目は「<b>順番あり</b>」か「<b>順番なし</b>」か。決め方は「<b>入れかえテスト</b>」。2人を入れかえて、意味が変わるかを見る。'},
+   {sw:{r:A.r,nm:nm,sw:0,show:1},spot:['tStage'],text:'たとえば「<b>Aさんが'+A.r[0]+'、Bさんが'+A.r[1]+'</b>」という選び方を、頭の中でつくる。'},
+   {sw:{r:A.r,nm:nm,sw:1,show:1,msg:'Bさんが'+A.r[0]+'、Aさんが'+A.r[1]},anim:['swap'],spot:['tStage'],quiz:[Q_('意味が変わった',1,'正解！ '+A.r[0]+'が Aさんから Bさんに変わった。'),Q_('同じ',0,A.r[0]+'はだれになった？ もう一度見てえらぼう。')],text:'2人を入れかえると「Bさんが'+A.r[0]+'、Aさんが'+A.r[1]+'」。意味は変わった？'},
+   {calc:['問題①　入れかえて<b>意味が変わる</b> → <b>順番あり</b>（2通りと数える）'],newCalc:1,spot:['tCalc'],text:'入れかえて意味が変わるときは、「A→B」と「B→A」が<b>べつの選び方</b>になる。これが<b>順番あり</b>。'},
+   {prob:'<b>問題②</b> '+N.t,sw:{r:N.r,nm:nm,sw:0,show:1},spot:['tProb','tStage'],text:'つぎは問題②。「<b>Aさんと Bさんが'+N.r[0]+'</b>」という選び方を考える。'},
+   {sw:{r:N.r,nm:nm,sw:1,show:1,msg:'Bさんと Aさんが'+N.r[0]},anim:['swap'],spot:['tStage'],quiz:[Q_('意味が変わった',0,'2人とも同じ「'+N.r[0]+'」。入れかえても、選ばれた2人は同じ。もう一度えらぼう。'),Q_('同じ',1,'正解！ どちらを先に言っても、選ばれた2人は同じ。')],text:'入れかえると「Bさんと Aさんが'+N.r[0]+'」。意味は変わった？'},
+   {calc:['問題①　入れかえて<b>意味が変わる</b> → <b>順番あり</b>','問題②　入れかえても<b>同じ</b> → <b>順番なし</b>（1通りと数える）'],newCalc:1,spot:['tCalc'],text:'どちらを先に言っても同じなので<b>順番なし</b>。同じ組を2回数えないようにする（表なら右上半分、樹形図なら自分より後ろの名前だけ）。'},
+   {stage:'words',spot:['tStage'],text:'問題文のことばでも見分けられる。迷ったら、入れかえテストで確かめる。'},
+   {prob:'<b>問題③</b> 同じものが<b>また出る</b>のはどっち？<br>ア　'+pa+'<br>イ　'+pb,stage:'none',spot:['tProb'],quiz:[Q_('ア',yFirst,MT.why),Q_('イ',!yFirst,MT.why)],text:'2つ目は「<b>同じものがまた出るか</b>」。さいころの（1と1）のような同じ目や、<b>もどした</b>くじは、また出る。人や、もどさないくじは2回出ない。'},
+   {calc:['問題①　順番あり','問題②　順番なし','問題③　'+MT.y+' → 同じものが<b>また出る</b>（表なら全部のマスを数える）'],newCalc:1,spot:['tCalc'],text:MT.why},
+   {prob:'<b>問題④</b> '+D.t,stage:'none',spot:['tProb'],quiz:[Q_('表',D.d==='表',D.why),Q_('樹形図',D.d==='樹形図',D.why)],text:'3つ目は<b>道具</b>。<b>2つ</b>（2回・2個・2人）なら<b>表</b>、<b>3つ以上</b>なら<b>樹形図</b>。この場面は？'},
+   {spot:[],acts:endActs('s0'),text:'まとめ：解く前に ①<b>順番</b>（入れかえテスト） ②<b>また出る？</b> ③<b>道具</b>（2つなら表・3つ以上なら樹形図）を決める。'}
+  ]);
+  return {title:'順番・また出る・道具を決める',steps:steps,text:A.t+N.t+D.t,texts:[A.t,N.t,D.t]};
+ },
+ t1(){
+  const n=pick([4,5]),g=gPeople(n),rn=pick(['代表を2人','図書委員を2人','そうじ当番を2人']),ra=pick(R_ARI);
+  const p=mkP({g:g,kind:'なし',ask:'total',role:rn}),q=mkP({g:g,kind:'あり',ask:'total',role:ra});
+  const L=gLots(1,pick([2,3])),r=mkP({g:L,kind:'さいころ',ask:'total'}),m=L.items.length;
+  const T=p.T,a=g.items[0],b=g.items[1];
+  const c2=['① 順番なし　'+M(n+'\\times '+(n-1)+'\\div 2='+T),'② 順番あり（もどさない）　'+M(n+'\\times '+(n-1)+'='+2*T)];
+  const steps=build([
+   {prob:'<b>問題①</b> '+qText(p),tb:tb(p,{hdr:1}),calc:[],spot:['tProb'],text:'はじめにことば。<b>全事象</b>（ぜんじしょう）＝起こりうる<b>すべての場合</b>。「全部で何通り？」は全事象の数を聞いている。2人を選ぶ＝<b>2つ</b>なので<b>表</b>。たて＝1人目、よこ＝2人目。1つのマスが「たての人とよこの人の組」になる。'},
+   {hl:['0-1'],spot:['tStage'],text:'たとえば光っているマスは、たてが '+a+'、よこが '+b+' なので「<b>'+a+'と'+b+'</b>」の組。'},
+   {tb:tb(p,{diag:1}),anim:['diag'],hl:[],spot:['tStage'],text:'「'+a+'と'+a+'」のように同じ人どうしのマス（ななめの線＝<b>対角線</b>）は、同じ人を2回選べないので <b>×</b>。'},
+   {spot:['tProb'],quiz:[Q_('順番あり',0,'同じ係を2人選ぶので、入れかえても同じ。もう一度えらぼう。'),Q_('順番なし',1,'正解！ 同じ係を2人 → 入れかえても同じ → 順番なし。')],text:'では「'+rn+'選ぶ」は、順番あり？ なし？（入れかえテスト）'},
+   {hl:['0-1','1-0'],spot:['tStage'],text:'光っている2マス、「'+a+'と'+b+'」（右上）と「'+b+'と'+a+'」（左下）は<b>同じ2人</b>。順番なしは、同じ組を2回数えない。'},
+   {tb:tb(p,{diag:1,lower:1}),anim:['lower'],hl:[],spot:['tStage'],text:'だから<b>左下半分</b>はぬりつぶす。数えるのは<b>右上半分</b>だけ。'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,count:'cnt'}),anim:['cnt'],spot:['tStage'],quiz:[Q_(T+'通り',1,'正解！ 右上半分の○を数えて '+T+'通り。'),Q_(2*T+'通り',0,'それは左下（同じ組の2回目）も数えた数。もう一度えらぼう。'),Q_(n*n+'通り',0,'それは表のマスぜんぶ。×と左下は数えない。もう一度えらぼう。')],text:'右上半分に○をつけて数えると…全部で何通り？'},
+   {calc:[c2[0]+'　（マスぜんぶ − 対角線）÷ 2'],newCalc:1,spot:['tCalc'],text:'計算でも確かめられる。'+n+'×'+(n-1)+' は対角線以外のマス、÷2 は同じ組を1回にするため。'},
+   {prob:'<b>問題②</b> '+qText(q),tb:tb(q,{diag:1}),spot:['tProb'],quiz:[Q_('順番あり',1,'正解！ '+ra[0]+'と'+ra[1]+'は役がちがう → 順番あり。'),Q_('順番なし',0,'「'+a+'が'+ra[0]+'」と「'+b+'が'+ra[0]+'」はちがう選び方。もう一度えらぼう。')],text:'同じ'+n+'人で、こんどは「'+ra[0]+'と'+ra[1]+'」。順番あり？ なし？'},
+   {hl:['0-1','1-0'],spot:['tStage'],text:'「'+a+'→'+b+'」は'+a+'が'+ra[0]+'、「'+b+'→'+a+'」は'+b+'が'+ra[0]+'。<b>ちがう選び方</b>なので、2マスとも数える。'},
+   {tb:tb(q,{diag:1,cnt:1,count:'cnt'}),anim:['cnt'],hl:[],spot:['tStage'],quiz:[Q_(2*T+'通り',1,'正解！ 対角線以外ぜんぶで '+2*T+'通り。'),Q_(T+'通り',0,'それは右上半分だけ。順番ありは左下も数える。もう一度えらぼう。'),Q_(n*n+'通り',0,'対角線（同じ人どうし）は×。もう一度えらぼう。')],text:'対角線以外ぜんぶに○。全部で何通り？'},
+   {calc:c2.slice(),newCalc:1,spot:['tCalc'],text:'同じ人数なら、<b>順番ありは順番なしのちょうど2倍</b>。'},
+   {prob:'<b>問題③</b> '+qText(r),tb:tb(r,{hdr:1}),spot:['tProb'],quiz:[Q_('また出る',1,'正解！ もどすので、1回目と同じくじをまたひくことがある。'),Q_('また出ない',0,'くじを<b>もどしてから</b>ひくので、Aさんと同じくじをBさんがひくこともある。もう一度えらぼう。')],text:'こんどは「くじを<b>もどしてから</b>」ひく。同じくじが<b>また出る</b>？'},
+   {hl:['1-1'],spot:['tStage'],text:'光っているマス「'+L.items[1]+'→'+L.items[1]+'」は、AさんもBさんも同じくじ。もどすので<b>ありえる</b>。だから<b>対角線も数える</b>。'},
+   {tb:tb(r,{cnt:1,count:'cnt'}),anim:['cnt'],hl:[],spot:['tStage'],quiz:uq([Q_(m*m+'通り',1,'正解！ 表の全部で '+m*m+'通り。'),Q_(m*(m-1)+'通り',0,'それは対角線以外。もどすので対角線も数える。もう一度えらぼう。'),Q_(m*(m-1)/2+'通り',0,'それは右上半分だけ。Aさんが先・Bさんがあとで区別するので、半分にしない。もう一度えらぼう。')]),text:'表の<b>全部</b>に○。全部で何通り？'},
+   {calc:c2.concat(['③ また出る　'+M(m+'\\times '+m+'='+m*m)]),newCalc:1,spot:['tCalc'],text:'さいころ・硬貨・もどすくじのように<b>また出る</b>ときは、表の<b>全部</b>を数える。'},
+   {spot:[],acts:endActs('s1'),text:'まとめ：表の数え方は3つ。<b>右上半分</b>（順番なし）・<b>対角線以外</b>（順番あり・もどさない）・<b>全部</b>（また出る）。'}
+  ]);
+  return {title:'表の3つの数え方',steps:steps,text:qText(p)+qText(r),texts:[qText(p),qText(q),qText(r)]};
+ },
+ t1b(){
+  let d=null;for(let t=0;t<50;t++){d=mkP({g:gDice(),kind:'さいころ',ask:'prob',cond:dSum(pick([4,5,6,8,9,10]))});if(d)break}
+  let e=null;for(let t=0;t<50;t++){e=mkP({g:gDice(),kind:'さいころ',ask:'prob',cond:pick([dProdMul(6),dProdEven,dProdMul(4)])});if(e)break}
+  const k=d.nGood,g=gcd(k,36),A=fr(k,36),hk=d.good[0],ij=hk.split('-').map(Number);
+  const ke=e.nGood,ge=gcd(ke,36),E=fr(ke,36);
+  const steps=build([
+   {prob:'<b>問題①</b> '+qText(d),tb:tb(d,{hdr:1}),calc:[],spot:['tProb'],text:'大小2つのさいころ＝<b>2つ</b>なので<b>表</b>。大と小を区別し、同じ目も出る（また出る）→ 表の<b>全部</b>。全事象は '+M('6\\times 6=36')+' 通り。'},
+   {tb:tb(d,{lab:1}),anim:['lab'],spot:['tStage'],calc:['全事象：'+M('6\\times 6=36')+' 通り'],newCalc:1,text:'マスに<b>2つの目の和</b>を書いていく。（大1・小1）のマスは 1＋1＝2。'},
+   {hl:[hk],spot:['tStage'],text:'和が条件に合うマスを探す。光っているマスは（大'+(ij[0]+1)+'・小'+(ij[1]+1)+'）で、'+(ij[0]+1)+'＋'+(ij[1]+1)+'＝'+((ij[0]+1)+(ij[1]+1))+'。'},
+   {tb:tb(d,{lab:1,good:1,count:'good'}),anim:['good'],hl:[],spot:['tStage'],quiz:uq([QN(k,1,'正解！ 太字のマスが '+k+'個。'),QN(k+1,0,'もう一度、太字のマスを1つずつ数えよう。'),QN(36-k,0,'それは条件に合わないマスの数。もう一度えらぼう。')]),text:'「'+d.cq+'」マスを太字にした。あてはまる場合は何通り？'},
+   {calc:['全事象：'+M('6\\times 6=36')+' 通り','あてはまる場合：'+k+' 通り','確率：'+M(dfr(k,36)+(g>1?'='+ftex(A):''))],newCalc:1,ans:'答え　'+M(ftex(A)),spot:['tCalc'],text:'確率 ＝ あてはまる場合 ÷ 全事象。'+(g>1?'最後に約分（'+g+' でわる）。':'')},
+   {prob:'<b>問題②</b> '+qText(e),tb:tb(e,{lab:1}),anim:['lab'],calc:[],ans:'',spot:['tProb','tStage'],text:'積のときも同じ。マスに<b>2つの目の積</b>を書く。'},
+   {tb:tb(e,{lab:1,good:1,count:'good'}),anim:['good'],spot:['tStage'],quiz:uq([QN(ke,1,'正解！ 太字のマスが '+ke+'個。'),QN(ke-1,0,'もう一度、太字のマスを1つずつ数えよう。'),QN(36-ke,0,'それは条件に合わないマスの数。もう一度えらぼう。')]),text:'「'+e.cq+'」マスを太字にした。何通り？（行ごとに数えると数えやすい）'},
+   {calc:['全事象：'+M('6\\times 6=36')+' 通り','あてはまる場合：'+ke+' 通り','確率：'+M(dfr(ke,36)+(ge>1?'='+ftex(E):''))],newCalc:1,ans:'答え　'+M(ftex(E)),spot:['tCalc'],text:'★ 目の組を（1と1）（1と2）…の21通りで数えるのは×。「1と2」は2マス、「1と1」は1マスで、出やすさがちがう。'},
+   {spot:[],acts:endActs('s1'),text:'まとめ：2つの数の和・積は、<b>表のマスに数を書いてから</b>数える。全事象は 36 通り（表の全部）。'}
+  ]);
+  return {title:'マスに和・積を書いて数える',steps:steps,text:qText(d)+qText(e),texts:[qText(d),qText(e)]};
+ },
+ t2(){
+  let p=null,ok=null,bad=null;
+  for(let t=0;t<100;t++){
+    const g=gCards(5);const c=pick([cSum(pick(sumsOK(5))),cHas1c,cProdEven,cSumOdd]);
+    p=mkP({g:g,kind:'なし',ask:'count',cond:c});if(!p||p.nGood<2)continue;
+    p.lab=null;
+    const good=new Set(p.good);const all=cellsOf('なし',5).map(x=>x[0]+'-'+x[1]);
+    ok=p.good[0];bad=pick(all.filter(k=>!good.has(k)));if(bad)break;
+  }
+  const lab=k=>{const ij=k.split('-').map(Number);return p.items[ij[0]]+'と'+p.items[ij[1]]};
+  const why=k=>{const ij=k.split('-').map(Number),x=num(p.items[ij[0]]),y=num(p.items[ij[1]]);
+    if(/和が \d/.test(p.cq))return x+'＋'+y+'＝'+(x+y);if(/和が奇数/.test(p.cq))return x+'＋'+y+'＝'+(x+y)+'（'+((x+y)%2?'奇数':'偶数')+'）';
+    if(/積/.test(p.cq))return x+'×'+y+'＝'+(x*y)+'（'+(x*y%2?'奇数':'偶数')+'）';return (x===1||y===1)?'1 がある':'1 がない'};
+  let q=null;for(let t=0;t<100;t++){const n=pick([4,5]);q=mkP({g:gCards(n),kind:'あり',ask:'count',cond:pick([cEven,cOdd,cTensGt])});if(q&&q.nGood>=2)break}
+  const qHow=/偶数/.test(q.cq)?'偶数は一の位が偶数。':/奇数/.test(q.cq)?'奇数は一の位が奇数。':'十の位（たて）と一の位（よこ）の数をくらべる。';
+  const steps=build([
+   {prob:'<b>問題①</b> '+qText(p),tb:tb(p,{hdr:1}),calc:[],spot:['tProb'],quiz:[Q_('順番なし',1,'正解！「同時に」ひく → 入れかえても同じ → 順番なし。'),Q_('順番あり',0,'「同時に」ひくので、「1と3」と「3と1」は同じひき方。もう一度えらぼう。')],text:'まず数え方を決める。「同時に2枚」は、順番あり？ なし？'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,count:'cnt'}),anim:['cnt'],spot:['tStage'],text:'順番なしなので、使うのは<b>右上半分</b>のマスだけ（○のマス）。全事象は '+p.T+' 通り。'},
+   {hl:[ok],spot:['tStage'],text:'○のマスを<b>1マスずつ</b>見て、条件「'+p.cq+'」に合うかを確かめる。光っているマス「'+lab(ok)+'」は '+why(ok)+' → 合うので <b>◎</b>。'},
+   {hl:[bad],spot:['tStage'],quiz:[Q_('◎をつける',0,why(bad)+'。条件に合わないので、◎はつけない。もう一度えらぼう。'),Q_('つけない',1,'正解！ '+why(bad)+' → 条件に合わない。条件に合うマスだけに◎。')],text:'では、光っているマス「'+lab(bad)+'」は？'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,good:1,count:'good'}),anim:['good'],hl:[],spot:['tStage'],quiz:uq([Q_(p.nGood+'通り',1,'正解！ ◎は '+p.nGood+'個。'),Q_(2*p.nGood+'通り',0,'左下（同じ組の2回目）まで数えていない？ もう一度えらぼう。'),Q_(p.T+'通り',0,'それは○のマス全部。条件に合う◎だけを数える。もう一度えらぼう。')]),text:'条件に合うマスに◎をつけた。何通り？'},
+   {calc:['問題①　あてはまる（◎）：'+p.nGood+'通り　'+p.good.map(lab).join('，')],newCalc:1,spot:['tCalc'],text:'答えは <b>'+p.nGood+'通り</b>。左下は同じ組なので◎をつけない（つけると2回数えることになる）。'},
+   {prob:'<b>問題②</b> '+qText(q),tb:tb(q,{diag:1,lab:1}),spot:['tProb','tStage'],text:'順番ありのときも同じ。マスの数字が、できる2けたの整数（たて＝十の位、よこ＝一の位）。'},
+   {tb:tb(q,{diag:1,lab:1,good:1,count:'good'}),anim:['good'],spot:['tStage'],quiz:uq([Q_(q.nGood+'通り',1,'正解！ 条件に合うマスに◎で '+q.nGood+'通り。'),Q_(q.T+'通り',0,'それは対角線以外のマス全部。条件に合うマスだけを数える。もう一度えらぼう。')].concat(q.nGood%2===0?[Q_(q.nGood/2+'通り',0,'右上半分だけ数えていない？ 順番ありは左下も数える。もう一度えらぼう。')]:[])),text:qHow+'対角線以外のマスから、条件「'+q.cq+'」に合うマスに◎。何通り？'},
+   {calc:['問題①　あてはまる（◎）：'+p.nGood+'通り　'+p.good.map(lab).join('，'),'問題②　あてはまる（◎）：'+q.nGood+'通り　'+q.good.map(k=>pairStr(q,k)).join('，')],newCalc:1,spot:[],acts:endActs('s1'),text:'まとめ：数えるマス（○）を決めてから、<b>1マスずつ条件に合うか</b>を確かめて◎をつける。'}
+  ]);
+  return {title:'◎を1マスずつつける',steps:steps,text:qText(p),texts:[qText(p),qText(q)]};
+ },
+ t3(){
+  let p=null;
+  for(let t=0;t<200&&!p;t++){p=bQ(['people','cards','balls','lots'],'なし',[5,6],'prob',c=>!c.lab,x=>needRed(x)&&x.nGood>=2)();}
+  const k=p.nGood,T=p.T,g=gcd(k,T),A=fr(k,T);
+  const alt=A[0]+1<A[1]?[A[0]+1,A[1]]:[Math.max(1,A[0]-1),A[1]];
+  const ch=uq([QF(A,1,'正解！ 分子も分母も '+g+' でわる。'),QF([k,T/g],0,'分母だけわっている。分子も同じ '+g+' でわる。もう一度えらぼう。'),QF(alt,0,'分母は合っている。分子も '+g+' でわると '+k+'÷'+g+'＝'+(k/g)+'。もう一度えらぼう。')]);
+  const steps=build([
+   {prob:'<b>問題</b> '+kTag(p)+qText(p),tb:tb(p,{diag:1,lower:1}),calc:[],spot:['tProb'],text:'<b>全事象</b>＝起こりうるすべての場合、<b>あてはまる場合</b>＝聞かれていることが起こる場合。<b>確率 ＝ あてはまる場合の数 ÷ 全事象の場合の数</b>（分母はいつも全事象）。まず全事象、つぎにあてはまる場合を表で数える。'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,count:'cnt'}),anim:['cnt'],calc:['全事象：'+M(totalTex(p))+' 通り'],newCalc:1,spot:['tStage','tCalc'],text:'順番なしなので右上半分。全事象は <b>'+T+'通り</b>。'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,good:1,count:'good'}),anim:['good'],calc:['全事象：'+M(totalTex(p))+' 通り','あてはまる場合：'+k+'通り'],newCalc:1,spot:['tStage','tCalc'],text:'条件「'+p.cq+'」に合うマスに◎。<b>'+k+'通り</b>。'},
+   {spot:['tCalc'],quiz:uq([Q_(M(dfr(k,T)),1,'正解！ 分母が全事象、分子があてはまる場合。'),Q_(M(dfr(T,k)),0,'上下が逆。全事象が下（分母）。もう一度えらぼう。'),Q_(M(dfr(k,p.items.length*p.items.length)),0,'分母は表のマスぜんぶではなく、数えるマス（○）の数。もう一度えらぼう。')]),text:'確率の分数は？'},
+   {calc:['全事象：'+M(totalTex(p))+' 通り','あてはまる場合：'+k+'通り','確率：'+M(dfr(k,T))],newCalc:1,spot:['tCalc'],quiz:shuffle(ch),text:'最後に<b>約分</b>。'+k+' と '+T+' は、どちらも '+g+' でわれる。'+M(dfr(k,T))+' を約分すると？'},
+   {calc:['全事象：'+M(totalTex(p))+' 通り','あてはまる場合：'+k+'通り','確率：'+M(dfr(k,T)+'='+dfr(k+'\\div '+g,T+'\\div '+g)+'='+ftex(A))],newCalc:1,ans:'答え　'+M(ftex(A)),spot:['tCalc'],text:'<b>分子と分母を同じ数でわる</b>。わったあと、もう同じ数でわれないかも確かめる（'+A[0]+' と '+A[1]+' は、もうわれない）。'},
+   {spot:[],acts:endActs('s1'),text:'まとめ：確率 ＝ あてはまる場合 ÷ 全事象 → <b>最後に約分</b>（分子と分母を同じ数でわる）。'}
+  ]);
+  return {title:'確率を出して約分',steps:steps,text:qText(p),texts:[qText(p)]};
+ },
+ tA(){
+  let coin=null;for(let t=0;t<50&&!coin;t++)coin=treeCoin();
+  const k=coin.nGood,g=gcd(k,8),A=fr(k,8);
+  let line=null;for(let t=0;t<50&&!line;t++)line=treeLine();
+  const kl=line.nGood,gl=gcd(kl,6),AL=fr(kl,6);
+  const steps=build([
+   {prob:'<b>問題①</b> '+qText(coin),tr:trO(coin,{lv:0}),calc:[],spot:['tProb'],text:'3回投げる＝<b>3つ以上</b>なので<b>樹形図</b>。1回目 → 2回目 → 3回目 と、左から右へ枝を分けてかく。'},
+   {tr:trO(coin,{lv:1}),anim:['lv'],spot:['tStage'],text:'1回目は <b>表</b> か <b>裏</b>。枝は2本。'},
+   {tr:trO(coin,{lv:2}),anim:['lv'],spot:['tStage'],quiz:[QN(4,1,'正解！ 表の先に2本、裏の先に2本で4本。','本'),QN(3,0,'表の先にも裏の先にも、2本ずつのびる。もう一度数えよう。','本'),QN(2,0,'1回目の枝の先それぞれから、2本ずつのびる。もう一度えらぼう。','本')],text:'2回目も、表・裏の<b>どちらの先にも</b>2本ずつ。2回目までで、枝の先は何本？'},
+   {tr:trO(coin,{lv:3,count:'leaves'}),anim:['lv'],spot:['tStage'],quiz:[QN(8,1,'正解！ 枝は 2 → 4 → 8 と倍にふえる。'),QN(6,0,'それは 2＋2＋2 のたし算。枝は分かれるたびに倍になる。もう一度えらぼう。'),QN(9,0,'硬貨は表・裏の2本ずつ。もう一度数えよう。')],text:'3回目も同じ。全部で何通り？'},
+   {calc:['全事象：'+M('2\\times 2\\times 2=8')+' 通り'],newCalc:1,spot:['tCalc'],text:'枝は 2 → 4 → 8 と<b>倍</b>にふえるので<b>かけ算</b>。硬貨は表も裏も何回でも出る（また出る）から、毎回ぜんぶの枝をかく。'},
+   {tr:trO(coin,{lv:3,good:1,count:'good'}),anim:['good'],spot:['tStage'],quiz:uq([QN(k,1,'正解！ ◎は '+k+'個。'),QN(k+1,0,'枝の先を1本ずつ、条件に合うか確かめよう。'),QN(8-k,0,'それは条件に合わない枝の数。もう一度えらぼう。')]),text:'「'+coin.cq+'」枝の先に◎。あてはまる場合は何通り？'},
+   {calc:['全事象：'+M('2\\times 2\\times 2=8')+' 通り','あてはまる場合：'+k+' 通り','確率：'+M(dfr(k,8)+(g>1?'='+ftex(A):''))],newCalc:1,ans:'答え　'+M(ftex(A)),spot:['tCalc'],text:'確率 ＝ あてはまる場合 ÷ 全事象。'+(g>1?'最後に約分。':'')},
+   {prob:'<b>問題②</b> '+qText(line),tr:trO(line,{lv:1}),anim:['lv'],calc:[],ans:'',spot:['tProb','tStage'],text:'つぎは3人の並び方。左にくるのは A・B・C の3本。'},
+   {tr:trO(line,{lv:2}),anim:['lv'],spot:['tStage'],quiz:[QN(2,1,'正解！ 左に並んだ人はもう使えないので、残りの2人。','本ずつ'),QN(3,0,'同じ人は2回並べない。左に並んだ人は、まん中には来ない。もう一度えらぼう。','本ずつ'),QN(1,0,'まん中に来られるのは、左に並んだ人以外の全員。もう一度数えよう。','本ずつ')],text:'左が A のとき、まん中にくるのは B か C。同じ人は2回並べない。まん中の枝は何本ずつ？'},
+   {tr:trO(line,{lv:3,count:'leaves'}),anim:['lv'],spot:['tStage'],quiz:[QN(6,1,'正解！ 3 × 2 × 1 ＝ 6。'),QN(9,0,'同じ人は2回並べないので、3本ずつにはならない。もう一度えらぼう。'),QN(27,0,'それは3人が何回でも出られるとき。同じ人は1回だけ。もう一度えらぼう。')],text:'右は残りの1人だけ。全部で何通り？'},
+   {tr:trO(line,{lv:3,good:1,count:'good'}),anim:['good'],calc:['全事象：'+M('3\\times 2\\times 1=6')+' 通り（枝が1本ずつへる）','あてはまる場合：'+kl+' 通り','確率：'+M(dfr(kl,6)+(gl>1?'='+ftex(AL):''))],newCalc:1,ans:'答え　'+M(ftex(AL)),spot:['tStage','tCalc'],text:'「'+line.cq+'」枝の先に◎。'+kl+'通りなので、確率は '+M(ftex(AL))+'。'},
+   {spot:[],acts:endActs('s2'),text:'まとめ：樹形図は、左から右へ枝を分けて<b>全部</b>かく。<b>また出る</b>なら毎回ぜんぶの枝（かけ算）、<b>同じものが2回出ない</b>なら枝が1本ずつへる。'}
+  ]);
+  return {title:'樹形図（順番あり・また出る）',steps:steps,text:qText(coin)+qText(line),texts:[qText(coin),qText(line)]};
+ },
+ tB(){
+  const it='ABCD'.split(''),role=pick(['代表を2人','委員を2人','係を2人']);
+  const ord=mkT({kind:'あり',items:it,k:2,headers:['1人目','2人目'],ask:'total',scene:'A, B, C, D の4人から、'+role+'選ぶ。',askText:'選び方は全部で何通り？'});
+  const cmb=mkT({kind:'なし',items:it,k:2,headers:['1人目','2人目'],ask:'total',scene:ord.scene,askText:ord.askText});
+  const dead=ord.paths.filter(a=>it.indexOf(a[1])<it.indexOf(a[0])).map(tKey);
+  const xi=rint(0,2),yi=rint(xi+1,3),x=it[xi],y=it[yi],ci=rint(1,2),cc=it[ci];
+  const after=it.slice(ci+1).join('・'),before=it.filter(z=>z!==cc).join('・');
+  let q=null;for(let t=0;t<50&&!q;t++){q=treeComb2()}
+  const k2=q.nGood,T2=q.T,g2=gcd(k2,T2),A2=fr(k2,T2);
+  const steps=build([
+   {prob:'<b>問題①</b> '+qText(ord),tr:trO(ord,{lv:0}),calc:[],spot:['tProb'],text:'同じ係を2人 → <b>順番なし</b>。順番なしの樹形図はまちがえやすいので、まず<b>順番ありのつもり</b>で全部かいてみる。'},
+   {tr:trO(ord,{lv:1}),anim:['lv'],spot:['tStage'],text:'1人目は A・B・C・D の4本。'},
+   {tr:trO(ord,{lv:2}),anim:['lv'],spot:['tStage'],text:'2人目は、1人目<b>以外</b>の3人。枝の先は 4×3＝12 本。'},
+   {hl:[x+','+y,y+','+x],spot:['tStage'],quiz:[Q_('同じ組',1,'正解！ どちらも「'+x+'さんと'+y+'さん」。'),Q_('ちがう組',0,'係は同じなので、どちらを先に言っても同じ2人。もう一度えらぼう。')],text:'光っている「'+x+y+'」と「'+y+x+'」。どちらも「'+x+'さんと'+y+'さんが係」。同じ組？ ちがう組？'},
+   {tr:trO(ord,{lv:2,dead:dead}),anim:['dead'],hl:[],spot:['tStage'],text:'順番なしでは、<b>前に出た組</b>をもう一度数えない。BA（＝AB）、CA・CB、DA・DB・DC に ✕。'},
+   {tr:trO(ord,{lv:2,dead:dead,count:'leaves'}),spot:['tStage'],quiz:[QN(6,1,'正解！ ✕ のない枝の先は6本。','本'),QN(12,0,'それは ✕ の枝もふくめた数。もう一度数えよう。','本'),QN(4,0,'✕ のついていない枝の先を、もう一度1本ずつ数えよう。','本')],text:'✕ のついていない枝の先は、何本？'},
+   {tr:trO(cmb,{lv:2}),anim:['lv'],calc:['全事象：'+M('3+2+1=6')+' 通り'],newCalc:1,spot:['tStage','tCalc'],text:'✕ の枝を消すと、これが<b>順番なしの樹形図</b>。枝が 3本 → 2本 → 1本 と<b>減っていく</b>。D から始まる枝はない。'},
+   {tr:trO(cmb,{lv:1}),spot:['tStage'],quiz:shuffle([Q_(after+'だけ',1,'正解！ 自分より後ろの名前だけ。'),Q_(before,0,cc+'より前の名前は、もう前に出た組。もう一度えらぼう。'),Q_('A・'+cc,0,'自分自身と、前の名前はかかない。もう一度えらぼう。')]),text:'かき方のきまり：名前を A, B, C, D の順に並べて、枝には<b>自分より後ろの名前だけ</b>をかく。では、'+cc+' のあとにかくのは？'},
+   {calc:['全事象：'+M('3+2+1=6')+' 通り','★ 順番ありの数 ÷ 2 でもよい：'+M('12\\div 2=6')],newCalc:1,spot:['tCalc'],text:'たしかめ：順番ありの12本には、同じ組が2本ずつあった。だから 12÷2＝6 でも同じ答え。'},
+   {prob:'<b>問題②</b> '+qText(q),tr:trO(q,{lv:2,count:'leaves'}),anim:['lv'],calc:[],ans:'',spot:['tProb','tStage'],quiz:uq([QN(T2,1,'正解！ 4＋3＋2＋1＝'+T2+'。'),QN(T2*2,0,'それは順番ありの数。順番なしは同じ組を1回だけ。もう一度えらぼう。'),QN(T2-1,0,'枝の先を1本ずつ、もう一度数えよう。')]),text:'5人から2人。<b>候補が減っていく樹形図</b>をかいた（4本 → 3本 → 2本 → 1本）。全事象は何通り？'},
+   {tr:trO(q,{lv:2,good:1,count:'good'}),anim:['good'],spot:['tStage'],quiz:uq([QN(k2,1,'正解！ ◎は '+k2+'個。'),QN(T2-k2,0,'それは条件に合わない枝の数。もう一度えらぼう。'),QN(k2*2,0,'同じ組を2回数えていない？ もう一度えらぼう。')]),text:'「'+q.cq+'」枝の先に◎。あてはまる場合は何通り？'},
+   {calc:['全事象：'+M(totalTex(q))+' 通り','あてはまる場合：'+k2+' 通り','確率：'+M(dfr(k2,T2)+(g2>1?'='+ftex(A2):''))],newCalc:1,ans:'答え　'+M(ftex(A2)),spot:['tCalc'],text:'確率 ＝ '+k2+' ÷ '+T2+'。'+(g2>1?'最後に約分。':'')},
+   {spot:[],acts:endActs('s3'),text:'まとめ：順番なしの樹形図は、<b>自分より後ろの名前だけ</b>（候補が減っていく）。かいたら、<b>同じ組が2回出ていないか</b>確かめる。'}
+  ]);
+  return {title:'樹形図（順番なし・候補が減る）',steps:steps,text:qText(ord)+qText(q),texts:[qText(ord),qText(q)]};
+ },
+ t7(){
+  const f=rint(1,6),N=pick([600,1200]),r=rint(3,6),a=rint(2,4),dice=mkP({g:gDice(),kind:'さいころ',ask:'prob',cond:dSame});
+  dice.lab=null;
+  const steps=build([
+   {prob:'<b>例</b> さいころを投げるとき、'+f+'の目が出る確率は '+M('\\dfrac{1}{6}')+'。',stage:'sim',sim:{p:1/6,n:N,face:f},calc:[],spot:['tProb','tStage'],text:'確率 '+M('\\dfrac{1}{6}')+' は「<b>たくさん投げると、出た割合が '+M('\\dfrac{1}{6}')+' に近づく</b>」という意味。グラフは、さいころを'+N+'回投げたときの割合の変わり方（開くたびにちがう）。'},
+   {spot:['tStage'],quiz:[Q_('出ないこともある',1,'正解！ 6回では、1回も出ないことも、2回以上出ることもある。'),Q_('必ず1回出る',0,'グラフのはじめは上下にゆれている。少ない回数では「必ず」にはならない。もう一度えらぼう。')],text:'では、6回投げると、'+f+'の目は必ず1回出る？'},
+   {calc:['① 確率は、<b>たくさんくり返す</b>と出た割合が近づく値。「必ず」ではない。'],newCalc:1,spot:['tCalc'],quiz:shuffle([Q_('およそ'+N/6+'回',1,'正解！ '+N+'×'+M('\\dfrac{1}{6}')+'＝'+N/6+'。「およそ」がポイント。'),Q_('ちょうど'+N/6+'回',0,'ちょうどになるとは限らない。もう一度えらぼう。'),Q_('およそ'+N/2+'回',0,M('\\dfrac{1}{6}')+' なので、'+N+'回の6分の1くらい。もう一度えらぼう。')]),text:N+'回投げると、'+f+'の目は何回くらい出ると考えられる？'},
+   {prob:'<b>例</b> 1枚の硬貨を投げたら、表が'+r+'回続いた。',stage:'none',spot:['tProb'],quiz:shuffle([Q_(M('\\dfrac{1}{2}')+' のまま',1,'正解！ 硬貨は前の結果をおぼえていない。'),Q_('裏が出やすい',0,'前に何が出ても、次の出やすさは変わらない。もう一度えらぼう。'),Q_('表が出やすい',0,'前に何が出ても、次の出やすさは変わらない。もう一度えらぼう。')]),text:'次に表が出る確率は？'},
+   {calc:['① 確率は、たくさんくり返すと出た割合が近づく値。「必ず」ではない。','② 硬貨やさいころは<b>前の結果をおぼえていない</b>。'],newCalc:1,spot:['tCalc'],text:'表が何回続いても、次に表が出る確率は '+M('\\dfrac{1}{2}')+' のまま。'},
+   {prob:'<b>例</b> 赤球'+a+'個・白球1個が入った袋から1個取り出す。',stage:'none',spot:['tProb'],quiz:shuffle([QF([a,a+1],1,'正解！ 赤1〜赤'+a+'・白 と名前をつけると、全事象は '+(a+1)+' 通りで、赤は '+a+' 通り。'),QF([1,2],0,'「赤か白かの2通り」は、どちらも同じくらい出るわけではない（赤のほうが多い）。もう一度えらぼう。')]),text:'「赤か白かの2通りだから、赤が出る確率は '+M('\\dfrac{1}{2}')+'」は正しい？ 赤が出る確率は？'},
+   {calc:['① 確率は、たくさんくり返すと出た割合が近づく値。「必ず」ではない。','② 硬貨やさいころは前の結果をおぼえていない。','③ 数えて割るのは、1つ1つが<b>同様に確からしい</b>（どれも同じくらい起こりやすい）ときだけ。'],newCalc:1,spot:['tCalc'],text:'同じ色の球にも名前をつけて区別すると、どれも同じくらい出る1つ1つになる。'},
+   {prob:'<b>例</b> 大小2つのさいころを投げる。',tb:tb(dice,{}),hl:['0-1','1-0','0-0'],spot:['tProb','tStage'],text:'光っているマス。「1と2」は（大1・小2）と（大2・小1）の<b>2マス</b>。「1と1」は（大1・小1）の<b>1マス</b>だけ。'},
+   {spot:['tStage'],quiz:shuffle([QF([1,36],1,'正解！ 全事象は36通りで、1と1は1マス。'),QF([1,21],0,'21通りは、どれも同じくらい出るものではない（「1と2」は2マスある）。もう一度えらぼう。')]),text:'目の組を（1と1）（1と2）…（6と6）の21通りと数えて、「1と1が出る確率は '+M('\\dfrac{1}{21}')+'」は正しい？ 1と1が出る確率は？'},
+   {spot:[],acts:endActs('s4'),hl:[],text:'まとめ：①「必ず」は×　②前の結果で次は変わらない　③どれも同じくらい起こりやすいものを数える（名前をつけて区別・大小を区別）。'}
+  ]);
+  return {title:'確率の意味',steps:steps,text:'t7'+f+N+r+a,texts:[]};
+ },
+ t5(){
+  let p=null;
+  for(let t=0;t<400;t++){p=pick([bQ(['lots'],'あり',[5,5],'prob',c=>c===lLeast),bQ(['people'],'なし',[5,6],'prob',c=>c===cNotA||c===cNoAB),bQ(['balls'],'なし',[5,5],'prob',c=>!!c.neg)])();if(p&&p.T-p.nGood<p.nGood)break;p=null}
+  const k=p.nGood,T=p.T,c=T-k,A=fr(k,T),g=gcd(k,T);
+  const steps=build([
+   {prob:'<b>問題</b> '+kTag(p)+qText(p),tb:tb(p,{diag:1,lower:1,cnt:1,count:'cnt'}),anim:['cnt'],calc:['全事象：'+M(totalTex(p))+' 通り'],spot:['tProb','tStage'],text:'「'+p.cq+'」は、あてはまるマスが多くて数えにくい。全事象は <b>'+T+'通り</b>。'},
+   {spot:['tProb'],quiz:shuffle([Q_(p.comp,1,'正解！ 「'+p.cq+'」の反対は「'+p.comp+'」。'),Q_(compWrong(p).t,0,compWrong(p).fb)]),text:'そこで<b>反対</b>を考える。「'+p.cq+'」の反対は？'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,comp:1,count:'comp'}),anim:['comp'],calc:['全事象：'+M(totalTex(p))+' 通り','反対（'+p.comp+'）：'+c+'通り　→　'+M(dfr(c,T))],newCalc:1,spot:['tStage','tCalc'],text:'反対「'+p.comp+'」のマスに青の◎。<b>'+c+'通り</b>。あてはまるほうより少ないので数えやすい。'},
+   {spot:['tCalc'],quiz:shuffle(uq([QF([k,T],1,'正解！ '+M('1-'+dfr(c,T)+'='+dfr(T,T)+'-'+dfr(c,T)+'='+dfr(k,T))+'。'),QF([c,T],0,'それは反対の確率。1 からひくのをわすれていない？ もう一度えらぼう。'),QF([1,T],0,'1 は '+M(dfr(T,T))+' と考えてひく。もう一度えらぼう。')])),text:'「'+p.cq+'」の確率 ＝ 1 − 反対の確率。1 − '+M(dfr(c,T))+' は？'},
+   {tb:tb(p,{diag:1,lower:1,good:1,count:'good'}),calc:['全事象：'+M(totalTex(p))+' 通り','反対（'+p.comp+'）：'+c+'通り　→　'+M(dfr(c,T)),M('1-'+dfr(c,T)+'='+dfr(k,T)+(g>1?'='+ftex(A):''))+(g>1?'　（約分）':'')],newCalc:1,ans:'答え　'+M(ftex(A)),spot:['tStage','tCalc'],text:'たしかめ：じかに数えても◎は <b>'+k+'通り</b>。同じ答えになる。'+(g>1?'最後に約分をわすれない。':'')},
+   {spot:[],acts:endActs('omake'),text:'まとめ：<b>数えやすいほう（少ないほう）を数える</b>。反対のほうが少ないとき（「少なくとも1つ」はたいていそう）は、<b>反対を数えて 1 からひく</b>。'}
+  ]);
+  return {title:'少なくとも（1からひく）',steps:steps,text:qText(p),texts:[qText(p)]};
+ },
+ t6(){
+  let p=null;
+  for(let t=0;t<200;t++){p=eBalls();if(p&&!(/赤球2個，青球1個，白球2個/.test(p.scene)&&/青球が含まれる/.test(p.scene))&&p.nGood>=2)break}
+  const k=p.nGood,T=p.T,A=fr(k,T),g=gcd(k,T);
+  const usedK=QUIZ&&!QUIZ.finished?(Object.values(QUIZ.probs).find(q=>q.cubeK)||{}).cubeK:null;
+  const cs=shuffle(CUBE_COLS).slice(0,3),K=usedK?CUBE_K.find(k=>k.join('')!==usedK):pick(CUBE_K),CP=cubePairs(cs,K),cb=CP.g,order=cs;
+  const pn=k=>pairName.apply(null,k.split('|')),pf=k=>{const [x,y]=k.split('|').map(c=>K[cs.indexOf(c)]);return x===y&&k.split('|')[0]===k.split('|')[1]?x+'×'+y+'＝'+CP.cnt[k]:x+'×'+y+'＋'+y+'×'+x+'＝'+CP.cnt[k]};
+  const best=CP.best,bc=CP.cnt[best],BA=fr(bc,36);
+  const cp=mkP({g:cb,kind:'さいころ',ask:'prob',cond:{q:'',f:(a,b)=>CP.pk(a,b)===best}});
+  cp.lab='color';cp.colOrder=order;cp.axis='たて＝1つ目、よこ＝2つ目（マスには色の組）';
+  const steps=build([
+   {prob:'<b>2024年度の形</b> '+p.scene,tb:null,stage:'none',calc:[],spot:['tProb'],text:'入試の文は長い。まず「<b>何が・何個入っていて・どう取り出すか</b>」を読み取る。'},
+   {tb:tb(p,{hdr:1}),spot:['tStage'],text:'同じ色の球にも<b>名前をつけて区別</b>する（赤1・赤2 のように）。2個＝2つなので<b>表</b>をかく。'},
+   {spot:['tProb'],quiz:[Q_('順番なし',1,'正解！「同時に2個」→ 入れかえても同じ。'),Q_('順番あり',0,'「同時に2個」取り出すので、入れかえても同じ。もう一度えらぼう。')],text:'「同時に2個取り出す」は、順番あり？ なし？'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,count:'cnt'}),anim:['cnt'],calc:['全事象：'+M(totalTex(p))+' 通り'],newCalc:1,spot:['tStage','tCalc'],text:'右上半分で、全事象は <b>'+T+'通り</b>。'},
+   {tb:tb(p,{diag:1,lower:1,cnt:1,good:1,count:'good'}),anim:['good'],calc:['全事象：'+M(totalTex(p))+' 通り','あてはまる場合：'+k+'通り'],newCalc:1,spot:['tStage','tCalc'],text:'「'+p.cq.replace('取り出した球の中に','')+'」マスに◎。<b>'+k+'通り</b>。'},
+   {spot:['tCalc'],quiz:shuffle([Q_(M(ftex(A)),1,'正解！'),Q_(M(dfr(T,k)),0,'上下が逆。全事象が下。もう一度えらぼう。')].concat(g>1?[Q_(M(dfr(k,T)),0,'値は合っているけれど、約分していない。入試では約分しないと×。もう一度えらぼう。')]:[])),text:'確率は？（答えとして最後まで正しいのは？）'},
+   {calc:['全事象：'+M(totalTex(p))+' 通り','あてはまる場合：'+k+'通り','確率：'+M(dfr(k,T)+(g>1?'='+ftex(A):''))],newCalc:1,ans:'答え　'+M(ftex(A)),spot:['tCalc'],text:'入試では、2023年度のように (ア)「全部で何通り」→ (イ)「確率」と<b>つながった問題</b>も出る。(ア) の全事象が、(イ) の分母になる。'},
+   {prob:'<b>2026年度の形</b> '+cubeDesc(cs,K)+'を2つ投げる。最も出やすい色の組み合わせは？',tb:tb(cp,{lab:1}),anim:['lab'],calc:[],ans:'',spot:['tProb','tStage'],text:'面に名前をつけて区別し、1つ目・2つ目の表をかく（2つ＝表、同じ面もまた出る → 全部）。マスには<b>色の組</b>を書く。'},
+   {spot:['tStage'],quiz:shuffle([Q_(pn(best),1,'正解！ '+best.replace('|','')+' のマスは '+pf(best)+' マス。')].concat(CP.keys.slice(1,3).map(k=>Q_(pn(k),0,k.replace('|','')+' は '+pf(k)+' マス。表のマスを数えてくらべよう。')))),text:'いちばん多い色の組は？（表のマスを数えよう）'},
+   {tb:tb(cp,{lab:1,good:1,count:'good'}),anim:['good'],calc:['全事象：'+M('6\\times 6=36')+' 通り','あてはまる場合（'+pn(best)+'）：'+bc+' 通り','確率：'+M(dfr(bc,36)+'='+ftex(BA))],newCalc:1,ans:'答え　'+pn(best)+'、'+M(ftex(BA)),spot:['tStage','tCalc'],text:'★ 色の組6種類を「どれも同じくらい」と考えるのは×（確率の意味の「同様に確からしい」と同じわな）。'+(K[1]===2?'いちばん多い色どうし（'+cs[2]+cs[2]+' 9マス）より、'+cs[1]+cs[2]+'（12マス）のほうが多い。':'原題（1つ・2つ・3つ）では、いちばん多い色どうし（3×3＝9マス）より、2番目と組んだ色（2×3＋3×2＝12マス）のほうが多い。かならず表で数えてくらべる。')},
+   {spot:[],acts:endActs('s5'),text:'まとめ：<b>名前をつけて区別 → 数え方を決める → 表で数える → 全事象・あてはまる場合 → 約分</b>。山梨の確率は4年とも「2つ」の問題で、この手順で解ける。'}
+  ]);
+  return {title:'入試の原題の読み方',steps:steps,text:p.scene+cs.join('')+K.join(''),texts:[p.scene]};
+ }
+};
+function compWrong(p){
+  const all='反対は、あてはまらない場合ぜんぶ（「'+p.comp+'」）。もう一度えらぼう。';
+  if(p.cq.indexOf('少なくとも1人')>=0)return {t:'2人とも当たる',fb:'2人とも当たるのも「少なくとも1人が当たる」に入る。'+all};
+  if(p.cq.indexOf('少なくとも1本')>=0)return {t:'2本とも当たり',fb:'2本とも当たりも「少なくとも1本は当たり」に入る。'+all};
+  if(p.cq==='Aさんが選ばれない')return {t:'Bさんが選ばれる',fb:'Bさんが選ばれても、Aさんが選ばれないことはある（BさんとCさん など）。'+all};
+  if(p.cq==='AさんもBさんも選ばれない')return {t:'AさんとBさんの2人が選ばれる',fb:'それは反対の一部だけ（Aさんだけ・Bさんだけ も反対に入る）。'+all};
+  const m=p.cq.match(/(.)球がふくまれない/);if(m)return {t:'2個とも'+m[1]+'球',fb:'それは反対の一部だけ（'+m[1]+'球が1個だけ のときも反対に入る）。'+all};
+  return {t:'1つだけあてはまる',fb:all};
+}
+
+/* ---------- はじめに（ホームの上で案内） ---------- */
+function openIntro(){
+  if(VIEW!=='home')renderHome();
+  TUT.key='intro';TUT.ret={type:'intro'};TUT.i=0;TUT.ok={};TUT.ng={};TUT.last={};
+  TUT.sc={home:1,title:'はじめに',steps:build([
+   {spotEl:'hTop',text:'このアプリは、確率（入試 大問2・3）を、プリントと同じ <b>1つの流れ</b>で練習する。① 順番は？ また出る？ → ② <b>2つなら表・3つ以上なら樹形図</b> → ③ 全事象 → ④ あてはまる場合 → 確率。'},
+   {spotEl:'row-s0',text:'Step のボタンで問題を始める。<b>数字は毎回かわる</b>ので、何回でも練習できる。正解した問題はくり返さず、まちがえた問題だけもう一度出る。'},
+   {spotEl:'pt-s0',text:'<b>📘 ポイント</b>を押すと、先生といっしょに解き方を1手ずつ見られる。とちゅうのクイズに答えると先へ進む。問題を解いているとき・まちがえたときにも開ける。'},
+   {spotEl:'hLab',text:'<b>🧪 表で数える</b>：数え方と人数を選んで、マスをタップして数える。確率がその場で出る。'},
+   {spotEl:'hLabT',text:'<b>🧪 樹形図で数える</b>：枝が1本ずつのびる。順番なしでは候補が減っていく様子が見られる。'},
+   {spotEl:'row-s5',text:'Step5 は<b>山梨県入試の原題</b>（2023〜2026年度）。ここがゴール。教達検は「おまけ」で、入試の練習が終わってから。'},
+   {spotEl:'row-mix',text:'Step を終えたら、<b>🎯 ミックス</b>でテストの練習。'},
+   {spotEl:'pt-s0',acts:[{t:'📘 Step0 のポイントを見る',go:'tut:t0'},{t:'✏️ Step0 の問題へ',go:'set:s0'}],text:'まずは Step0「順番・また出る・道具」から。下のボタンで始めよう。「おわり」でホームにもどる。'}
+  ])};
+  ls.set(INTRO,1);
+  app.classList.add('withbub');$('bub').classList.remove('hidden');
+  renderStep(true);
+}
+function renderIntroStep(s){
+  clearSpot();
+  const e=$(s.spotEl);if(e)e.classList.add('spot');
+  setTimeout(()=>{const el=$(s.spotEl);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},30);
+}
+
+/* ---------- 起動 ---------- */
+function boot(){
+  renderHome();
+  if(!ls.get(INTRO,0))openIntro();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+</script>
+</body>
+</html>
