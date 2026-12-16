@@ -379,7 +379,14 @@ const CASUAL = [
 // ===== 保存（この端末の中だけ） =====
 const LS = "kmc3_v1", LS_T = "kmc3_teacher_v1", LS_IMP = "kmc3_import_v1";
 function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e) { return d; } }
-function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { toast("端末に保存できませんでした（容量がいっぱい・プライベートモードなど）"); return false; } }
+// 同じ端末で2つのタブを開いていても消えないように、記録（LS）は保存の前に、端末に入っているほかのタブの回を足す（同じ回はこのタブの中身）
+function mergeStored(){
+  const st = load(LS, null);
+  if (!st || !Array.isArray(st.sessions)) return;
+  const mine = new Set(DB.sessions.map(x => x.id));
+  for (const x of st.sessions) if (x && x.id && !mine.has(x.id)) DB.sessions.push(x);
+}
+function save(k, v){ try { if (k === LS && v === DB) mergeStored(); localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { toast("端末に保存できませんでした（容量がいっぱい・プライベートモードなど）"); return false; } }
 let DB = load(LS, { last:{ code:"", exam:"public", speak:true }, sessions:[] });
 if (!Array.isArray(DB.sessions)) DB.sessions = [];
 let ME = null;   // { code, exam }
@@ -576,6 +583,7 @@ $("btnShowQ").onclick = showQText;
 $("btnSay").onclick = () => speakSeq(lineList(RUN.list[RUN.i]), null, { force:true });
 $("btnHint").onclick = () => $("qHint").classList.toggle("hidden");
 function setAnsMode(m){
+  $("btnSay").classList.toggle("hidden", m === "voice");
   $("ansChoose").classList.toggle("hidden", m !== "choose");
   $("ansVoice").classList.toggle("hidden", m !== "voice");
   $("ansEdit").classList.toggle("hidden", m !== "edit");
@@ -938,12 +946,12 @@ function sampleQuestion(it){
   if (f.missed && f.missed.trim().length >= 2 && !/^(なし|ない|特にない|とくにない)/.test(f.missed.trim())) return `先ほど言い足りなかった、「${cut(f.missed, 30)}」について、もう少しくわしく教えてください。`;
   return "そう考えたきっかけを、具体的な場面を一つあげて、教えてください。";
 }
-let deepBusy = false;
+let deepTok = 0;
 async function startDeep(si, ii){
   const s = DB.sessions[si], it = s && s.items[ii];
-  if (!it || deepBusy || !deepOpen(it.qid)) return;
-  deepBusy = true;
-  stopSpeak(); unlockTTS();
+  if (!it || cur === "scrDeepWait" || !deepOpen(it.qid)) return;
+  const tok = ++deepTok;
+  stopSpeak();
   const q = QMAP[it.qid];
   $("deepErr").textContent = ""; $("deepWaitBtns").innerHTML = "";
   $("deepWaitText").textContent = "あなたの答えとふり返りを読んで、質問を考えています…";
@@ -952,7 +960,7 @@ async function startDeep(si, ii){
   let introDone = false, result = null;
   const go = () => {
     if (!introDone || !result) return;
-    deepBusy = false;
+    if (tok !== deepTok || cur !== "scrDeepWait") return;   // 待つ間にホームなどへ移った → 何もしない（書きかけの答えを消さない）
     if (!result.ok) {
       $("deepErr").textContent = result.error || "AI の質問を作れませんでした";
       $("deepWaitBtns").innerHTML = `<button class="btn" type="button" id="dwBack">ふり返りにもどる</button><button class="btn" type="button" id="dwHome">ホームにもどる</button>`;
@@ -963,6 +971,7 @@ async function startDeep(si, ii){
     startRun("deep", [{ qid:it.qid, fu:true, deep:true, q:result.question, cat:"段2・AIの深掘り（" + q.cat + "）", ai:result.ai, base:s.id + "|" + ii }], { base:s.id + "|" + ii });
   };
   speak(LINES.deep, () => { introDone = true; go(); }, { el:$("deepSpeaking") });
+  unlockTTS();   // iPhone：タップの中で端末の声を起こしておく（AI の質問はタップの外で読むため）
   if (CFG.gasUrl) {
     const r = await api("deepen", { code:ME.code, qid:it.qid, q:it.q, answer:it.text, want:(it.furi || {}).want || "", missed:(it.furi || {}).missed || "" });
     result = r.ok ? { ok:true, question:r.question, ai:"openai" } : r;
@@ -973,6 +982,15 @@ async function startDeep(si, ii){
   }
   go();
 }
+
+function reloadShared(){
+  TEA = load(LS_T, {});
+  mergeStored();
+  if (cur === "scrHome") renderDeepHome();
+  updateDeepBoxes();
+}
+window.addEventListener("storage", (e) => { if (e.key === LS_T || e.key === LS) reloadShared(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ME) { reloadShared(); refreshDeep(); } });
 
 // ===== 面接の流れ =====
 $("goFlow").onclick = () => {
@@ -1060,11 +1078,12 @@ function sanSelf(o){ const r = {}; if (o && typeof o === "object") for (const k 
 // ----- 段2を開く（先生の○）・サーバーの合言葉 -----
 let SRV_OPEN = null;   // サーバーから読んだ「開いた生徒」の一覧（読んだときだけ）
 const tpass = () => { try { return sessionStorage.getItem("kmc3_tpass") || ""; } catch(e) { return ""; } };
+const useServer = (code) => !!CFG.gasUrl && !/^見本/.test(code);
 function openState(code){
-  let lo = localOpen(code); const so = SRV_OPEN && SRV_OPEN[code];
+  if (useServer(code)) { const so = SRV_OPEN && SRV_OPEN[code]; return { q:Object.assign({}, (so && so.q) || {}), consent:!!(so && so.consent), unknown:!SRV_OPEN }; }
+  let lo = localOpen(code);
   if (SAMPLE && code === "見本A" && !TEA["open|" + code]) lo = { q:{ shibou:"見本" }, consent:true };   // 見本：A は段2を開いた例
-  const q = Object.assign({}, lo.q || {}, (so && so.q) || {});
-  return { q, consent:!!(lo.consent || (so && so.consent)) };
+  return { q:Object.assign({}, lo.q || {}), consent:!!lo.consent };
 }
 function deepCell(r){
   const o = openState(r.code), qs = CFG.deepQids.filter(id => o.q[id]);
@@ -1086,22 +1105,26 @@ function openBoxHtml(code, r){
     } else h += `<p class="note">この質問の答えは、まだありません。</p>`;
     h += `<div class="row">${o.q[qid] ? `<button class="sbtn" type="button" data-open="${qid}" data-v="0">段2を閉じる</button>` : `<button class="btn ai main" type="button" data-open="${qid}" data-v="1" style="text-align:center">○ 段1 合格 → 段2を開く</button>`}</div></div>`;
   }
-  h += `<p class="meta" id="obMsg">${CFG.gasUrl ? "" : "いまはサーバーをつないでいない見本の動きです（この端末の中だけで開きます）。"}</p></div>`;
+  h += `<p class="meta" id="obMsg">${!useServer(code) ? (CFG.gasUrl ? "見本の生徒は、この端末の中だけで開きます。" : "いまはサーバーをつないでいない見本の動きです（この端末の中だけで開きます）。") : o.unknown ? "⚠️ まだサーバーの一覧を読んでいません。上の「段2のサーバー」に合言葉を入れて読んでから、○をつけてください。" : ""}</p></div>`;
   return h;
 }
 async function setOpen(code, qid, open, consent){
-  const lo = localOpen(code); lo.q = lo.q || {};
-  if (qid) { if (open) lo.q[qid] = new Date().toISOString().slice(0, 10); else delete lo.q[qid]; }
-  lo.consent = consent;
-  TEA["open|" + code] = lo; save(LS_T, TEA);
-  if (!CFG.gasUrl || /^見本/.test(code)) return { ok:true, local:true };
-  if (!tpass()) return { ok:false, error:"上の「段2のサーバー」に先生の合言葉を入れてから、もう一度押してください（この端末の中だけは開きました）" };
+  if (!useServer(code)) {
+    const lo = localOpen(code); lo.q = lo.q || {};
+    if (qid) { if (open) lo.q[qid] = new Date().toISOString().slice(0, 10); else delete lo.q[qid]; }
+    lo.consent = consent;
+    TEA["open|" + code] = lo; save(LS_T, TEA);
+    return { ok:true, local:true };
+  }
+  // サーバー：開いた・同意はサーバーだけに置く（今のサーバーの状態から変える）
+  if (!tpass() || !SRV_OPEN) return { ok:false, error:"先に上の「段2のサーバー」に先生の合言葉を入れて「サーバーの一覧を読む」を押してください（まだ何も変えていません）" };
+  const cur0 = openState(code);
   let last = { ok:true };
   for (const id of qid ? [qid] : CFG.deepQids) {
-    last = await api("setOpen", { pass:tpass(), code, qid:id, open:!!lo.q[id], consent });
+    last = await api("setOpen", { pass:tpass(), code, qid:id, open: id === qid ? open : !!cur0.q[id], consent });
     if (!last.ok) break;
+    if (last.open) SRV_OPEN = last.open;
   }
-  if (last.ok && last.open) SRV_OPEN = last.open;
   return last;
 }
 function bindOpenBox(code){
