@@ -383,8 +383,14 @@ function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return
 function mergeStored(){
   const st = load(LS, null);
   if (!st || !Array.isArray(st.sessions)) return;
-  const mine = new Set(DB.sessions.map(x => x.id));
-  for (const x of st.sessions) if (x && x.id && !mine.has(x.id)) DB.sessions.push(x);
+  // 同じ回は、最後に変えた時刻（upd）が新しいほうの中身にする（画面の番号を変えないように、中身だけ入れかえる）
+  const mine = new Map(DB.sessions.map(x => [x.id, x]));
+  for (const x of st.sessions) {
+    if (!x || !x.id) continue;
+    const m = mine.get(x.id);
+    if (!m) DB.sessions.push(x);
+    else if ((x.upd || 0) > (m.upd || 0)) { for (const k of Object.keys(m)) delete m[k]; Object.assign(m, x); }
+  }
 }
 function save(k, v){ try { if (k === LS && v === DB) mergeStored(); localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { toast("端末に保存できませんでした（容量がいっぱい・プライベートモードなど）"); return false; } }
 let DB = load(LS, { last:{ code:"", exam:"public", speak:true }, sessions:[] });
@@ -530,7 +536,7 @@ $("btnIntroNext").onclick = () => { if (!RUN) return; RUN.pre = LINES.begin ? [L
 // 答えが1つでもあったら記録に入れる（0問の回は残さない）
 function saveRun(){
   if (!RUN || !RUN.session.items.length) return;
-  RUN.session.end = new Date().toISOString();
+  RUN.session.end = new Date().toISOString(); RUN.session.upd = Date.now();
   if (!RUN.saved) { DB.sessions.push(RUN.session); RUN.saved = true; }
   save(LS, DB);
 }
@@ -811,7 +817,7 @@ function bindFuri(root){
     const s = DB.sessions[+ta.dataset.s]; if (!s) return;
     const it = s.items[+ta.dataset.i]; if (!it) return;
     it.furi = it.furi || {}; it.furi[ta.dataset.k] = ta.value.slice(0, 600);
-    save(LS, DB);   // すぐ保存（書いてすぐホームにもどっても消えないように）
+    s.upd = Date.now(); save(LS, DB);   // すぐ保存（書いてすぐホームにもどっても消えないように）
   };
 }
 function itemHtml(it, si, ii, opt){
@@ -867,7 +873,7 @@ function bindSeg(root){
     const s = DB.sessions[+seg.dataset.s]; if (!s) return;
     const it = s.items[+seg.dataset.i]; it.self = it.self || {};
     it.self[seg.dataset.k] = it.self[seg.dataset.k] === b.dataset.v ? null : b.dataset.v;
-    save(LS, DB);
+    s.upd = Date.now(); save(LS, DB);
     for (const x of seg.querySelectorAll("button")) x.classList.toggle("on", it.self[seg.dataset.k] === x.dataset.v);
   };
 }
@@ -1118,13 +1124,11 @@ async function setOpen(code, qid, open, consent){
   }
   // サーバー：開いた・同意はサーバーだけに置く（今のサーバーの状態から変える）
   if (!tpass() || !SRV_OPEN) return { ok:false, error:"先に上の「段2のサーバー」に先生の合言葉を入れて「サーバーの一覧を読む」を押してください（まだ何も変えていません）" };
-  const cur0 = openState(code);
-  let last = { ok:true };
-  for (const id of qid ? [qid] : CFG.deepQids) {
-    last = await api("setOpen", { pass:tpass(), code, qid:id, open: id === qid ? open : !!cur0.q[id], consent });
-    if (!last.ok) break;
-    if (last.open) SRV_OPEN = last.open;
-  }
+  // 同意書のチェックだけのときは、開いた／閉じたを送らない（古い一覧で、ほかの端末の○を消さないように）
+  const body = { pass:tpass(), code, qid:qid || CFG.deepQids[0], consent };
+  if (qid) body.open = open;
+  const last = await api("setOpen", body);
+  if (last.ok && last.open) SRV_OPEN = last.open;
   return last;
 }
 function bindOpenBox(code){
