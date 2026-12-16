@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KATEKYO 面接練習（中3・高校入試）試作</title>
+<style>
+:root{--blue:#1d5ea8;--blue2:#e8f0fa;--ink:#1f2933;--sub:#52606d;--line:#cbd2d9;--ok:#2f7d32;--warn:#b26a00;--bad:#c0392b;--bg:#ffffff;--panel:#f4f7fb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+header .ttl{flex:1;font-weight:700;font-size:15px;line-height:1.3;min-width:0}
+header .ttl small{display:block;font-weight:400;font-size:11px;opacity:.9}
+header button{background:#fff;color:var(--blue);border:0;border-radius:6px;padding:6px 10px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+body.wide main{max-width:1080px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:20px;margin:6px 0 10px}
+h2{font-size:17px;margin:18px 0 8px;border-left:5px solid var(--blue);padding-left:8px}
+h3{font-size:15px;margin:12px 0 6px}
+p{margin:6px 0}
+.note{color:var(--sub);font-size:13px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.box.blue{background:var(--blue2);border-color:#b7cde8}
+.btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:8px;padding:12px 14px;font-size:16px;font-weight:700;margin:8px 0;cursor:pointer;font-family:inherit}
+.btn small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.btn.main{background:var(--blue);color:#fff}
+.btn.main small{color:#e3ecf7}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1 1 140px;text-align:center}
+.sbtn{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:6px;padding:6px 10px;font-size:14px;cursor:pointer;font-family:inherit}
+label.cb{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+label.cb input{width:22px;height:22px;flex:none;margin-top:2px}
+input[type=text],textarea,select{width:100%;font-size:16px;font-family:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}
+textarea{min-height:130px;resize:vertical}
+.err{color:var(--bad);font-weight:700;font-size:14px;min-height:1em}
+.hidden{display:none!important}
+.radio{display:flex;flex-direction:column;gap:4px}
+.radio label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.radio input{width:20px;height:20px}
+/* 質問 */
+.interviewer{display:flex;gap:10px;align-items:flex-start;background:var(--blue2);border:1px solid #b7cde8;border-radius:8px;padding:12px}
+.interviewer .who{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1.1;text-align:center}
+.interviewer .say{font-size:18px;font-weight:700;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.interviewer .cat{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.prog{font-size:13px;color:var(--sub);margin:4px 0}
+.timer{font-size:28px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.timer.over{color:var(--warn)}
+.live{min-height:70px;background:#fff;border:1px dashed var(--blue);border-radius:6px;padding:8px;font-size:15px;overflow-wrap:anywhere}
+.live i{color:var(--sub)}
+.mic{text-align:center;font-weight:700;color:var(--bad)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:4px;color:var(--sub);font-weight:400;vertical-align:middle}
+/* ふり返り */
+.ans{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--sub)}
+.hint{font-size:14px;margin:4px 0;padding-left:1.2em;text-indent:-1.2em}
+.hint.good{color:var(--ok)}
+.hint.more{color:var(--warn)}
+table.kanten{width:100%;border-collapse:collapse;font-size:14px}
+table.kanten td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+table.kanten td:last-child{white-space:nowrap;text-align:right}
+.seg{display:inline-flex;border:1px solid var(--blue);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--blue);padding:5px 9px;font-size:13px;cursor:pointer;font-family:inherit}
+.seg button+button{border-left:1px solid var(--blue)}
+.seg button.on{background:var(--blue);color:#fff}
+.seg.t button.on.x{background:var(--bad)}
+.seg.t button.on.s{background:var(--warn)}
+ol.kata{margin:4px 0;padding-left:1.4em}
+.rei{background:#fff;border-left:4px solid var(--line);padding:6px 10px;font-size:14px;color:#323f4b}
+details.fold>summary{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+details summary{cursor:pointer;font-weight:700;color:var(--blue);margin:6px 0}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}
+.item h3{margin:0 0 6px}
+.qlist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin:5px 0;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.qlist button span:first-child{min-width:0;overflow-wrap:anywhere}
+.qlist .cnt{flex:none;font-size:12px;color:var(--sub)}
+.qlist .cnt.done{color:var(--ok);font-weight:700}
+/* 先生 */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{background:var(--panel)}
+.tblwrap{overflow-x:auto}
+@media(max-width:600px){
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr:first-child{display:none}
+  .tbl tr{border:1px solid var(--line);border-radius:6px;margin:0 0 8px;padding:4px 0}
+  .tbl td{border:0;padding:2px 8px;display:flex;gap:8px}
+  .tbl td::before{content:attr(data-h);flex:none;width:7.5em;color:var(--sub);font-size:12px}
+  .tbl td>*{min-width:0}
+  .tbl td[data-h="状態と理由"]{display:block}
+  .tbl td[data-h="状態と理由"]::before{display:block;width:auto}
+}
+.ponly{display:none}
+.st{font-weight:700;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.chk{color:var(--warn)}.st.hum{color:var(--bad)}
+.why{font-size:12px;color:var(--sub);margin:2px 0 0;padding-left:1em}
+a.lnk{color:var(--blue);cursor:pointer;text-decoration:underline}
+.sample{white-space:nowrap;display:inline-block;font-size:11px;color:#fff;background:#7b8794;border-radius:3px;padding:0 4px;margin-left:4px}
+.foot{font-size:12px;color:var(--sub);margin-top:24px;border-top:1px solid var(--line);padding-top:8px}
+/* 段2・ふり返りの欄 */
+.furi{margin:8px 0 4px;padding:8px;border:1px solid #b7cde8;border-radius:6px;background:#fbfdff}
+.furi label{display:block;font-weight:700;font-size:14px;margin:6px 0 2px}
+.furi textarea{min-height:60px}
+.furi .say2{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px 6px;min-height:1.6em}
+.deepbox{margin:8px 0;padding:10px;border:2px dashed #7b61c9;border-radius:8px;background:#f6f3ff}
+.deepbox.lock{border-color:var(--line);background:var(--panel)}
+.btn.ai{border-color:#7b61c9;color:#5b3fb0}
+.btn.ai.main{background:#6a4fc2;color:#fff}
+.interviewer.ai{background:#f1ecff;border-color:#cbbdf2}
+.interviewer.ai .who{background:#6a4fc2}
+.speaking{font-size:13px;color:var(--blue);font-weight:700;min-height:1.2em;margin:4px 0}
+.aitag{display:inline-block;font-size:11px;color:#fff;background:#6a4fc2;border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#323f4b;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:92vw}
+@media print{
+  header,.noprint,.foot{display:none!important}
+  textarea{display:none!important}
+  .ponly{display:block;white-space:pre-wrap;border:1px solid #888;border-radius:4px;padding:4px 6px;min-height:1.6em;overflow-wrap:anywhere}
+  .seg.t{border:0}
+  .seg.t button:not(.on){display:none}
+  .seg.t button.on{background:none!important;color:#000!important;border:2px solid #000!important;border-radius:4px;font-weight:700;padding:0 8px}
+  main{padding:0;max-width:none}
+  .item{break-inside:avoid}
+  body{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">KATEKYO 面接練習（中3・高校入試）<small id="hdSub">試作版・段1はAIなし／段2は先生が開いた人だけAI</small></div>
+  <button id="btnHome" class="hidden" type="button">🏠 ホーム</button>
+</header>
+<main>
+
+<!-- 入口 -->
+<section id="scrStart">
+  <h1>高校入試の面接を、声で練習しよう</h1>
+  <p>面接官が声で質問します。声で答えると文字になって、記録に残ります。答えのあとは「本当は何を伝えたかったか」を自分の言葉で書いてふり返り、先生があとで記録を見ます。</p>
+  <div class="box"><b>2つの段階</b>
+    <ol style="margin:4px 0;padding-left:1.4em">
+      <li><b>段1（AIなし）</b>：よく聞かれる質問に、声で答える練習。何回でも。</li>
+      <li><b>段2（AIの深掘り）</b>：段1の答えに先生が○をつけたら使えます。AIの面接官が、あなたの答えを読んで「なぜ？」「具体的には？」と聞き返します。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>あなたの記号</h3>
+    <p class="note">先生からもらった記号（例：A、K3）を入れてください。<b>名前は入れません。</b></p>
+    <input type="text" id="code" maxlength="8" autocomplete="off" placeholder="例：A">
+    <h3>受ける入試</h3>
+    <div class="radio" id="examRadio">
+      <label><input type="radio" name="exam" value="public" checked>公立高校（前期選抜）</label>
+      <label><input type="radio" name="exam" value="private">私立高校（推薦）</label>
+      <label><input type="radio" name="exam" value="both">両方・まだ決めていない</label>
+    </div>
+  </div>
+  <div class="box blue">
+    <p><b>中学生のみなさんへ：保護者の方といっしょに読んでから使ってください。</b></p>
+    <ul class="note" style="margin:4px 0;padding-left:1.2em">
+      <li>段1にAIは入っていません。面接官の声は、前もって録音した声です。答えへのコメントは、先生が記録を見て書きます。</li>
+      <li>声で答えると、ブラウザ（Chrome・Safari）の音声認識が文字にします。Chrome では声が Google のサーバーに、iPhone では Apple のしくみに送られて文字になります。KATEKYO には声は届かず、残りません。</li>
+      <li>段2（AIの深掘り）は、保護者の方の同意書をいただいて、先生が開いた人だけが使えます。そのときは、質問・答えの文字・ふり返りに書いた文字を OpenAI（米国）に送って、AI が次の質問を1つ作ります。記号・名前は送りません。AI の学習には使われません。不正利用の見張りのため、最長30日 OpenAI に残ることがあります。AI の面接官の声は、端末の機械の声です。</li>
+      <li>答えの文字は、この端末の中だけに残ります。先生に見せるときは「先生に記録をわたす」で、ファイルにして渡します。</li>
+    </ul>
+    <label class="cb"><input type="checkbox" id="agree"><span>保護者の方の同意を得ています</span></label>
+  </div>
+  <div class="err" id="startErr"></div>
+  <button class="btn main" id="btnStart" type="button">はじめる</button>
+  <div class="foot">KATEKYO学院・試作版（2026年12月）。質問は、多くの高校で聞かれる型です。学校ごとの面接の形（1人ずつ・何人かいっしょ・時間）は、各校の募集要項と中学校の先生の指導で確かめてください。
+</div>
+</section>
+
+<!-- ホーム -->
+<section id="scrHome" class="hidden">
+  <p class="note" id="homeWho"></p>
+  <h2>段1：質問に声で答える（AIなし）</h2>
+  <button class="btn main" id="goToshi" type="button">🎤 本番のように通す<small>面接官の声で6つの質問＋「もう一問」2つ・約8分。ヒントなしで答えます</small></button>
+  <button class="btn" id="goPick" type="button">📋 質問を選んで練習<small>1問ずつ。答えたらすぐ「答えの型」と「例」でふり返り</small></button>
+  <h2>段2：AIの面接官が深掘り</h2>
+  <div id="deepHome"></div>
+  <button class="btn" id="goFlow" type="button">📘 面接の流れと答え方<small>入室から退室まで・答えの型・5つの観点</small></button>
+  <button class="btn" id="goRec" type="button">🗂 わたしの記録<small id="recCount"></small></button>
+  <button class="btn" id="goHand" type="button">📤 先生に記録をわたす<small>ファイルに保存して、先生に渡します</small></button>
+  <div class="box">
+    <label class="cb" style="margin:0"><input type="checkbox" id="optSpeak"><span>面接官の質問を声で聞く</span></label>
+    <p class="note" id="speakNote"></p>
+  </div>
+  <div class="row">
+    <button class="sbtn" id="btnSwitch" type="button">別の人が使う（記号を変える）</button>
+  </div>
+
+</section>
+
+<!-- 質問を選ぶ -->
+<section id="scrPick" class="hidden">
+  <h1>質問を選んで練習</h1>
+  <p class="note">数字は、これまでに答えた回数です。まだ答えていない質問から練習しましょう。</p>
+  <div id="pickList" class="qlist"></div>
+</section>
+
+<!-- 質問に答える -->
+<section id="scrQ" class="hidden">
+  <div class="prog" id="qProg"></div>
+  <div class="interviewer" id="qBox"><div class="who" id="qWho">面接官</div><div class="say"><span class="cat" id="qCat"></span><span id="qText"></span><span id="qHidden" class="note hidden">（本番と同じように、耳で聞いて答えます）</span></div></div>
+  <div class="speaking" id="speaking"></div>
+  <div class="row" style="margin-top:6px">
+    <button class="sbtn" id="btnSay" type="button">🔊 もう一度聞く</button>
+    <button class="sbtn hidden" id="btnShowQ" type="button">📄 質問を文字で見る</button>
+    <button class="sbtn" id="btnHint" type="button">💡 答えの型を見る</button>
+  </div>
+  <div id="qHint" class="box hidden"></div>
+
+  <div id="ansChoose">
+    <p class="note" id="chooseNote">答え方を選んでください。めやすは30〜60秒です。</p>
+    <button class="btn main" id="btnVoice" type="button">🎙️ 声で答える<small>押してから話す。話し終わったら「話し終わった」</small></button>
+    <button class="btn" id="btnType" type="button">⌨️ 文字で答える<small>キーボードのマイク🎤で話しても文字になります</small></button>
+    <div class="err" id="voiceErr"></div>
+  </div>
+
+  <div id="ansVoice" class="hidden">
+    <div class="mic" id="micState">🎙️ 準備しています…</div>
+    <div class="timer" id="timer">0:00</div>
+    <div class="live" id="live"><i>（聞いています…）</i></div>
+    <button class="btn main" id="btnTalk" type="button" style="text-align:center">👆 タップして話しはじめる</button>
+    <button class="btn main" id="btnStop" type="button" style="text-align:center">■ 話し終わった</button>
+  </div>
+
+  <div id="ansEdit" class="hidden">
+    <p class="note" id="editNote"></p>
+    <textarea id="ansText" maxlength="1500"></textarea>
+    <p class="meta" id="ansMeta"></p>
+    <button class="btn main" id="btnNext" type="button" style="text-align:center">この答えで次へ</button>
+    <div class="row"><button class="sbtn" id="btnRedo" type="button">もう一度答えなおす</button></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="sbtn" id="btnSkip" type="button">答えられない（とばす）</button></div>
+</section>
+
+<!-- 通しのはじめ（あいさつ・名前を言う。ここは記録しない） -->
+<section id="scrIntro" class="hidden">
+  <div class="prog">本番のように通す　はじめ</div>
+  <div class="interviewer"><div class="who">面接官</div><div class="say" id="introText"></div></div>
+  <div class="speaking" id="introSpeaking"></div>
+  <div class="row" style="margin-top:6px"><button class="sbtn" id="btnIntroSay" type="button">🔊 もう一度聞く</button></div>
+  <div class="box"><p>声に出して、中学校名・受検番号・名前を言ってみましょう。<b>ここは文字にせず、記録もしません。</b></p>
+  <p class="note">例：「◯◯中学校、受検番号◯番、◯◯◯◯です。よろしくお願いします。」</p></div>
+  <button class="btn main" id="btnIntroNext" type="button" style="text-align:center">言えたら次へ（質問がはじまります）</button>
+</section>
+
+<!-- 段2：AIが質問を考えている -->
+<section id="scrDeepWait" class="hidden">
+  <h1>段2：AIの深掘り</h1>
+  <div class="interviewer ai"><div class="who">面接官2<br>AI</div><div class="say" id="deepWaitText">あなたの答えとふり返りを読んで、質問を考えています…</div></div>
+  <div class="speaking" id="deepSpeaking"></div>
+  <div class="err" id="deepErr"></div>
+  <div id="deepWaitBtns"></div>
+</section>
+
+<!-- ふり返り -->
+<section id="scrReview" class="hidden">
+  <h1 id="revTitle">ふり返り</h1>
+  <div class="speaking" id="revSpeaking"></div>
+  <p class="note" id="revLead"></p>
+  <div id="revList"></div>
+  <div id="revBtns"></div>
+</section>
+
+<!-- 面接の流れ -->
+<section id="scrFlow" class="hidden">
+  <h1>面接の流れと答え方</h1>
+  <p class="note">細かい作法は、高校や中学校の指導で少しずつちがいます。<b>中学校の先生の指導を優先してください。</b></p>
+  <h2>入室から退室まで（よくある流れ）</h2>
+  <ol>
+    <li>ドアをノックする（3回）。「どうぞ」と言われたら「失礼します」と言って入る。</li>
+    <li>ドアを静かに閉め、面接官のほうを向いて一礼。</li>
+    <li>いすの横に立ち、中学校名・受検番号・名前を言う（言い方は指示に合わせる）。</li>
+    <li>「どうぞおかけください」と言われたら「失礼します」と言ってすわる。背すじをのばし、手はひざの上。</li>
+    <li>質問に答える。面接官の目を見て、はっきりした声で。</li>
+    <li>終わったら立ち上がり「ありがとうございました」と一礼。ドアの前でもう一度「失礼します」と一礼して出る。</li>
+  </ol>
+  <p class="note">高校によって、1人ずつの面接と、何人かいっしょの面接があります。各校の募集要項で確かめましょう。</p>
+  <h2>答えの型（どの質問にも使える）</h2>
+  <ol class="kata">
+    <li><b>結論</b>：聞かれたことに、最初の1文で答える。「私が◯◯高校を志望した理由は、◯◯だからです。」</li>
+    <li><b>具体例</b>：自分の体験を1つ。いつ・何をした・どうなった。数字があるとよい。</li>
+    <li><b>高校で</b>：それを高校でどう生かしたいか、で終える。</li>
+  </ol>
+  <h2>ふり返りは「自分の言葉で書く」</h2>
+  <p>答えたあと、質問ごとに2つ書きます。<b>ここは声ではなく、文字で</b>書きましょう。言いたかったことを文字にすると、次に話すときに出てきやすくなります。</p>
+  <ul><li>本当は何を伝えたかったですか</li><li>伝えきれなかったところはありますか</li></ul>
+  <p class="note">書いたことは先生も読みます。段2（AIの深掘り）では、「伝えきれなかったところ」をAIの面接官が聞き返します。</p>
+  <h2>5つの観点（ふり返りと、先生のコメントで使います）</h2>
+  <div id="flowKanten"></div>
+  <p class="note">志望校は「◯◯高校」と校名で呼びます（「本校」は面接官が自分の学校を呼ぶ言葉）。「貴校」と言うように教わったときは、中学校の指導に合わせましょう。</p>
+  <h2>困ったとき</h2>
+  <ul>
+    <li>質問が聞き取れなかったら：「申し訳ありません。もう一度お願いします。」</li>
+    <li>すぐに答えが出ないとき：「少し考えてもよろしいでしょうか。」と言って、落ち着いて考える。</li>
+    <li>知らないことを聞かれたら：知ったかぶりをせず、知っていることと自分の考えを正直に言う。</li>
+  </ul>
+</section>
+
+<!-- わたしの記録 -->
+<section id="scrRec" class="hidden">
+  <h1>わたしの記録</h1>
+  <div id="recSummary" class="box"></div>
+  <div id="recList"></div>
+</section>
+
+<!-- 先生にわたす -->
+<section id="scrHand" class="hidden">
+  <h1>先生に記録をわたす</h1>
+  <div class="box">
+    <p>「ファイルに保存」を押すと、あなたの記録（記号・答えの文字・ふり返り）が1つのファイルになります。そのファイルを、先生にわたしてください。</p>
+    <p class="note">保存されるところ：iPhone は「ファイル」アプリの「ダウンロード」、Android は「ダウンロード」。わたし方は、先生の指示に合わせてください（教室で先生に見せる など）。</p>
+    <p class="note">教室の端末で練習したときは、先生がその端末で見るので、わたさなくてだいじょうぶです。</p>
+  </div>
+  <button class="btn main" id="btnExport" type="button" style="text-align:center">📥 ファイルに保存</button>
+  <p class="meta" id="exportMeta"></p>
+</section>
+
+<!-- 先生用 -->
+<section id="scrTeacher" class="hidden">
+  <h1>先生用：練習の記録</h1>
+  <div class="box noprint">
+    <p class="note">この画面で見えるのは、<b>この端末で練習した記録</b>と、<b>読み込んだファイル</b>です（サーバーには送っていません）。先生のコメントは、この端末に残ります。</p>
+    <div class="row">
+      <label class="sbtn" style="display:inline-block">📂 生徒のファイルを読み込む<input type="file" id="fileIn" accept=".json,application/json" multiple class="hidden"></label>
+      <button class="sbtn" id="btnSample" type="button">見本の記録（架空の3人）を入れる</button>
+      <button class="sbtn" id="btnSampleOff" type="button">見本を外す</button>
+      <button class="sbtn" id="btnImpClear" type="button">読み込んだ記録をすべて外す</button>
+    </div>
+    <p class="err" id="fileErr"></p>
+  </div>
+  <div class="box noprint" id="tServer"></div>
+  <div id="tView"></div>
+</section>
+
+<!-- 先生用：1人 -->
+<section id="scrStudent" class="hidden">
+  <div class="noprint row"><button class="sbtn" id="btnBackT" type="button">← 一覧にもどる</button><button class="sbtn" id="btnPrint" type="button">🖨 コメントシートを印刷</button></div>
+  <div id="sView"></div>
+</section>
+
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="questions.js"></script>
+<script src="voices.js"></script>
+<script src="config.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const Q = window.KMC3_Q, QMAP = Object.fromEntries(Q.map(q => [q.id, q]));
+const EXAM = { public:"公立（前期）", private:"私立（推薦）", both:"両方・未定" };
+const KANTEN = [
+  { k:"k1", t:"質問に答えている", d:"最初の1文で、聞かれたことに答えた（結論から）" },
+  { k:"k2", t:"具体的", d:"自分の体験・場面・数字が入っている" },
+  { k:"k3", t:"志望校とのつながり", d:"「この高校だから」「高校でこうしたい」につながっている" },
+  { k:"k4", t:"長さ", d:"質問ごとのめやすの時間（多くは20〜45秒、自己PRは1分）" },
+  { k:"k5", t:"言葉づかい", d:"です・ます。「〜とか」「〜みたいな」「めっちゃ」を使わない" }
+];
+// くだけた言葉。同じ字をふくむ正しい言葉（ことから・ことかもしれない・あとから・あとかたづけ・何とか・なんとか・人とかかわる・
+// 何回・難関・じゃんけん・マジック）は、先に「＿」に置きかえてから調べる。
+// 後読み (?<…) は使わない（iOS 16.3 以下の Safari でスクリプト全体が動かなくなるため）
+const CASUAL_SAFE = /何とか|なんとか|ことか|あとか|とから|なんかげつ|とかかわ|とかく|なんかい|なんかん|難関|じゃんけん|マジック|まじめ|マジメ/g;
+const CASUAL = [
+  { re:/とか/, w:"とか", to:"「〜など」「〜や」" },
+  { re:/みたいな/, w:"みたいな", to:"「〜のような」" },
+  { re:/めっちゃ|めちゃくちゃ/, w:"めっちゃ", to:"「とても」" },
+  { re:/やっぱ/, w:"やっぱり", to:"「やはり」" },
+  { re:/なんか/, w:"なんか", to:"（言わなくてよい）" },
+  { re:/じゃん/, w:"じゃん", to:"（使わない）" },
+  { re:/ですけど/, w:"ですけど", to:"「〜ですが」" },
+  { re:/っていうか/, w:"っていうか", to:"（使わない）" },
+  { re:/マジ|まじで/, w:"マジ", to:"「本当に」" },
+  { re:/ちょー/, w:"ちょー", to:"「とても」" },
+  { re:/えっと|えーっと|えーと/, w:"えっと", to:"（少し間をとってから話しはじめる）" }
+];
+
+// ===== 保存（この端末の中だけ） =====
+const LS = "kmc3_v1", LS_T = "kmc3_teacher_v1", LS_IMP = "kmc3_import_v1";
+function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e) { return d; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { toast("端末に保存できませんでした（容量がいっぱい・プライベートモードなど）"); return false; } }
+let DB = load(LS, { last:{ code:"", exam:"public", speak:true }, sessions:[] });
+if (!Array.isArray(DB.sessions)) DB.sessions = [];
+let ME = null;   // { code, exam }
+function mySessions(){ return DB.sessions.filter(s => s.code === ME.code); }
+function answeredCount(qid){ let n = 0; for (const s of mySessions()) for (const it of s.items) if (it.qid === qid && !it.fu && it.src !== "skip") n++; return n; }
+function newId(){ return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.remove("hidden"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add("hidden"), 2600); }
+
+// ===== 画面 =====
+const SCR = ["scrStart","scrHome","scrPick","scrQ","scrIntro","scrDeepWait","scrReview","scrFlow","scrRec","scrHand","scrTeacher","scrStudent"];
+let cur = "scrStart";
+function show(id){
+  cur = id;
+  for (const s of SCR) $(s).classList.toggle("hidden", s !== id);
+  $("btnHome").classList.toggle("hidden", id === "scrStart" || (id === "scrHome"));
+  document.body.classList.toggle("wide", id === "scrTeacher" || id === "scrStudent");
+  window.scrollTo(0, 0);
+}
+$("btnHome").onclick = () => {
+  if ((cur === "scrQ" || cur === "scrIntro") && (voiceOn || $("ansText").value.trim() || (RUN && RUN.mode === "toshi" && RUN.session.items.length))) {
+    if (!confirm("練習をやめてホームにもどりますか？（ここまでに「次へ」を押した答えは、記録に残っています）")) return;
+  }
+  quitQ();
+  if (cur === "scrTeacher" || cur === "scrStudent") { if (!ME) { show("scrStart"); return; } }
+  goHome();
+};
+
+// ===== 入口 =====
+$("code").value = "";   // 前の人の記号を入れておかない（教室の共用端末で記録が混ざらないように）
+for (const r of document.querySelectorAll('input[name=exam]')) r.checked = (r.value === (DB.last.exam || "public"));
+$("agree").checked = false;   // 同意は端末に覚えない（家族・教室の別の人がそのまま使わないように）
+function normCode(s){ return String(s || "").normalize("NFKC").replace(/\s+/g, "").toUpperCase().slice(0, 8); }
+$("btnStart").onclick = () => {
+  const code = normCode($("code").value);
+  $("startErr").textContent = "";
+  if (!code) { $("startErr").textContent = "先生からもらった記号を入れてください"; $("code").focus(); return; }
+  if (!$("agree").checked) { $("startErr").textContent = "「保護者の方の同意を得ています」にチェックしてください"; return; }
+  const exam = (document.querySelector('input[name=exam]:checked') || {}).value || "public";
+  ME = { code, exam };
+  DB.last.code = code; DB.last.exam = exam; save(LS, DB);
+  goHome();
+};
+$("btnSwitch").onclick = () => { ME = null; $("agree").checked = false; $("code").value = ""; show("scrStart"); };
+// 先生用は index.html?teacher=1 で開く（生徒の画面にはリンクを置かない＝教室の共用端末で、ほかの人の答えや先生のコメントが見えないように）
+
+// ===== ホーム =====
+// 面接官の声：段1は前もって録音した人の声（voices.js の表 → audio/*.mp3）。段2の AI の質問は端末の機械の声（speechSynthesis）
+const TTS = ("speechSynthesis" in window) && typeof SpeechSynthesisUtterance !== "undefined";
+const VOICE = window.KMC3_VOICE || {}, LINES = window.KMC3_LINES || {};
+const CFG = Object.assign({ gasUrl:"", deepQids:["shibou"] }, window.KMC3_CFG || {});
+let AU = null;   // 1つの音声を使い回す（iPhone は、一度タップで鳴らした音声なら、そのあとも鳴らせる）
+let speakTok = 0;
+function voiceOnOpt(){ return $("optSpeak").checked; }
+function goHome(){
+  if (!ME) { show("scrStart"); return; }
+  const ss = mySessions(), n = ss.reduce((a, s) => a + s.items.filter(i => i.src !== "skip").length, 0);
+  $("homeWho").innerHTML = `記号：<b>${esc(ME.code)}</b>　受ける入試：${esc(EXAM[ME.exam])}`;
+  $("recCount").textContent = ss.length ? `練習 ${ss.length}回・答えた質問 ${n}` : "まだ記録はありません";
+  $("optSpeak").checked = DB.last.speak !== false;
+  $("speakNote").textContent = "本番の面接は、質問を耳で聞きます。声をオンにして練習しましょう（音が出せない場所では、オフにすると質問を文字で読めます）。";
+  renderDeepHome();
+  show("scrHome");
+  refreshDeep();
+}
+$("optSpeak").onchange = () => { DB.last.speak = $("optSpeak").checked; save(LS, DB); };
+// 文を声にする。人の声があればそれ、なければ（AI の質問など）端末の声。onEnd は読み終わり（鳴らせなかったときも呼ぶ）
+function speak(text, onEnd, opt){
+  opt = opt || {};
+  stopSpeak();
+  const tok = ++speakTok, el = opt.el || $("speaking");
+  const done = (ok) => { if (tok !== speakTok) return; el.textContent = ok === false ? "🔇 声を鳴らせませんでした。「🔊 もう一度聞く」を押すか、文字で読んでください。" : ""; if (onEnd) onEnd(ok !== false); };
+  if (!opt.force && !voiceOnOpt()) { el.textContent = ""; if (onEnd) onEnd(false); return; }
+  const src = !opt.machine && VOICE[text];
+  if (src) {
+    try {
+      if (!AU) AU = new Audio();
+      AU.onended = () => done(true);
+      AU.onerror = () => done(false);
+      AU.src = src;
+      el.textContent = "🔊 面接官が話しています…";
+      const p = AU.play();
+      if (p && p.catch) p.catch(() => done(false));
+    } catch(e) { done(false); }
+    return;
+  }
+  if (!TTS) { done(false); return; }
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = "ja-JP"; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang)); if (v) u.voice = v;
+    u.onend = () => done(true); u.onerror = () => done(false);
+    el.textContent = opt.machine ? "🔊 AIの面接官が話しています（機械の声）…" : "🔊 面接官が話しています…";
+    speechSynthesis.speak(u);
+  } catch(e) { done(false); }
+}
+// 文を続けて読む（あいさつ → 質問 など）。list の中身は文、または { t:文, machine:true }（AI の質問＝端末の声）
+function speakSeq(list, onEnd, opt){
+  const go = (i) => {
+    if (i >= list.length) { if (onEnd) onEnd(true); return; }
+    const x = typeof list[i] === "string" ? { t:list[i] } : list[i];
+    speak(x.t, (ok) => { if (!ok) { if (onEnd) onEnd(false); return; } go(i + 1); }, Object.assign({}, opt, x.machine ? { machine:true } : {}));
+  };
+  go(0);
+}
+function stopSpeak(){ speakTok++; try { if (AU) { AU.onended = AU.onerror = null; AU.pause(); } } catch(e) {} try { if (TTS) speechSynthesis.cancel(); } catch(e) {} for (const id of ["speaking","introSpeaking","deepSpeaking","revSpeaking"]) if ($(id)) $(id).textContent = ""; }
+// iPhone：AI の質問を読む前に、タップの中で一度だけ端末の声を起こしておく
+function unlockTTS(){ try { if (TTS) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e) {} }
+
+// ===== 練習の組み立て =====
+let RUN = null;   // { mode:"toshi"|"one", list:[{qid,fu,q,cat}], i, session }
+function pickFrom(ids, first){
+  const ok = ids.filter(id => QMAP[id] && (QMAP[id].tag !== "private" || ME.exam !== "public"));
+  const cnt = ok.map(id => answeredCount(id));
+  const min = Math.min(...cnt);
+  const cand = ok.filter((id, i) => cnt[i] === min);
+  if (first && cand.includes(first)) return first;
+  return cand[Math.floor(Math.random() * cand.length)];
+}
+function buildToshi(){
+  const list = [];
+  for (const g of window.KMC3_TOSHI) {
+    const id = pickFrom(g.ids, g.first), q = QMAP[id];
+    list.push({ qid:id, fu:false, q:q.q, cat:q.cat });
+    if (g.fu && q.fu.length) { const f = q.fu[Math.floor(Math.random() * q.fu.length)]; list.push({ qid:id, fu:true, q:f, cat:"もう一問（" + q.cat + "）" }); }
+  }
+  return list;
+}
+function startRun(mode, list, extra){
+  const session = Object.assign({ id:newId(), code:ME.code, exam:ME.exam, mode, start:new Date().toISOString(), end:null, items:[] }, extra || {});
+  RUN = { mode, list, i:0, session, saved:false, pre:[] };
+  if (mode === "toshi") { showIntro(); return; }
+  showQ();
+}
+// 通しのはじめ：あいさつと「名前を言う」（記録しない）。次へで「それでは、いくつか質問をします」→ 1問目
+function showIntro(){
+  $("introText").textContent = LINES.start || "";
+  show("scrIntro");
+  speak(LINES.start, null, { el:$("introSpeaking") });
+}
+$("btnIntroSay").onclick = () => speak(LINES.start, null, { el:$("introSpeaking"), force:true });
+$("btnIntroNext").onclick = () => { if (!RUN) return; RUN.pre = LINES.begin ? [LINES.begin] : []; showQ(); };
+// 答えが1つでもあったら記録に入れる（0問の回は残さない）
+function saveRun(){
+  if (!RUN || !RUN.session.items.length) return;
+  RUN.session.end = new Date().toISOString();
+  if (!RUN.saved) { DB.sessions.push(RUN.session); RUN.saved = true; }
+  save(LS, DB);
+}
+$("goToshi").onclick = () => startRun("toshi", buildToshi());
+$("goPick").onclick = () => renderPick();
+function renderPick(){
+  const cats = [...new Set(Q.map(q => q.cat))];
+  let h = "";
+  for (const c of cats) {
+    h += `<h2>${esc(c)}</h2>`;
+    for (const q of Q.filter(q => q.cat === c)) {
+      const n = answeredCount(q.id);
+      h += `<button type="button" data-q="${q.id}"><span>${esc(q.q)}${q.tag === "private" ? '<span class="tag">私立の推薦で多い</span>' : ""}</span><span class="cnt${n ? " done" : ""}">${n ? "✔ " + n + "回" : "まだ"}</span></button>`;
+    }
+  }
+  $("pickList").innerHTML = h;
+  for (const b of $("pickList").querySelectorAll("button")) b.onclick = () => { const q = QMAP[b.dataset.q]; startRun("one", [{ qid:q.id, fu:false, q:q.q, cat:q.cat }]); };
+  show("scrPick");
+}
+
+// ===== 質問の画面 =====
+let tStart = 0, tTimer = 0, ansSrc = "type", ansSec = null, voiceText = "";
+function lineList(it){ return it.deep ? [{ t:it.q, machine:true }] : [it.q]; }
+function showQ(){
+  const it = RUN.list[RUN.i], q = QMAP[it.qid];
+  $("qProg").textContent = RUN.mode === "toshi" ? `本番のように通す　${RUN.i + 1} / ${RUN.list.length}` : RUN.mode === "deep" ? "段2：AIの深掘り" : "質問を選んで練習";
+  $("qCat").textContent = it.cat;
+  $("qText").textContent = it.q;
+  $("qBox").classList.toggle("ai", !!it.deep);
+  $("qWho").innerHTML = it.deep ? "面接官2<br>AI" : "面接官";
+  // 通しで声が使えるときは、本番のように質問の文字を隠す（「質問を文字で見る」で出せる）
+  const hide = RUN.mode === "toshi" && voiceOnOpt() && !!VOICE[it.q];
+  $("qText").classList.toggle("hidden", hide);
+  $("qHidden").classList.toggle("hidden", !hide);
+  $("btnShowQ").classList.toggle("hidden", !hide);
+  $("qHint").classList.add("hidden");
+  $("btnHint").classList.toggle("hidden", RUN.mode !== "one" || it.fu);
+  $("qHint").innerHTML = `<b>答えの型</b><ol class="kata">${q.kata.map(k => `<li>${esc(k)}</li>`).join("")}</ol><p class="note">面接官が見ていること：${esc(q.aim)}</p>`;
+  $("btnSay").classList.remove("hidden");
+  const sec = secOf(it);
+  $("chooseNote").textContent = `答え方を選んでください。めやすは${sec[0]}〜${sec[1]}秒です。` + (RUN.mode === "toshi" ? "（本番のように、ヒントなしで答えます）" : "");
+  setAnsMode("choose");
+  $("voiceErr").textContent = SRC ? "" : SR_MSG.none;
+  show("scrQ");
+  const pre = RUN.pre || []; RUN.pre = [];
+  speakSeq(pre.concat(lineList(it)), (ok) => { if (!ok && hide) showQText(); });
+}
+function showQText(){ $("qText").classList.remove("hidden"); $("qHidden").classList.add("hidden"); $("btnShowQ").classList.add("hidden"); }
+$("btnShowQ").onclick = showQText;
+$("btnSay").onclick = () => speakSeq(lineList(RUN.list[RUN.i]), null, { force:true });
+$("btnHint").onclick = () => $("qHint").classList.toggle("hidden");
+function setAnsMode(m){
+  $("ansChoose").classList.toggle("hidden", m !== "choose");
+  $("ansVoice").classList.toggle("hidden", m !== "voice");
+  $("ansEdit").classList.toggle("hidden", m !== "edit");
+  $("btnSkip").classList.toggle("hidden", m === "voice");
+  $("btnVoice").disabled = !SRC;
+  if (m === "choose") { $("ansText").value = ""; ansSec = null; voiceText = ""; }
+}
+$("btnType").onclick = () => { stopSpeak(); ansSrc = "type"; ansSec = null; voiceText = ""; openEdit("答えを入力してください。キーボードのマイク🎤で話しても、文字になります。"); $("ansText").focus(); };
+function openEdit(note){
+  setAnsMode("edit");
+  $("editNote").textContent = note;
+  updMeta();
+}
+$("ansText").oninput = updMeta;
+function updMeta(){
+  const t = $("ansText").value.trim();
+  $("ansMeta").textContent = `${t.length}字` + (ansSec != null ? `・話した時間 ${fmtSec(ansSec)}` : "");
+  $("btnNext").disabled = !t;
+}
+function fmtSec(s){ s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+$("btnRedo").onclick = () => setAnsMode("choose");
+$("btnNext").onclick = () => {
+  const t = $("ansText").value.trim(); if (!t) return;
+  const edited = ansSrc === "voice" && t !== voiceText.trim();
+  const mostlyTyped = ansSrc === "voice" && t.length > voiceText.trim().length * 1.5 + 20;   // 声のあとに大きく書き足した → 話した時間では測らない
+  record({ text:t, src:ansSrc, edited, sec: ansSrc === "voice" && !mostlyTyped ? ansSec : null });
+};
+$("btnSkip").onclick = () => record({ text:"", src:"skip", edited:false, sec:null });
+function record(a){
+  stopSpeak();
+  const it = RUN.list[RUN.i];
+  const row = { qid:it.qid, fu:it.fu, q:it.q, cat:it.cat, text:a.text, src:a.src, edited:a.edited, sec:a.sec == null ? null : Math.round(a.sec), chars:a.text.length, self:{}, furi:{ want:"", missed:"" }, at:new Date().toISOString() };
+  if (it.deep) Object.assign(row, { deep:true, ai:it.ai, base:it.base });
+  RUN.session.items.push(row);
+  saveRun();
+  const nx = RUN.list[RUN.i + 1];
+  if (a.src === "skip" && !it.fu && nx && nx.fu && nx.qid === it.qid) RUN.list.splice(RUN.i + 1, 1);
+  RUN.i++;
+  if (RUN.i < RUN.list.length) { showQ(); return; }
+  const toshi = RUN.mode === "toshi";
+  showReview(RUN.session, true);
+  if (toshi && LINES.end) speak(LINES.end, null, { el:$("revSpeaking") });
+}
+function quitQ(){ stopVoice(true); stopSpeak(); if (RUN) saveRun(); RUN = null; }
+
+// ===== 声で答える：ブラウザの音声認識（Web Speech API）。アプリは声を受け取らない =====
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const IS_ANDROID = /Android/i.test(navigator.userAgent || "");
+const SR_CONT = !IS_ANDROID;   // Android の Chrome は一言ごとに止まる → 止まったらつなぎ直す
+const SR_MSG = {
+  none: "この端末（ブラウザ）では声で答えられません。「文字で答える」を使ってください（キーボードのマイク🎤で話すと文字になります）。iPhone は Safari、Android・パソコンは Chrome で開くと使えることがあります。",
+  "not-allowed": "マイクが「許可」されていません。「文字で答える」を使うか、ブラウザの設定でマイクを許可してから、もう一度ためしてください。",
+  "service-not-allowed": "この端末では音声認識が使えない設定です（iPhone は Siri・音声入力がオフだと使えません）。「文字で答える」を使ってください。",
+  "audio-capture": "マイクが使えません（ほかのアプリがマイクを使っていないか確かめてください）。「文字で答える」を使ってください。",
+  "language-not-supported": "この端末では日本語の音声認識が使えません。「文字で答える」を使ってください。",
+  network: "音声認識のサービスにつながりません（通信を確かめてください）。「文字で答える」を使ってください。",
+  fail: "声を文字にできませんでした。「文字で答える」を使ってください（キーボードのマイク🎤で話すと文字になります）。"
+};
+const HARD = ["not-allowed", "service-not-allowed", "audio-capture", "language-not-supported"];
+let srNotice = SRC ? "" : SR_MSG.none;
+let rec = null, voiceOn = false, finalTx = "", interimTx = "", srFails = 0, quick = 0, tapped = false, listening = false;
+$("btnVoice").onclick = () => startVoice();
+function startVoice(){
+  if (!SRC) return;
+  srNotice = SRC ? "" : SR_MSG.none; $("voiceErr").textContent = "";
+  stopSpeak();
+  ansSrc = "voice"; finalTx = ""; interimTx = ""; srFails = 0; quick = 0; tapped = false; listening = false;
+  voiceOn = true; tStart = 0;
+  setAnsMode("voice");
+  $("btnTalk").classList.add("hidden");
+  $("timer").textContent = "0:00"; $("timer").classList.remove("over");
+  showLive();
+  openRec();
+}
+function startTimer(){
+  if (tStart) return;
+  tStart = Date.now();
+  const sec = secOf(RUN.list[RUN.i]);
+  clearInterval(tTimer);
+  tTimer = setInterval(() => {
+    const s = (Date.now() - tStart) / 1000;
+    $("timer").textContent = fmtSec(s);
+    $("timer").classList.toggle("over", s > sec[1]);
+    if (s >= 180) stopVoice(false);   // 3分で区切る（つけっぱなしを防ぐ）
+  }, 250);
+}
+function openRec(){
+  let r;
+  try { r = new SRC(); } catch(e) { voiceFail(SR_MSG.fail); return; }
+  r.lang = "ja-JP"; r.interimResults = true; r.continuous = SR_CONT; r.maxAlternatives = 1;
+  rec = r; r.at = Date.now();
+  r.onstart = () => { if (rec !== r) return; listening = true; startTimer(); micState(); showLive(); $("btnTalk").classList.add("hidden"); };
+  r.onresult = (e) => {
+    let it = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const x = e.results[i], t = (x && x[0] && x[0].transcript) || "";
+      if (x.isFinal) addFinal(t); else it += t;
+    }
+    interimTx = it; srFails = 0; showLive();
+  };
+  r.onerror = (e) => {
+    r.err = e.error;
+    if (e.error === "not-allowed" && !tapped) { r.hard = true; needTap(); return; }   // 自動で始められない端末 → タップで始める
+    if (HARD.includes(e.error)) { r.hard = true; voiceFail(SR_MSG[e.error] || SR_MSG.fail); }
+  };
+  r.onend = () => {
+    if (rec === r) rec = null;
+    if (interimTx.trim()) addFinal(interimTx);   // 区切りで確定しなかった途中の文字も残す
+    interimTx = ""; listening = false; showLive();
+    if (r.onDone) r.onDone();
+    if (r.hard || r.stopped || !voiceOn) return;
+    if (r.err && r.err !== "no-speech" && r.err !== "aborted") srFails++;
+    if (srFails >= 3) { voiceFail(SR_MSG[r.err] || SR_MSG.network); return; }
+    quick = (Date.now() - r.at < 400) ? quick + 1 : 0;   // すぐ止まるのが続く → タップ → それでも止まる → 文字へ
+    if (tapped && quick >= 2) { voiceFail(SR_MSG.fail); return; }
+    if (quick >= 4) { needTap(); return; }
+    micState();
+    setTimeout(() => { if (voiceOn && !rec) openRec(); }, 150);
+  };
+  micState();
+  try { r.start(); } catch(e) { rec = null; if (tapped) voiceFail(SR_MSG.fail); else needTap(); }
+}
+function addFinal(t){
+  t = String(t || "").trim(); if (!t) return;
+  if (finalTx.endsWith(t)) return;   // 同じ文字が2回届いたとき（Android）
+  finalTx += (finalTx ? " " : "") + t;
+}
+function needTap(){
+  if (!voiceOn) return;
+  quick = 0; listening = false;
+  $("btnTalk").classList.remove("hidden");
+  micState();
+}
+$("btnTalk").onclick = () => { tapped = true; $("btnTalk").classList.add("hidden"); if (!rec) openRec(); };
+function micState(){
+  $("micState").textContent = !$("btnTalk").classList.contains("hidden") ? "👆 下のボタンを押してから話してください" : listening ? "🎙️ 話してOK（聞いています）" : "🎙️ 準備しています…";
+}
+function showLive(){
+  const all = (finalTx + (interimTx ? " " + interimTx : "")).trim();
+  $("live").innerHTML = all ? esc(all) : (listening ? "<i>（聞いています…）</i>" : "<i>（準備中…）</i>");
+}
+function voiceFail(msg){
+  const had = (finalTx + " " + interimTx).trim();
+  voiceOn = false; clearInterval(tTimer);
+  const r = rec; rec = null; if (r) { r.stopped = true; try { r.abort(); } catch(e) {} }
+  srNotice = msg;
+  ansSec = tStart ? (Date.now() - tStart) / 1000 : null;
+  voiceText = had;
+  ansSrc = "type"; ansSec = null;   // ここからは入力で答える（話した時間では測らない）
+  if (had) { $("ansText").value = had; openEdit("⚠️ " + msg + "　ここまでの文字は下に入っています。続きは入力してください。"); }
+  else { setAnsMode("choose"); $("voiceErr").textContent = msg; }
+}
+$("btnStop").onclick = () => stopVoice(false);
+// 「話し終わった」：聞くのをやめ、最後の文字が届くのを少し待ってから、直せる形で見せる
+function stopVoice(hard){
+  if (!voiceOn) return;
+  voiceOn = false; clearInterval(tTimer);
+  ansSec = tStart ? (Date.now() - tStart) / 1000 : 0;
+  const r = rec; rec = null;
+  const finish = () => {
+    if (hard) return;
+    voiceText = (finalTx + (interimTx ? " " + interimTx : "")).trim();
+    if (!voiceText) { ansSrc = "type"; ansSec = null; }
+    $("ansText").value = voiceText;
+    openEdit(voiceText ? "声を文字にしました。聞きまちがいがあれば直してください（直したことも記録に残ります）。" : "文字にできませんでした。もう一度答えなおすか、入力してください。");
+  };
+  if (!r) { finish(); return; }
+  r.stopped = true;
+  let done = false;
+  const fin = () => { if (done) return; done = true; finish(); };
+  r.onDone = fin;
+  setTimeout(fin, 1500);
+  try { hard ? r.abort() : r.stop(); } catch(e) { fin(); }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && voiceOn) stopVoice(false); });
+
+// ===== ふり返り =====
+// 長さ：-1 短い／0 めやすの近く／1 長い。声は話した時間、文字は1秒に約5字で数える
+function secOf(it){ return it.fu ? [15, 40] : QMAP[it.qid].sec; }
+function tolOf(it){ return it.qid === "jikopr" && !it.fu ? [0.8, 1.2] : [0.6, 1.5]; }
+function lenJudge(it){
+  const sec = secOf(it), tol = tolOf(it), v = it.sec != null ? it.sec : it.chars / 5;
+  return v < sec[0] * tol[0] ? -1 : v > sec[1] * tol[1] ? 1 : 0;
+}
+function autoHints(it){
+  const out = [];
+  if (it.src === "skip") return [["more", it.fu ? "答えられなかった「もう一問」です。元の質問への自分の答えを思い出して、理由や具体例を1つ考えておきましょう。" : "答えられなかった質問です。「答えの型」と「例」を読んで、自分の答えを考えておきましょう。"]];
+  const sec = secOf(it), t = it.text, j = lenJudge(it), mey = `めやす（${sec[0]}〜${sec[1]}秒）`;
+  const head = it.sec != null ? `話した時間 ${fmtSec(it.sec)}` : `${t.length}字（声に出すと約${Math.round(t.length / 5)}秒）`;
+  if (j < 0) out.push(["more", `${head}：短め。理由か具体例を1つ足すと、${mey}に近づきます。`]);
+  else if (j > 0) out.push(["more", `${head}：長め。結論と具体例1つにしぼりましょう。${mey}`]);
+  else out.push(["good", `${head}：${mey}の近くです。`]);
+  const tc = t.replace(CASUAL_SAFE, "＿");
+  const cas = CASUAL.filter(c => c.re.test(tc));
+  if (cas.length) out.push(["more", "面接での言いかえ：" + cas.map(c => `「${c.w}」→${c.to}`).join("　")]);
+  if (t.length >= 30 && !/(です|ます|でした|ました|ません|ください)/.test(t)) out.push(["more", "「です・ます」で言いましょう。"]);
+  return out;
+}
+function kantenRows(it, si, ii, readonly){
+  const q = QMAP[it.qid];
+  return KANTEN.map(k => {
+    const na = k.k === "k3" && q.k3 === false;
+    const v = it.self && it.self[k.k];
+    const seg = na ? '<span class="note">この質問では、なくてもよい</span>' : readonly ? `<span class="note">${v === "ok" ? "できた" : v === "more" ? "もう少し" : "—"}</span>` :
+      `<span class="seg" data-s="${si}" data-i="${ii}" data-k="${k.k}"><button type="button" data-v="ok" class="${v === "ok" ? "on" : ""}">できた</button><button type="button" data-v="more" class="${v === "more" ? "on" : ""}">もう少し</button></span>`;
+    return `<tr><td><b>${esc(k.t)}</b><br><span class="note">${esc(k.d)}</span></td><td>${seg}</td></tr>`;
+  }).join("");
+}
+// ふり返りの2つの欄（文字で書く。マイクのボタンは置かない）。si<0 は読むだけ（先生用）
+const FURI = [
+  { k:"want", t:"本当は何を伝えたかったですか", ph:"例：見学で先輩が声をかけてくれて、この高校で学びたいと思ったこと" },
+  { k:"missed", t:"伝えきれなかったところはありますか", ph:"例：説明会で聞いた授業の話を言いわすれた" }
+];
+function furiHtml(it, si, ii, readonly){
+  const f = it.furi || {};
+  if (readonly) {
+    if (!f.want && !f.missed) return `<div class="furi"><span class="note">ふり返り（書いた文字）：なし</span></div>`;
+    return `<div class="furi">${FURI.map(x => `<label>${esc(x.t)}</label><div class="say2">${f[x.k] ? esc(f[x.k]) : '<span class="note">（なし）</span>'}</div>`).join("")}</div>`;
+  }
+  return `<div class="furi"><p class="note" style="margin:0">✏️ <b>自分の言葉で書こう</b>（ここは声ではなく、文字で）</p>` +
+    FURI.map(x => `<label>${esc(x.t)}</label><textarea class="furiIn" data-s="${si}" data-i="${ii}" data-k="${x.k}" maxlength="600" placeholder="${esc(x.ph)}">${esc(f[x.k] || "")}</textarea>`).join("") + `</div>`;
+}
+function bindFuri(root){
+  for (const ta of root.querySelectorAll(".furiIn")) ta.oninput = () => {
+    const s = DB.sessions[+ta.dataset.s]; if (!s) return;
+    const it = s.items[+ta.dataset.i]; if (!it) return;
+    it.furi = it.furi || {}; it.furi[ta.dataset.k] = ta.value.slice(0, 600);
+    save(LS, DB);   // すぐ保存（書いてすぐホームにもどっても消えないように）
+  };
+}
+function itemHtml(it, si, ii, opt){
+  const q = QMAP[it.qid] || { kata:[], rei:"", aim:"" };
+  const hints = autoHints(it).map(h => `<p class="hint ${h[0]}">${h[0] === "good" ? "○" : "△"} ${esc(h[1])}</p>`).join("");
+  const srcTx = it.src === "voice" ? "声で答えた" + (it.edited ? "（文字を直した）" : "") : it.src === "type" ? "文字で答えた" : "とばした";
+  const aiTag = it.deep ? `<span class="aitag">${it.ai === "sample" ? "段2の見本（AIなし）" : "段2・AIの質問"}</span>` : "";
+  return `<div class="item"><h3>${esc(it.cat)}：${esc(it.q)}${aiTag}</h3>
+    <div class="ans">${it.src === "skip" ? '<span class="note">（答えなし）</span>' : esc(it.text)}</div>
+    <p class="meta">${srcTx}${it.src !== "skip" ? `・${it.chars}字` : ""}</p>
+    ${opt.furi ? furiHtml(it, si, ii, opt.furi === "read") : ""}
+    ${opt.deep ? deepBoxHtml(it, si, ii) : ""}
+    ${opt.hints ? `<p class="note" style="margin-top:6px"><b>自動のめやす</b>（長さと言葉だけを見ています。参考です。中身の良し悪しは先生が見ます）</p>${hints}` : ""}
+    ${opt.fold && !(it.fu && it.src === "skip") ? `<details class="fold"><summary>${it.src === "skip" ? "答えの型と例" : it.fu ? "5つの観点でふり返る" : "5つの観点でふり返る・答えの型と例"}</summary>` : ""}
+    ${opt.self && it.src !== "skip" ? `<p class="note" style="margin-top:8px"><b>5つの観点で、自分でふり返ろう</b></p><table class="kanten">${kantenRows(it, si, ii, opt.readonly)}</table>` : ""}
+    ${opt.kata && !it.fu ? `<details${opt.open || opt.fold ? " open" : ""}><summary>答えの型と例を見る</summary><ol class="kata">${q.kata.map(k => `<li>${esc(k)}</li>`).join("")}</ol><p class="note">例（読んだら、自分の体験・自分の言葉に置きかえて）</p><div class="rei">${esc(q.rei)}</div></details>` : ""}
+    ${opt.fold && !(it.fu && it.src === "skip") ? `</details>` : ""}
+  </div>`;
+}
+let REV = null, REV_FU = "";   // REV_FU＝ふり返りのボタンに出した「もう一問」（記録には入れない）
+function showReview(session, fresh){
+  REV = session;
+  const si = DB.sessions.indexOf(session);
+  const toshi = session.mode === "toshi", deep = session.mode === "deep";
+  $("revTitle").textContent = toshi ? "おつかれさまでした：ふり返り" : deep ? "段2のふり返り" : "ふり返り";
+  $("revSpeaking").textContent = "";
+  $("revLead").textContent = session.items.length ? "答えは記録に残りました。まず、答えのすぐ下の2つの欄に、自分の言葉で書きましょう。" + (toshi ? "そのあと1問ずつ「5つの観点でふり返る」を開いて、「できた／もう少し」を選びます（先生も見ます）。" : "そのあと5つの観点で「できた／もう少し」を選びます（先生も見ます）。") : "";
+  $("revList").innerHTML = session.items.map((it, ii) => itemHtml(it, si, ii, { furi:"edit", deep:!deep, hints:true, self:true, kata:true, open:!toshi, fold:toshi })).join("");
+  bindSeg($("revList")); bindFuri($("revList")); bindDeep($("revList"));
+  let b = "";
+  if (deep) {
+    b += `<button class="btn" id="rvPick" type="button">段1にもどって練習する</button>`;
+  } else if (!toshi && session.items.length) {
+    const it = session.items[0], q = QMAP[it.qid];
+    b += `<button class="btn main" id="rvAgain" type="button" style="text-align:center">同じ質問でもう一度</button>`;
+    if (!it.fu && q.fu.length) { REV_FU = q.fu[Math.floor(Math.random() * q.fu.length)]; b += `<button class="btn" id="rvFu" type="button">面接官の「もう一問」に答える<small>${esc(REV_FU)}</small></button>`; }
+    b += `<button class="btn" id="rvPick" type="button">ほかの質問を選ぶ</button>`;
+  } else if (toshi) {
+    b += `<button class="btn main" id="rvToshi" type="button" style="text-align:center">もう一度通す（ちがう質問が出ます）</button>`;
+  }
+  b += `<button class="btn" id="rvHome" type="button">ホームにもどる</button>`;
+  $("revBtns").innerHTML = b;
+  if ($("rvAgain")) $("rvAgain").onclick = () => { const it = session.items[0]; startRun("one", [{ qid:it.qid, fu:it.fu, q:it.q, cat:it.cat }]); };
+  if ($("rvFu")) $("rvFu").onclick = () => { const it = session.items[0], q = QMAP[it.qid]; const f = REV_FU || q.fu[0]; startRun("one", [{ qid:it.qid, fu:true, q:f, cat:"もう一問（" + q.cat + "）" }]); };
+  if ($("rvPick")) $("rvPick").onclick = renderPick;
+  if ($("rvToshi")) $("rvToshi").onclick = () => startRun("toshi", buildToshi());
+  $("rvHome").onclick = goHome;
+  RUN = null;
+  show("scrReview");
+}
+function bindSeg(root){
+  for (const seg of root.querySelectorAll(".seg[data-k]")) for (const b of seg.querySelectorAll("button")) b.onclick = () => {
+    const s = DB.sessions[+seg.dataset.s]; if (!s) return;
+    const it = s.items[+seg.dataset.i]; it.self = it.self || {};
+    it.self[seg.dataset.k] = it.self[seg.dataset.k] === b.dataset.v ? null : b.dataset.v;
+    save(LS, DB);
+    for (const x of seg.querySelectorAll("button")) x.classList.toggle("on", it.self[seg.dataset.k] === x.dataset.v);
+  };
+}
+
+// ===== 段2：AIの深掘り（先生が○をつけた生徒・質問だけ） =====
+// サーバー（config.js の gasUrl）があれば、開いているかはサーバーが決める（OpenAI を呼ぶのもサーバー）。
+// サーバーがまだないときは「見本の動き」：この端末で先生が開いたら使え、AI ではなく決まった文で聞き返す（画面にそう書く）。
+const MODE_TX = { toshi:"本番のように通す", one:"1問の練習", deep:"段2：AIの深掘り" };
+let DEEP = { code:"", open:{}, consent:false, left:null, msg:"", ok:false };
+function localOpen(code){ const o = (typeof TEA !== "undefined" && TEA["open|" + code]) || null; return o && typeof o === "object" ? o : { q:{}, consent:false }; }
+function deepOpen(qid){
+  if (!ME || !CFG.deepQids.includes(qid)) return false;
+  if (CFG.gasUrl) return DEEP.code === ME.code && !!DEEP.open[qid];
+  const o = localOpen(ME.code); return !!(o.consent && o.q && o.q[qid]);
+}
+async function api(action, body){
+  const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const t = setTimeout(() => ctl && ctl.abort(), 30000);
+  try {
+    const r = await fetch(CFG.gasUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(Object.assign({ action }, body || {})), signal:ctl ? ctl.signal : undefined });
+    return await r.json();
+  } catch(e) { return { ok:false, code:"net", error:"サーバーにつながりませんでした（通信を確かめてください）" }; }
+  finally { clearTimeout(t); }
+}
+async function refreshDeep(){
+  if (!ME || !CFG.gasUrl) return;
+  const code = ME.code;
+  const r = await api("status", { code });
+  if (!ME || ME.code !== code) return;
+  DEEP = r.ok ? { code, open:Object.fromEntries((r.open || []).map(q => [q, true])), consent:!!r.consent, left:r.left, msg:r.ai ? "" : "（いまサーバーの AI の準備中です）", ok:true }
+              : { code, open:{}, consent:false, left:null, msg:r.error || "", ok:false };
+  if (cur === "scrHome") renderDeepHome();
+  updateDeepBoxes();
+}
+function latestAnswer(qid){
+  const ss = mySessions().slice().sort((a, b) => b.start.localeCompare(a.start));
+  for (const s of ss) for (let i = s.items.length - 1; i >= 0; i--) { const it = s.items[i]; if (it.qid === qid && !it.fu && !it.deep && it.src !== "skip") return { s, i, it }; }
+  return null;
+}
+function renderDeepHome(){
+  if (!ME) return;
+  const opened = CFG.deepQids.filter(deepOpen);
+  let h = "";
+  if (opened.length) {
+    for (const qid of opened) {
+      const la = latestAnswer(qid), q = QMAP[qid];
+      h += la ? `<button class="btn ai main" type="button" data-deep-s="${DB.sessions.indexOf(la.s)}" data-deep-i="${la.i}">🤖 「${esc(q.cat)}」を深掘りしてもらう<small>いちばん新しい答えと、あなたのふり返りを読んで、AIの面接官が聞き返します${DEEP.left != null ? `（今日あと${DEEP.left}回）` : ""}</small></button>`
+              : `<div class="deepbox lock">「${esc(q.cat)}」は段2が開いています。先に段1で「${esc(q.q)}」に答えましょう。</div>`;
+    }
+    if (!CFG.gasUrl) h += `<p class="note">※ 見本の動き：いまはAIをつないでいません。決まった文で聞き返します。</p>`;
+  } else {
+    h += `<div class="deepbox lock">🔒 段1の答えに先生が○をつけると、ここから使えます（いまは「志望理由」の1問だけ）。${DEEP.msg ? `<br><span class="note">${esc(DEEP.msg)}</span>` : ""}</div>`;
+  }
+  $("deepHome").innerHTML = h;
+  bindDeep($("deepHome"));
+}
+function deepBoxHtml(it, si, ii){
+  if (si < 0 || !CFG.deepQids.includes(it.qid) || it.fu || it.deep || it.src === "skip") return "";
+  const s = DB.sessions[si]; if (!s || !ME || s.code !== ME.code) return "";
+  if (!deepOpen(it.qid)) return `<div class="deepbox lock" data-ds="${si}" data-di="${ii}">🔒 段2（AIの深掘り）は、先生がこの答えに○をつけると使えます。</div>`;
+  return `<div class="deepbox" data-ds="${si}" data-di="${ii}"><b>段2：AIの面接官が深掘り</b><p class="note" style="margin:4px 0">先生が○をつけたので使えます。上の2つの欄を書いてから押すと、「伝えきれなかったところ」を聞き返してもらえます。${DEEP.left != null ? `今日あと${DEEP.left}回。` : ""}${CFG.gasUrl ? "" : "<br>※ 見本の動き：いまはAIをつないでいません。決まった文で聞き返します。"}</p>
+    <button class="btn ai main" type="button" data-deep-s="${si}" data-deep-i="${ii}">🤖 この答えを深掘りしてもらう</button></div>`;
+}
+function updateDeepBoxes(){
+  for (const d of document.querySelectorAll(".deepbox[data-ds]")) {
+    const s = DB.sessions[+d.dataset.ds], it = s && s.items[+d.dataset.di]; if (!it) continue;
+    const w = document.createElement("div"); w.innerHTML = deepBoxHtml(it, +d.dataset.ds, +d.dataset.di);
+    if (w.firstElementChild) { const n = w.firstElementChild; d.replaceWith(n); bindDeep(n.parentNode); }
+  }
+}
+function bindDeep(root){ for (const b of root.querySelectorAll("[data-deep-s]")) b.onclick = () => startDeep(+b.dataset.deepS, +b.dataset.deepI); }
+function cut(s, n){ s = String(s || "").replace(/[「」『』\s]+/g, " ").trim().replace(/[。、.!！?？]+$/, ""); return s.length > n ? s.slice(0, n) + "…" : s; }
+// 見本の動き（AI なし）：伝えきれなかったところがあれば、それを聞く。なければ具体を聞く
+function sampleQuestion(it){
+  const f = it.furi || {};
+  if (f.missed && f.missed.trim().length >= 2 && !/^(なし|ない|特にない|とくにない)/.test(f.missed.trim())) return `先ほど言い足りなかった、「${cut(f.missed, 30)}」について、もう少しくわしく教えてください。`;
+  return "そう考えたきっかけを、具体的な場面を一つあげて、教えてください。";
+}
+let deepBusy = false;
+async function startDeep(si, ii){
+  const s = DB.sessions[si], it = s && s.items[ii];
+  if (!it || deepBusy || !deepOpen(it.qid)) return;
+  deepBusy = true;
+  stopSpeak(); unlockTTS();
+  const q = QMAP[it.qid];
+  $("deepErr").textContent = ""; $("deepWaitBtns").innerHTML = "";
+  $("deepWaitText").textContent = "あなたの答えとふり返りを読んで、質問を考えています…";
+  show("scrDeepWait");
+  // 人の声で「ここからは、もう一人の面接官が質問します」（タップの中で鳴らす）。読み終わりと質問の用意、両方そろったら始める
+  let introDone = false, result = null;
+  const go = () => {
+    if (!introDone || !result) return;
+    deepBusy = false;
+    if (!result.ok) {
+      $("deepErr").textContent = result.error || "AI の質問を作れませんでした";
+      $("deepWaitBtns").innerHTML = `<button class="btn" type="button" id="dwBack">ふり返りにもどる</button><button class="btn" type="button" id="dwHome">ホームにもどる</button>`;
+      $("dwBack").onclick = () => showReview(s, false); $("dwHome").onclick = goHome;
+      if (result.code === "notopen" || result.code === "noconsent") { DEEP.open = {}; }
+      return;
+    }
+    startRun("deep", [{ qid:it.qid, fu:true, deep:true, q:result.question, cat:"段2・AIの深掘り（" + q.cat + "）", ai:result.ai, base:s.id + "|" + ii }], { base:s.id + "|" + ii });
+  };
+  speak(LINES.deep, () => { introDone = true; go(); }, { el:$("deepSpeaking") });
+  if (CFG.gasUrl) {
+    const r = await api("deepen", { code:ME.code, qid:it.qid, q:it.q, answer:it.text, want:(it.furi || {}).want || "", missed:(it.furi || {}).missed || "" });
+    result = r.ok ? { ok:true, question:r.question, ai:"openai" } : r;
+    if (r.ok) refreshDeep();
+  } else {
+    await new Promise(res => setTimeout(res, 800));
+    result = { ok:true, question:sampleQuestion(it), ai:"sample" };
+  }
+  go();
+}
+
+// ===== 面接の流れ =====
+$("goFlow").onclick = () => {
+  $("flowKanten").innerHTML = `<table class="kanten">${KANTEN.map((k, i) => `<tr><td><b>${"①②③④⑤"[i]} ${esc(k.t)}</b><br><span class="note">${esc(k.d)}</span></td><td></td></tr>`).join("")}</table>`;
+  show("scrFlow");
+};
+
+// ===== わたしの記録 =====
+function dkey(iso){ const d = new Date(iso); return isNaN(d) ? "" : `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+function fmtDate(iso){ const d = new Date(iso); return isNaN(d) ? "" : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
+$("goRec").onclick = renderRec;
+function renderRec(){
+  const ss = mySessions().slice().sort((a, b) => b.start.localeCompare(a.start));
+  const items = ss.flatMap(s => s.items), ans = items.filter(i => i.src !== "skip");
+  const days = new Set(ss.map(s => dkey(s.start))).size;
+  const notYet = Q.filter(q => (q.tag !== "private" || ME.exam !== "public") && !answeredCount(q.id));
+  $("recSummary").innerHTML = ss.length ? `<p>練習した日 <b>${days}日</b>・練習 <b>${ss.length}回</b>・答えた質問 <b>${ans.length}</b>（とばした ${items.length - ans.length}）</p>` +
+    (notYet.length ? `<p class="note">まだ答えていない質問：${notYet.map(q => esc(q.cat + "「" + q.q.slice(0, 14) + (q.q.length > 14 ? "…" : "") + "」")).join("、")}</p>` : `<p class="note">すべての質問に1回以上答えました。</p>`)
+    : "<p>まだ記録はありません。「本番のように通す」か「質問を選んで練習」から始めましょう。</p>";
+  $("recList").innerHTML = ss.map(s => {
+    const si = DB.sessions.indexOf(s);
+    return `<details><summary>${fmtDate(s.start)}　${MODE_TX[s.mode] || "1問の練習"}（${s.items.length}問）</summary>${s.items.map((it, ii) => itemHtml(it, si, ii, { furi:"edit", deep:s.mode !== "deep", hints:true, self:true, kata:true, fold:true })).join("")}</details>`;
+  }).join("");
+  bindSeg($("recList")); bindFuri($("recList")); bindDeep($("recList"));
+  show("scrRec");
+}
+
+// ===== 先生にわたす（ファイル） =====
+$("goHand").onclick = () => { $("exportMeta").textContent = ""; show("scrHand"); };
+$("btnExport").onclick = () => {
+  const ss = mySessions();
+  if (!ss.length) { $("exportMeta").textContent = "まだ記録がありません。"; return; }
+  const data = { app:"katekyo-mensetsu-chu3", v:1, code:ME.code, exam:ME.exam, exportedAt:new Date().toISOString(), sessions:ss };
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type:"application/json" });
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = `mensetsu-${ME.code}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $("exportMeta").textContent = `「${a.download}」の保存を始めました（練習 ${ss.length}回ぶん）。見つからないときは、もう一度押してください。このファイルを先生にわたしてください。`;
+};
+
+// ===== 先生用 =====
+let IMP = load(LS_IMP, []);   // 読み込んだファイルの記録（sessions）
+let TEA = load(LS_T, {});     // 先生のコメント {"sessionId|i": {k1:"o|s|x",..., c:"..."}, "stu|code": "..."}
+let SAMPLE = false;
+function allSessions(){
+  const m = new Map();
+  for (const s of DB.sessions.concat(IMP, SAMPLE ? sampleSessions() : [])) if (s && s.id && !m.has(s.id)) m.set(s.id, s);
+  return [...m.values()];
+}
+function openTeacher(){ quitQ(); renderTeacher(); show("scrTeacher"); }
+$("btnSample").onclick = () => { SAMPLE = true; renderTeacher(); };
+$("btnSampleOff").onclick = () => { SAMPLE = false; renderTeacher(); };
+$("btnImpClear").onclick = () => { if (!IMP.length) { toast("読み込んだ記録はありません"); return; } if (!confirm("読み込んだ記録（ファイル）をすべて外しますか？（この端末で練習した記録と、先生のコメントは残ります）")) return; IMP = []; save(LS_IMP, IMP); renderTeacher(); };
+$("fileIn").onchange = async (e) => {
+  $("fileErr").textContent = "";
+  let n = 0, bad = [];
+  for (const f of e.target.files) {
+    try {
+      if (f.size > 3e6) throw 0;
+      const j = JSON.parse(await f.text());
+      if (j.app !== "katekyo-mensetsu-chu3" || !Array.isArray(j.sessions)) throw 0;
+      for (const s of j.sessions) {
+        if (!s || typeof s.id !== "string" || !Array.isArray(s.items)) continue;
+        const clean = { id:s.id.slice(0, 40), code:normCode(s.code || j.code), exam:EXAM[s.exam] ? s.exam : "both", mode:["toshi","deep"].includes(s.mode) ? s.mode : "one", start:String(s.start || ""), end:String(s.end || ""),
+          items:s.items.slice(0, 40).map(it => Object.assign({ qid:QMAP[it.qid] ? it.qid : "", fu:!!it.fu, q:String(it.q || "").slice(0, 200), cat:String(it.cat || "").slice(0, 40), text:String(it.text || "").slice(0, 1500), src:["voice","type","skip"].includes(it.src) ? it.src : "type", edited:!!it.edited, sec:Number.isFinite(it.sec) ? it.sec : null, chars:String(it.text || "").length, self:sanSelf(it.self), furi:sanFuri(it.furi), at:String(it.at || "") },
+            it.deep ? { deep:true, ai:it.ai === "openai" ? "openai" : "sample", base:String(it.base || "").slice(0, 60) } : {})).filter(it => it.qid) };
+        const k = IMP.findIndex(x => x.id === clean.id);
+        if (k >= 0) IMP[k] = clean; else IMP.push(clean);
+        n++;
+      }
+    } catch(err) { bad.push(f.name); }
+  }
+  save(LS_IMP, IMP);
+  e.target.value = "";
+  if (bad.length) $("fileErr").textContent = "読めなかったファイル：" + bad.join("、") + "（このアプリで保存したファイルか確かめてください）";
+  if (n) toast(`練習 ${n}回ぶんを読み込みました`);
+  renderTeacher();
+};
+function sanFuri(o){ o = o && typeof o === "object" ? o : {}; return { want:String(o.want || "").slice(0, 600), missed:String(o.missed || "").slice(0, 600) }; }
+function sanSelf(o){ const r = {}; if (o && typeof o === "object") for (const k of ["k1","k2","k3","k4","k5"]) if (o[k] === "ok" || o[k] === "more") r[k] = o[k]; return r; }
+
+// ----- 段2を開く（先生の○）・サーバーの合言葉 -----
+let SRV_OPEN = null;   // サーバーから読んだ「開いた生徒」の一覧（読んだときだけ）
+const tpass = () => { try { return sessionStorage.getItem("kmc3_tpass") || ""; } catch(e) { return ""; } };
+function openState(code){
+  let lo = localOpen(code); const so = SRV_OPEN && SRV_OPEN[code];
+  if (SAMPLE && code === "見本A" && !TEA["open|" + code]) lo = { q:{ shibou:"見本" }, consent:true };   // 見本：A は段2を開いた例
+  const q = Object.assign({}, lo.q || {}, (so && so.q) || {});
+  return { q, consent:!!(lo.consent || (so && so.consent)) };
+}
+function deepCell(r){
+  const o = openState(r.code), qs = CFG.deepQids.filter(id => o.q[id]);
+  const n = r.ss.filter(s => s.mode === "deep").length;
+  return (qs.length ? `<b style="color:#5b3fb0">開いた</b>：${esc(qs.map(id => QMAP[id].cat).join("・"))}${o.consent ? "" : '<br><span class="note">同意書がまだ</span>'}` : "—") + (n ? `<br><span class="note">AIの深掘り ${n}回</span>` : "");
+}
+function openBoxHtml(code, r){
+  const o = openState(code);
+  let h = `<div class="box noprint" style="border-color:#cbbdf2;background:#f6f3ff"><h2 style="margin-top:4px;border-color:#6a4fc2">段2（AIの深掘り）を開く</h2>
+    <p class="note">段1の答えを読んで、合格ラインに来ていたら○。○をつけた質問だけ、この生徒が段2（AIの面接官の聞き返し）を使えます。下の「自動のめやす」は参考です。</p>
+    <label class="cb"><input type="checkbox" id="obConsent" ${o.consent ? "checked" : ""}><span>保護者の方の同意書（AI＝OpenAI に答えの文字を送ること）を受け取った<br><span class="note">これがないと、○をつけても段2は使えません</span></span></label>`;
+  for (const qid of CFG.deepQids) {
+    const q = QMAP[qid];
+    const la = r.ss.slice().sort((a, b) => b.start.localeCompare(a.start)).flatMap(s => s.items.map(it => ({ s, it }))).find(x => x.it.qid === qid && !x.it.fu && !x.it.deep && x.it.src !== "skip");
+    h += `<div class="item"><h3>${esc(q.cat)}：${esc(q.q)}　${o.q[qid] ? '<span class="st ok">○ 開いている</span>' : '<span class="note">まだ開いていない</span>'}</h3>`;
+    if (la) {
+      h += `<p class="note">いちばん新しい答え（${fmtDate(la.s.start)}）</p><div class="ans">${esc(la.it.text)}</div>${furiHtml(la.it, -1, 0, true)}` +
+        autoHints(la.it).map(x => `<p class="hint ${x[0]}">${x[0] === "good" ? "○" : "△"} ${esc(x[1])}</p>`).join("");
+    } else h += `<p class="note">この質問の答えは、まだありません。</p>`;
+    h += `<div class="row">${o.q[qid] ? `<button class="sbtn" type="button" data-open="${qid}" data-v="0">段2を閉じる</button>` : `<button class="btn ai main" type="button" data-open="${qid}" data-v="1" style="text-align:center">○ 段1 合格 → 段2を開く</button>`}</div></div>`;
+  }
+  h += `<p class="meta" id="obMsg">${CFG.gasUrl ? "" : "いまはサーバーをつないでいない見本の動きです（この端末の中だけで開きます）。"}</p></div>`;
+  return h;
+}
+async function setOpen(code, qid, open, consent){
+  const lo = localOpen(code); lo.q = lo.q || {};
+  if (qid) { if (open) lo.q[qid] = new Date().toISOString().slice(0, 10); else delete lo.q[qid]; }
+  lo.consent = consent;
+  TEA["open|" + code] = lo; save(LS_T, TEA);
+  if (!CFG.gasUrl || /^見本/.test(code)) return { ok:true, local:true };
+  if (!tpass()) return { ok:false, error:"上の「段2のサーバー」に先生の合言葉を入れてから、もう一度押してください（この端末の中だけは開きました）" };
+  let last = { ok:true };
+  for (const id of qid ? [qid] : CFG.deepQids) {
+    last = await api("setOpen", { pass:tpass(), code, qid:id, open:!!lo.q[id], consent });
+    if (!last.ok) break;
+  }
+  if (last.ok && last.open) SRV_OPEN = last.open;
+  return last;
+}
+function bindOpenBox(code){
+  const msg = (r) => { $("obMsg").textContent = r.ok ? (r.local ? (CFG.gasUrl ? "この端末の中で変えました（見本の生徒はサーバーに送りません）" : "この端末の中で変えました（見本の動き）") : "サーバーに送りました") : "⚠️ " + (r.error || "送れませんでした"); };
+  $("obConsent").onchange = async () => { const r = await setOpen(code, null, false, $("obConsent").checked); renderStudent(code); msg(r); };
+  for (const b of $("sView").querySelectorAll("[data-open]")) b.onclick = async () => {
+    const consent = $("obConsent").checked;
+    if (b.dataset.v === "1" && !consent && !confirm("保護者の方の同意書にまだチェックがありません。○だけつけておきますか？（同意書にチェックするまで、生徒は段2を使えません）")) return;
+    const r = await setOpen(code, b.dataset.open, b.dataset.v === "1", consent);
+    renderStudent(code); msg(r);
+  };
+}
+function renderServerBox(){
+  const el = $("tServer");
+  if (!CFG.gasUrl) { el.innerHTML = `<p><b>段2（AIの深掘り）のサーバー</b>：まだつないでいません。</p><p class="note">いまは見本の動きです。先生がこの端末で○をつけると、この端末で練習する生徒が段2を使えます（AIではなく、決まった文で聞き返します）。</p>`; return; }
+  el.innerHTML = `<p><b>段2（AIの深掘り）のサーバー</b>：つないであります。○をつけるときは、先生の合言葉が要ります（この画面を閉じると消えます）。</p>
+    <div class="row"><input type="password" id="tPass" autocomplete="off" placeholder="先生の合言葉" style="flex:1 1 160px" value="${esc(tpass())}"><button class="sbtn" id="tPassGo" type="button">サーバーの一覧を読む</button></div><p class="meta" id="tSrvMsg"></p>`;
+  $("tPassGo").onclick = async () => {
+    try { sessionStorage.setItem("kmc3_tpass", $("tPass").value.trim()); } catch(e) {}
+    $("tSrvMsg").textContent = "読んでいます…";
+    const r = await api("tList", { pass:tpass() });
+    if (!r.ok) { $("tSrvMsg").textContent = "⚠️ " + (r.error || "読めませんでした"); return; }
+    SRV_OPEN = r.open || {};
+    renderTeacher();
+    $("tSrvMsg").textContent = `開いている生徒 ${Object.keys(SRV_OPEN).length}人・今日のAIの回数 ${(r.today && r.today.all) || 0}回`;
+  };
+}
+
+// 「人が見たほうがよい」の決め方（理由を必ず見せる。AI ではなく決まった数え方）
+function studentStats(code, ss){
+  ss = ss.slice().sort((a, b) => a.start.localeCompare(b.start));
+  const items = ss.flatMap(s => s.items).filter(i => !i.deep), ans = items.filter(i => i.src !== "skip"), skips = items.filter(i => i.src === "skip");
+  const isShort = (i) => lenJudge(i) < 0, isLong = (i) => lenJudge(i) > 0;
+  const short = ans.filter(isShort), long = ans.filter(isLong);
+  let selfN = 0, selfMore = 0; const moreBy = {};
+  for (const i of ans) for (const k of Object.keys(i.self || {})) { selfN++; if (i.self[k] === "more") { selfMore++; moreBy[k] = (moreBy[k] || 0) + 1; } }
+  const last = ss.length ? new Date(ss[ss.length - 1].start) : null;
+  const daysAgo = last ? Math.floor((Date.now() - last.getTime()) / 864e5) : null;
+  const why = [];
+  if (ans.length < 6) why.push(`答えた質問がまだ ${ans.length} 個（6個未満）`);
+  if (ans.length && short.length / ans.length >= 0.5) why.push(`短い答えが ${short.length}/${ans.length}（理由・具体例が出ていない）`);
+  if (ans.length && long.length / ans.length >= 0.3) why.push(`長すぎる答えが ${long.length}/${ans.length}（まとめられていない）`);
+  if (skips.length >= 2) why.push(`答えられなかった質問 ${skips.length}：${[...new Set(skips.map(i => QMAP[i.qid].cat))].join("・")}`);
+  if (selfN >= 5 && selfMore / selfN >= 0.5) why.push(`本人のふり返りで「もう少し」が ${selfMore}/${selfN}`);
+  if (daysAgo != null && daysAgo >= 7) why.push(`最後の練習から ${daysAgo} 日`);
+  const st = why.length >= 2 ? "hum" : why.length === 1 ? "chk" : "ok";
+  const weak = Object.entries(moreBy).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => KANTEN.find(x => x.k === k).t);
+  const avgSec = (() => { const v = ans.filter(i => i.sec != null && !i.fu).map(i => i.sec); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; })();
+  return { code, ss, ans, skips, short, long, why, st, weak, avgSec, last, days:new Set(ss.map(s => dkey(s.start))).size, toshi:ss.filter(s => s.mode === "toshi").length, exam:ss.length ? ss[ss.length - 1].exam : "both", sample:ss.some(s => s.sample) };
+}
+const ST_TX = { ok:"順調", chk:"要チェック", hum:"人が見たほうがよい" };
+function renderTeacher(){
+  const by = {};
+  for (const s of allSessions()) (by[s.code] = by[s.code] || []).push(s);
+  const rows = Object.keys(by).map(c => studentStats(c, by[c])).sort((a, b) => ({ hum:0, chk:1, ok:2 })[a.st] - ({ hum:0, chk:1, ok:2 })[b.st] || a.code.localeCompare(b.code));
+  if (!rows.length) { $("tView").innerHTML = "<p>まだ記録がありません。生徒のファイルを読み込むか、「見本の記録」を入れてください。</p>"; renderServerBox(); return; }
+  const hum = rows.filter(r => r.st === "hum").length;
+  let h = `<p>生徒 <b>${rows.length}人</b>　うち「人が見たほうがよい」<b>${hum}人</b></p>`;
+  h += `<div class="tblwrap"><table class="tbl"><tr><th>記号</th><th>入試</th><th>練習</th><th>答えた</th><th>平均の長さ</th><th>本人が「もう少し」</th><th>段2</th><th>状態と理由</th></tr>`;
+  for (const r of rows) {
+    h += `<tr><td data-h="記号"><a class="lnk" data-code="${esc(r.code)}">${esc(r.code)}</a>${r.sample ? '<span class="sample">見本</span>' : ""}</td><td data-h="入試">${esc(EXAM[r.exam] || "")}</td>
+      <td data-h="練習">${r.ss.length}回<br><span class="note">${r.days}日・通し${r.toshi}</span></td><td data-h="答えた">${r.ans.length}<br><span class="note">とばし${r.skips.length}</span></td>
+      <td data-h="平均の長さ">${r.avgSec != null ? fmtSec(r.avgSec) : "—"}</td><td data-h="本人が「もう少し」">${r.weak.length ? esc(r.weak.join("・")) : "—"}</td><td data-h="段2">${deepCell(r)}</td>
+      <td data-h="状態と理由"><span class="st ${r.st}">${ST_TX[r.st]}</span>${r.why.map(w => `<div class="why">・${esc(w)}</div>`).join("")}</td></tr>`;
+  }
+  h += `</table></div>`;
+  h += `<details><summary>「状態」の決め方</summary><p class="note">次の6つを数えて、2つ以上なら「人が見たほうがよい」、1つなら「要チェック」。AIではなく、決まった数え方です。</p><ul class="note"><li>答えた質問が6個未満</li><li>短い答え（めやすの下限の6割未満。自己PRは8割未満）が半分以上</li><li>長すぎる答え（めやすの上限の1.5倍超。自己PRは1.2倍超）が3割以上</li><li>とばした質問が2つ以上</li><li>本人のふり返りで「もう少し」が半分以上（5つ以上つけたとき）</li><li>最後の練習から7日以上</li></ul><p class="note">この理由をもとに、人による面接指導（面接診断）が必要な生徒を見つけられます。</p></details>`;
+  $("tView").innerHTML = h;
+  renderServerBox();
+  for (const a of $("tView").querySelectorAll("a[data-code]")) a.onclick = () => renderStudent(a.dataset.code);
+}
+let CUR_CODE = null;
+$("btnBackT").onclick = () => { renderTeacher(); show("scrTeacher"); };
+$("btnPrint").onclick = () => window.print();
+// 印刷のとき、入力欄（先生のまとめ・ひとこと）の中身を、切れない文字の箱に写す
+function syncPrint(){
+  for (const ta of document.querySelectorAll("#sView textarea")) {
+    let d = ta.nextElementSibling;
+    if (!d || !d.classList.contains("ponly")) { d = document.createElement("div"); d.className = "ponly"; ta.after(d); }
+    d.textContent = ta.value || "（なし）";
+  }
+}
+window.addEventListener("beforeprint", syncPrint);
+function renderStudent(code){
+  CUR_CODE = code;
+  const ss = allSessions().filter(s => s.code === code);
+  const r = studentStats(code, ss);
+  let h = `<p class="note">コメントシート（先生の手元用）</p><h1>記号 ${esc(code)} の記録${r.sample ? '<span class="sample">見本</span>' : ""}</h1>
+    <p>受ける入試：${esc(EXAM[r.exam] || "")}　練習 ${r.ss.length}回（${r.days}日）・答えた質問 ${r.ans.length}・とばした ${r.skips.length}</p>
+    <p>状態：<span class="st ${r.st}">${ST_TX[r.st]}</span></p>${r.why.map(w => `<div class="why">・${esc(w)}</div>`).join("")}
+    <h2>先生のまとめ（面接診断・授業での声かけに）</h2>
+    <textarea id="tMemo" style="min-height:80px" placeholder="例：志望理由が、ほかの高校にも言える内容になっている。説明会で見たことを入れる練習を。">${esc(TEA["stu|" + code] || "")}</textarea>`;
+  h += openBoxHtml(code, r);
+  const ordered = r.ss.slice().sort((a, b) => b.start.localeCompare(a.start));
+  h += `<h2>答えと先生のコメント（新しい順）</h2><p class="note noprint">5つの観点に ○ △ × をつけ、ひとことを書くと、この端末に残ります。</p>`;
+  for (const s of ordered) {
+    h += `<h3>${fmtDate(s.start)}　${MODE_TX[s.mode] || "1問の練習"}</h3>`;
+    s.items.forEach((it, ii) => {
+      const key = s.id + "|" + ii, t = TEA[key] || {};
+      const segs = KANTEN.map(k => {
+        const na = (k.k === "k3" && QMAP[it.qid].k3 === false) || it.src === "skip";
+        if (na) return "";
+        const self = it.self && it.self[k.k] ? `（本人：${it.self[k.k] === "ok" ? "できた" : "もう少し"}）` : "";
+        return `<tr><td><b>${esc(k.t)}</b> <span class="note">${self}</span></td><td><span class="seg t" data-key="${esc(key)}" data-k="${k.k}">${["o:○","s:△","x:×"].map(p => { const [v, l] = p.split(":"); return `<button type="button" data-v="${v}" class="${v}${t[k.k] === v ? " on" : ""}">${l}</button>`; }).join("")}</span></td></tr>`;
+      }).join("");
+      h += itemHtml(it, -1, ii, { furi:"read", hints:true, self:false, kata:false }).replace(/<\/div>\s*$/, "") +
+        `<table class="kanten">${segs}</table><textarea class="tCom" data-key="${esc(key)}" style="min-height:56px" placeholder="先生のひとこと">${esc(t.c || "")}</textarea></div>`;
+    });
+  }
+  $("sView").innerHTML = h;
+  $("tMemo").oninput = () => { TEA["stu|" + code] = $("tMemo").value; save(LS_T, TEA); };
+  for (const seg of $("sView").querySelectorAll(".seg.t")) for (const b of seg.querySelectorAll("button")) b.onclick = () => {
+    const key = seg.dataset.key, o = TEA[key] = TEA[key] || {};
+    o[seg.dataset.k] = o[seg.dataset.k] === b.dataset.v ? null : b.dataset.v;
+    save(LS_T, TEA);
+    for (const x of seg.querySelectorAll("button")) x.classList.toggle("on", o[seg.dataset.k] === x.dataset.v);
+  };
+  bindOpenBox(code);
+  for (const ta of $("sView").querySelectorAll(".tCom")) ta.oninput = () => { const o = TEA[ta.dataset.key] = TEA[ta.dataset.key] || {}; o.c = ta.value; save(LS_T, TEA); };
+  show("scrStudent");
+}
+
+// ===== 見本の記録（架空の3人。社長・先生に画面を見せる用） =====
+function sampleSessions(){
+  const day = (n, h) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, 0, 0, 0); return d.toISOString(); };
+  const mk = (code, exam, n, h, mode, items) => ({ id:`sample-${code}-${n}-${h}`, code, exam, mode, start:day(n, h), end:day(n, h), sample:true,
+    items:items.map(([qid, fu, text, sec, self, furi, deepQ]) => {
+      const q = QMAP[qid], sf = Object.assign({}, self || {});
+      if (q.k3 === false) delete sf.k3;   // 「志望校とのつながり」を見ない質問には付けない
+      // 話した時間は、字数から決める（1秒に約4.8字＝アプリの「1秒に約5字」と合わせる）
+      const row = { qid, fu, q: deepQ || (fu ? q.fu[0] : q.q), cat: deepQ ? "段2・AIの深掘り（" + q.cat + "）" : fu ? "もう一問（" + q.cat + "）" : q.cat, text, src: text ? "voice" : "skip", edited:false, sec: text ? Math.max(2, Math.round(text.length / 4.8)) : null, chars:text.length, self:sf, furi:furi || { want:"", missed:"" }, at:day(n, h) };
+      if (deepQ) Object.assign(row, { deep:true, ai:"openai", base:"" });
+      return row;
+    }) });
+  const OK = { k1:"ok", k2:"ok", k3:"ok", k4:"ok", k5:"ok" };
+  const A = [
+    mk("見本A", "public", 12, 19, "toshi", [
+      ["shibou", false, "私が◯◯高校を志望した理由は、理数科で実験の授業が多いからです。夏の学校説明会で、先輩が自分で立てた仮説を実験で確かめた発表を聞いて、私もこういう学び方をしたいと思いました。入学したら、実験のレポートで自分の考えを書く力をつけたいです。", 38, OK, { want:"自分で調べて確かめる学び方がしたい、ということ", missed:"説明会で先輩に質問したら、失敗した実験の話もしてくれたこと" }],
+      ["shibou", true, "◯◯高校は理数科があり、実験の時間がほかの高校より多いからです。自分で調べて確かめる学び方を、3年間続けたいと思いました。", 18, { k1:"ok", k2:"more" }],
+      ["bukatsu", false, "私はバスケットボール部で、3年生のときは副部長をしていました。練習の雰囲気がゆるんでいたとき、部員と目標を話し合う時間をつくりました。", 29, { k1:"ok", k2:"ok", k4:"more" }],
+      ["bukatsu", true, "目標をみんなで話し合うことの大切さを学びました。高校の部活動でも、練習の前に目標を確かめ合いたいです。", 12, {}],
+      ["koukou", false, "勉強と部活動の両立に取り組みたいです。中学校では、部活動のある日も30分は勉強すると決めて続けてきました。高校では、それを1時間にして、理数科の課題研究にも力を入れたいです。", 21, { k1:"ok", k4:"more" }],
+      ["chousho", false, "私の長所は、最後まであきらめないところです。合唱コンクールで難しいパートを毎日練習して、本番では自信を持って歌えました。高校でもあきらめずに取り組みたいです。", 31, OK],
+      ["news", false, "大雨の被害のニュースが気になりました。自分の住む地域でも起こるかもしれないと思い、家族と避難場所や持ち出す物を確かめました。中学生にもできる備えを、これからも考えていきたいです。", 24, { k1:"ok", k2:"ok" }],
+      ["saigo", false, "◯◯高校に入学したい気持ちは、だれにも負けません。本日はありがとうございました。", 11, {}]
+    ]),
+    mk("見本A", "public", 1, 19, "deep", [["shibou", true, "説明会のあとで先輩に質問したとき、実験がうまくいかなかった話をしてくれました。失敗しても、原因を自分たちで考えて、もう一度確かめたそうです。私も、失敗から考える学び方をしたいと思いました。", 30, { k1:"ok", k2:"ok" }, { want:"失敗から学ぶ学び方がしたい", missed:"" }, "先ほど言い足りなかった、先輩の失敗した実験の話について、もう少しくわしく教えてください。"]]),
+    mk("見本A", "public", 7, 20, "one", [["koukou", false, "私は、勉強と部活動の両立に取り組みたいです。中学校では部活動に夢中になり、勉強が後回しになったことがありました。高校では予習と復習の時間を決めて、部活動も最後まで続けたいです。理数科の課題研究にも挑戦したいです。", 36, OK]]),
+    mk("見本A", "public", 3, 19, "toshi", [
+      ["inshou", false, "生徒の皆さんが自分からあいさつしてくれる、明るい学校だという印象を持ちました。見学のとき、先輩が実験室を案内してくれたことが心に残っています。私も後輩に自分から声をかけられる生徒になりたいです。", 33, OK],
+      ["inshou", true, "先輩が、失敗した実験の話も楽しそうにしてくれたことです。", 14, {}],
+      ["ganbatta", false, "いちばん力を入れたことは、英単語を毎日10個覚えることです。3年間続けて、英検3級に合格しました。続けることの大切さを学び、高校でも生かしたいです。", 30, OK],
+      ["ganbatta", true, "部活動で疲れた日も続けたことです。寝る前の10分と決めたことで、続けられました。", 16, {}],
+      ["shourai", false, "将来は、薬の研究をする仕事につきたいと考えています。祖母が病気のとき、薬で元気になったのがきっかけです。高校では化学をしっかり学びたいです。", 28, OK],
+      ["tansho", false, "私の短所は、心配しすぎて、なかなか行動に移せないところです。授業で手を挙げるのにも時間がかかっていました。そこで、1日1回は自分から発言すると決めて続けています。", 22, { k2:"ok", k4:"more" }],
+      ["hon", false, "『◯◯』という本が印象に残っています。主人公が、失敗をくり返しても夢をあきらめずに進む話です。部活動で悩んでいたときに読んで、続けることの大切さを感じ、勇気をもらいました。", 20, { k4:"more" }],
+      ["saigo", false, "入学したら、勉強にも部活動にも全力で取り組みます。本日はありがとうございました。", 12, {}]
+    ])
+  ];
+  const B = [
+    mk("見本B", "public", 10, 21, "toshi", [
+      ["shibou", false, "家から近いからです。あと、友だちも行くからです。", 6, { k1:"ok", k2:"more", k3:"more", k4:"more" }, { want:"部活動を続けたい", missed:"サッカー部が強いこと" }],
+      ["shibou", true, "えっと、部活とかがあるからです。", 4, { k2:"more", k3:"more" }],
+      ["yakuwari", false, "", null],
+      ["koukou", false, "部活をがんばりたいです。", 4, { k2:"more", k4:"more" }],
+      ["kyouka", false, "得意なのは体育で、苦手なのは英語です。", 7, { k2:"more", k4:"more" }],
+      ["news", false, "", null],
+      ["saigo", false, "がんばります。", 2, {}]
+    ]),
+    mk("見本B", "public", 9, 21, "one", [["shibou", false, "家から近くて、部活動がさかんだからです。サッカーを続けたいです。", 9, { k2:"more", k3:"more" }]])
+  ];
+  const C = [
+    mk("見本C", "private", 6, 18, "toshi", [
+      ["houshin", false, "◯◯高校は「自主自律」を大切にしていると、パンフレットで読みました。そのことについてお話しします。私は中学校で生徒会の書記をしていて、2年生の秋から1年間、行事の準備や話し合いの記録をしてきました。生徒会では、行事の準備を先生に言われる前に自分たちで進めることが多く、最初はうまくいかなかったのですが、話し合いの進め方を工夫して、最後には全員が意見を言えるようになって、文化祭も成功して、そのときに自分たちで考えて動くことの大切さを感じたので、この考え方にとても共感していますし、入学したら生徒会にも入りたいですし、部活動もやりたいですし、勉強もがんばりたいと思っていますし、ほかにも、地域のボランティアや資格の勉強など、いろいろなことに自分から挑戦して、自主自律の考え方を身につけていきたいと考えています。", 104, { k1:"ok", k2:"ok", k4:"more" }],
+      ["houshin", true, "とても大切だと思います。自分で考えて動くと、失敗しても次にどうすればいいかが分かるからです。", 16, {}],
+      ["yakuwari", false, "生徒会の書記として、文化祭の準備をしました。最初は話し合いがまとまらなかったのですが、意見を付せんに書いてもらう方法にしたら、いろいろな人が意見を言えるようになり、準備が進むようになって、当日はたくさんの人が来てくれて、とてもうれしかったですし、来年の生徒会にも引きつぎができました。引きつぎのときには、話し合いの進め方を1枚の紙にまとめて、新しい役員の人たちに説明しましたし、困ったときに相談できるように、私も何回か話し合いに参加しました。この経験から、人に任せるときにも、やり方を分かりやすく伝えることが大切だと学びましたし、高校でも生徒会に入って、行事を支える仕事をしたいと考えていますし、そのために、今から話し合いの進め方の本を読んだりして、準備をしています。", 96, { k1:"ok", k2:"ok", k4:"more" }],
+      ["yakuwari", true, "話し合いがまとまらなかったことです。付せんを使う方法で乗りこえました。", 14, {}],
+      ["shourai", false, "まだはっきり決まっていませんが、人の役に立つ仕事につきたいと考えています。生徒会で行事を支えたときに、見えない所で人を支える仕事のやりがいを感じました。高校でいろいろなことを学んで、自分に合った仕事を見つけたいです。", 41, OK],
+      ["tomodachi", false, "友だちからは、まじめで、頼まれたことは最後までやる人だと言われます。生徒会の仕事でも、締め切りを守ることを大切にしてきましたし、部活動の道具の係も3年間続けて、後輩にも引きつぎをしましたし、自分でもその点は長所だと思っています。ただ、頼まれたことを全部引き受けてしまって、忙しくなりすぎたこともありました。そのときは、家族に相談して、できることとできないことを分けて考えるようにしました。今では、自分にできるかどうかを考えてから引き受けるようにしていて、そのほうが最後まで責任を持てると感じていますし、高校でも、まわりから信頼される人になりたいと思っていますし、そのために、頼まれたことはメモに書いて、忘れないようにする工夫も続けたいと思っています。", 95, { k4:"more" }],
+      ["chiiki", false, "はい、地域の夏祭りの手伝いに参加しました。", 8, { k2:"more", k4:"more" }],
+      ["saigo", false, "◯◯高校の自主自律の考え方のもとで、3年間成長したいです。本日はありがとうございました。", 13, {}]
+    ]),
+    mk("見本C", "private", 2, 18, "one", [["jikopr", false, "私の強みは、みんなが意見を言える場をつくれることです。生徒会の書記として文化祭の準備をしたとき、意見を付せんに書いてもらう方法にしたことで、ふだん発言しない人も意見を出してくれるようになり、準備が早く進みました。またクラスでも、班の話し合いで同じように付せんを使ってみたら、話し合いが短い時間でまとまるようになって、先生にもほめられました。高校でもこの強みを生かして、生徒会やクラスの話し合いで、みんなの意見を集められる人になりたいです。よろしくお願いします。", 112, { k1:"ok", k2:"ok", k3:"ok", k4:"more", k5:"ok" }]])
+  ];
+  return A.concat(B, C);
+}
+
+// ===== 起動 =====
+const qs = new URLSearchParams(location.search);
+if (qs.get("teacher") === "1") openTeacher();
+else show("scrStart");
+</script>
+</body>
+</html>
