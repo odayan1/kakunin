@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>【確認用】無料学習相談・お問い合わせ｜山梨市駅前の塾 KATEぷら</title>
-<meta name="description" content="KATEぷらへのご質問・無料学習相談のお申し込みはこちら。山梨市駅前、KATEKYO学院 山梨市駅前校にて実施。">
-<meta property="og:title" content="無料学習相談・お問い合わせ｜山梨市駅前の塾 KATEぷら">
-<meta property="og:description" content="KATEぷらへのご質問・無料学習相談のお申し込みはこちら。山梨市駅前、KATEKYO学院 山梨市駅前校にて実施。">
+<title>【確認用】無料体験・お問い合わせ｜山梨市駅前の塾 KATEぷら</title>
+<meta name="description" content="KATEぷらへのご質問・無料体験・面談のお申し込みはこちら。山梨市駅前、KATEKYO学院 山梨市駅前校にて実施。">
+<meta property="og:title" content="無料体験・お問い合わせ｜山梨市駅前の塾 KATEぷら">
+<meta property="og:description" content="KATEぷらへのご質問・無料体験・面談のお申し込みはこちら。山梨市駅前、KATEKYO学院 山梨市駅前校にて実施。">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kate-pl.com/assets/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -105,6 +105,10 @@ main{padding:60px 0}
 .cf__choices input{accent-color:var(--mid)}
 .cf__note{color:var(--ink-soft);font-size:.8rem}
 .cf__hp{position:absolute;left:-9999px}
+.cf__sub{margin:16px 0 8px;font-size:.8rem;color:var(--ink-soft)}
+.cf__choices--sub label{font-size:.84rem;padding:6px 14px}
+.cf textarea.cf__dates{min-height:150px}
+.cf__mendan .cf__note{margin-top:6px}
 .cf__btn{justify-self:center;background:var(--sun);color:var(--ink);font:inherit;font-weight:900;font-size:1rem;border:none;border-radius:999px;padding:14px 48px;cursor:pointer;box-shadow:0 4px 0 var(--sun-deep)}
 .cf__btn:disabled{opacity:.6;cursor:wait}
 .cf__msg{display:none;text-align:center;padding:30px 10px}
@@ -135,14 +139,14 @@ h1,h2,h3,.faq-q,.arrow-row{word-break:auto-phrase;line-break:strict}
     <a href="faq.html">よくある質問</a>
     <a href="access.html">アクセス</a>
   </div>
-  <a href="contact.html" class="nav__cta">無料学習相談</a>
+  <a href="contact.html" class="nav__cta">無料体験</a>
 </nav>
 
 <header class="pg-hero">
   <div class="wrap">
     <span class="sec-kicker">Contact</span>
-    <h1 class="zen"><span class="nw">無料学習相談・</span><span class="nw">お問い合わせ</span></h1>
-    <p>ご質問、無料学習相談のお申し込みはこちらのフォームからどうぞ。小学生の「1か月無料体験」のお申し込みも、こちらで承ります。2027年3月31日（水）までにお申し込みいただいた方は、最初の1か月（毎週火曜日 17:30〜18:30 の授業4回分）が無料です。教材費はかかりません。入会金は、お問い合わせいただいたときにご案内します。</p>
+    <h1 class="zen"><span class="nw">無料体験・</span><span class="nw">お問い合わせ</span></h1>
+    <p>無料体験のお申し込み・ご質問は、こちらのフォームからどうぞ。体験の日は、はじめの5分ほどお子さまの様子をうかがってから授業に入ります（授業の5分前にお越しください）。小学生は「1か月無料体験」です。2027年3月31日（水）までにお申し込みいただいた方は、最初の1か月（毎週火曜日 17:30〜18:30 の授業4回分）が無料です。教材費はかかりません。入会金は、お問い合わせいただいたときにご案内します。</p>
   </div>
 </header>
 
@@ -158,12 +162,21 @@ h1,h2,h3,.faq-q,.arrow-row{word-break:auto-phrase;line-break:strict}
         <fieldset class="cf__row">
           <legend>お問い合わせの種類<span class="cf__req">必須</span></legend>
           <div class="cf__choices">
-            <label><input type="radio" name="お問い合わせの種類" value="無料学習相談の申し込み" required checked>無料学習相談の申し込み</label>
+            <label><input type="radio" name="お問い合わせの種類" value="無料体験の申し込み（中学生・高校生）" id="cf-type-trial" required checked>無料体験の申し込み（中学生・高校生）</label>
             <label><input type="radio" name="お問い合わせの種類" value="1か月無料体験の申し込み（小学生）" id="cf-type-1month">1か月無料体験の申し込み（小学生）</label>
-            <label><input type="radio" name="お問い合わせの種類" value="無料体験について（中学生・高校生）">無料体験について（中学生・高校生）</label>
             <label><input type="radio" name="お問い合わせの種類" value="その他のご質問">その他のご質問</label>
           </div>
+          <p class="cf__sub">先にじっくり相談したい方は、面談（30分ほど）だけのお申し込みもできます：</p>
+          <div class="cf__choices cf__choices--sub">
+            <label><input type="radio" name="お問い合わせの種類" value="面談だけの申し込み（教室）" id="cf-type-mendan" data-mendan="1">面談だけ（教室）</label>
+            <label><input type="radio" name="お問い合わせの種類" value="面談だけの申し込み（オンライン）" id="cf-type-online" data-mendan="1">面談だけ（オンライン）</label>
+          </div>
         </fieldset>
+        <div class="cf__row cf__mendan" id="cfMendan" hidden>
+          <label for="cf-dates">面談の候補日（3つほど）<span class="cf__req">必須</span></label>
+          <textarea id="cf-dates" name="面談の候補日" class="cf__dates" disabled placeholder="例）placeholder="例）&#10;12月22日（火）18:30〜&#10;12月26日（土）18:00〜&#10;12月27日（日）19:00〜"#10;◯月◯日（火）18:30〜placeholder="例）&#10;12月22日（火）18:30〜&#10;12月26日（土）18:00〜&#10;12月27日（日）19:00〜"#10;◯月◯日（土）18:00〜placeholder="例）&#10;12月22日（火）18:30〜&#10;12月26日（土）18:00〜&#10;12月27日（日）19:00〜"#10;◯月◯日（日）19:00〜"></textarea>
+          <p class="cf__note">面談は30分ほどです。平日・土日とも18時以降で、ご都合のよい日を3つほどお知らせください。この中から日時を決めて、ご連絡します。<span id="cfOnlineNote" hidden>オンラインの場合は、下のメールアドレスに、つなぎ方のご案内をお送りします。</span></p>
+        </div>
         <div class="cf__row">
           <label for="cf-parent">保護者の方のお名前<span class="cf__req">必須</span></label>
           <input type="text" id="cf-parent" name="保護者のお名前" autocomplete="name" required>
@@ -192,7 +205,7 @@ h1,h2,h3,.faq-q,.arrow-row{word-break:auto-phrase;line-break:strict}
         </div>
         <div class="cf__row">
           <label for="cf-msg">ご質問・ご相談の内容<span class="cf__opt">任意</span></label>
-          <textarea id="cf-msg" name="ご質問・ご相談の内容" placeholder="例）中学2年生です。数学が苦手なので相談したいです。平日の夕方が都合がよいです。"></textarea>
+          <textarea id="cf-msg" name="ご質問・ご相談の内容" placeholder="例）中学2年生です。数学が苦手なので、体験で見てもらいたいです。"></textarea>
         </div>
         <input type="text" name="_honey" class="cf__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="cf__note">ご記入いただいた内容は、このお問い合わせへのご連絡にのみ使用します。</p>
@@ -222,7 +235,24 @@ document.addEventListener("submit", function(e){ e.preventDefault(); e.stopImmed
 (function(){
   var ENDPOINT = null; /* 確認用：送信先を外してある */
   var form = document.getElementById("contactForm"), btn = document.getElementById("cfBtn"), err = document.getElementById("cfErr");
-  if (/[?&]type=1month\b/.test(location.search)) { var t1 = document.getElementById("cf-type-1month"); if (t1) t1.checked = true; }
+  var q = (location.search.match(/[?&]type=([a-z0-9]+)/) || [])[1];
+  var pick = {"1month": "cf-type-1month", "mendan": "cf-type-mendan", "online": "cf-type-online"}[q];
+  if (pick) { var t1 = document.getElementById(pick); if (t1) t1.checked = true; }
+  var mendanBox = document.getElementById("cfMendan"), dates = document.getElementById("cf-dates"), onlineNote = document.getElementById("cfOnlineNote");
+  function syncMendan(){
+    var sel = form.querySelector('input[name="お問い合わせの種類"]:checked');
+    var on = !!(sel && sel.getAttribute("data-mendan"));
+    mendanBox.hidden = !on; dates.disabled = !on; dates.required = on;
+    onlineNote.hidden = !(sel && sel.id === "cf-type-online");
+  }
+  form.querySelectorAll('input[name="お問い合わせの種類"]').forEach(function(r){ r.addEventListener("change", syncMendan); });
+  syncMendan();
+  /* 学年と体験の種類を合わせる（小学生なら1か月無料体験、中高生なら無料体験） */
+  document.getElementById("cf-grade").addEventListener("change", function(){
+    var g = this.value, trial = document.getElementById("cf-type-trial"), month = document.getElementById("cf-type-1month");
+    if (/^小学/.test(g) && trial.checked) { month.checked = true; syncMendan(); }
+    else if (/^(中学|高校)/.test(g) && month.checked) { trial.checked = true; syncMendan(); }
+  });
   function fail(msg){ err.textContent = msg; err.style.display = "block"; btn.disabled = false; btn.textContent = "送信する"; }
   form.addEventListener("submit", function(e){
     e.preventDefault();
