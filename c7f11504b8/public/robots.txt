@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /eiken2/mensetsu/app/
+Sitemap: https://qup.odayanblog.com/sitemap.xml

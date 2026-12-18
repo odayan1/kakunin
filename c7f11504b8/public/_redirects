@@ -1,0 +1,3 @@
+# Cloudflare Pages の転送（https://developers.cloudflare.com/pages/configuration/redirects/）
+# 合言葉つきのアプリ：/ なしで開かれたら / ありへ（入口は / ありの下だけで動くため）
+/a/xpezkhvcdjmk /a/xpezkhvcdjmk/ 308
