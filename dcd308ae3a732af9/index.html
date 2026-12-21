@@ -59,7 +59,8 @@ textarea{min-height:130px;resize:vertical}
 .interviewer .cat{display:block;font-size:12px;font-weight:400;color:var(--sub)}
 .prog{font-size:13px;color:var(--sub);margin:4px 0}
 .stage{display:flex;gap:12px;align-items:center;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 2px}
-.stage .face{flex:none;width:112px;height:112px;border-radius:10px;object-fit:cover;border:3px solid #b7cde8;background:#e9eef5;transition:border-color .2s}
+.stage .face{flex:none;position:relative;width:112px;height:112px;border-radius:10px;border:3px solid #b7cde8;background:#e9eef5;transition:border-color .2s;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1}
+.stage .face .fbadge{position:absolute;right:-6px;bottom:-6px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #b7cde8;display:flex;align-items:center;justify-content:center;font-size:26px}
 .stage.you .face{border-color:var(--ok)}.stage.think .face{border-color:#c9b458}
 .turnbox{flex:1;min-width:0}
 .turn{border-radius:8px;padding:8px 10px;background:var(--blue2);color:var(--blue)}
@@ -67,10 +68,9 @@ textarea{min-height:130px;resize:vertical}
 .stage.you .turn{background:#e3f4e4;color:var(--ok)}.stage.think .turn{background:#fbf5dc;color:#8a6d00}
 .tleft{margin-top:6px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.tleft b{font-size:24px;color:var(--ink);margin:0 2px}.tleft small{display:block;font-size:12px}
 .tleft.low b{color:var(--bad)}
-.ainote{font-size:11px;color:var(--sub);margin:0 0 8px;text-align:right}
 .btn.go{background:var(--ok);border-color:var(--ok)}
 #btnStop{position:sticky;bottom:8px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-@media(max-width:380px){.stage .face{width:92px;height:92px}.turn b{font-size:17px}}
+@media(max-width:380px){.stage .face{width:92px;height:92px;font-size:52px}.stage .face .fbadge{width:38px;height:38px;font-size:22px}.turn b{font-size:17px}}
 .timer{font-size:28px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
 .timer.over{color:var(--warn)}
 .live{min-height:44px;background:#fff;border:1px dashed var(--blue);border-radius:6px;padding:8px;font-size:15px;overflow-wrap:anywhere}
@@ -217,7 +217,7 @@ ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
 <!-- 入口 -->
 <section id="scrStart">
   <h1>高校入試の面接を、声で練習しよう</h1>
-  <p>面接官（まつり先生）が声で質問します。話し終わると<b>「あなたの番」</b>になるので、そのまま声で答えます（答える時間のタイマーつき。0 になると自動で次へ）。答えると、面接官が<b>深掘りの質問</b>をもう1つします。答えたら、自分の言葉でふり返りを書き、<b>AIのレポート</b>（くわしい講評・PDF で保存できる）を読みます。</p>
+  <p>面接官が声で質問します。話し終わると<b>「あなたの番」</b>になるので、そのまま声で答えます（答える時間のタイマーつき。0 になると自動で次へ）。答えると、面接官が<b>深掘りの質問</b>をもう1つします。答えたら、自分の言葉でふり返りを書き、<b>AIのレポート</b>（くわしい講評・PDF で保存できる）を読みます。</p>
   <div class="box">
     <h3>あなたのID</h3>
     <p class="note">先生からもらったID（記号）を入れてください。<b>名前は入れません。</b></p>
@@ -273,10 +273,9 @@ ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
 <!-- 質問に答える -->
 <section id="scrQ" class="hidden">
   <div class="prog" id="qProg"></div>
-  <div class="stage" id="qStage"><img class="face" id="qFace" src="matsuri/listen.jpg" alt="面接官（まつり先生）" width="300" height="300">
+  <div class="stage" id="qStage"><div class="face" id="qFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="qBadge">👂</span></div>
     <div class="turnbox"><div class="turn" id="qTurn"><b id="qTurnHead">いまは聞く番</b><span id="qTurnSub">面接官が話しています</span></div>
     <div class="tleft hidden" id="qLeft">残り <b id="qLeftNum">0:00</b><small id="qLeftSub"></small></div></div></div>
-  <p class="ainote">面接官：まつり先生（AIで作ったキャラクター）</p>
   <div class="interviewer" id="qBox"><div class="who" id="qWho">面接官</div><div class="say"><span class="cat" id="qCat"></span><span id="qText"></span><span id="qHidden" class="note hidden">（本番と同じように、耳で聞いて答えます）</span><span id="qTag"></span></div></div>
   <div class="speaking" id="speaking"></div>
   <div class="row" style="margin-top:6px">
@@ -313,10 +312,9 @@ ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
 <!-- 本番のはじめ（あいさつ・名前を言う。ここは録音も記録もしない） -->
 <section id="scrIntro" class="hidden">
   <div class="prog">本番モード　入室・あいさつ</div>
-  <div class="stage" id="introStage"><img class="face" id="introFace" src="matsuri/listen.jpg" alt="面接官（まつり先生）" width="300" height="300">
+  <div class="stage" id="introStage"><div class="face" id="introFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="introBadge">👂</span></div>
     <div class="turnbox"><div class="turn" id="introTurn"><b id="introTurnHead">いまは聞く番</b><span id="introTurnSub">面接官が話しています</span></div>
     <div class="tleft hidden" id="introLeft">残り <b id="introLeftNum">0:00</b><small id="introLeftSub"></small></div></div></div>
-  <p class="ainote">面接官：まつり先生（AIで作ったキャラクター）</p>
   <div class="interviewer"><div class="who">面接官</div><div class="say" id="introText"></div></div>
   <div class="speaking" id="introSpeaking"></div>
   <div class="row" style="margin-top:6px"><button class="sbtn" id="btnIntroSay" type="button">🔊 もう一度聞く</button></div>
@@ -328,10 +326,9 @@ ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
 <!-- 深掘りの質問を選んでいる -->
 <section id="scrWait" class="hidden">
   <div class="prog" id="waitProg"></div>
-  <div class="stage" id="waitStage"><img class="face" id="waitFace" src="matsuri/listen.jpg" alt="面接官（まつり先生）" width="300" height="300">
+  <div class="stage" id="waitStage"><div class="face" id="waitFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="waitBadge">👂</span></div>
     <div class="turnbox"><div class="turn" id="waitTurn"><b id="waitTurnHead">いまは聞く番</b><span id="waitTurnSub">面接官が話しています</span></div>
     <div class="tleft hidden" id="waitLeft">残り <b id="waitLeftNum">0:00</b><small id="waitLeftSub"></small></div></div></div>
-  <p class="ainote">面接官：まつり先生（AIで作ったキャラクター）</p>
   <div class="interviewer" id="waitBox"><div class="who">面接官</div><div class="say"><span class="dots" id="waitText">あなたの答えを聞いて、次の質問を考えています</span></div></div>
   <p class="note" id="waitNote"></p>
 </section>
@@ -618,8 +615,10 @@ function stopSpeak(){ speakTok++; try { if (AU) { AU.onended = AU.onerror = null
 // iPhone：端末の声は、タップの中で一度起こしておく（深掘りの質問はタップの外で読むため）
 function unlockTTS(){ try { if (TTS) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e) {} }
 
-// ===== 面接官（まつり先生）と「聞く番／あなたの番」（2026-12-21 まっさん「英検の二次試験のアプリのように」「まつり先生を使って」）=====
+// ===== 面接官（絵文字）と「聞く番／あなたの番」（2026-12-21 まっさん「英検の二次試験のアプリのように」→ 同日「絵文字にして・男性の声のままで」）=====
 const POSE = { talk:"talk", you:"listen", think:"think", hi:"hi", bye:"bye", listen:"listen" };
+const BADGE = { talk:"🗣️", listen:"👂", think:"🤔", hi:"🙇", bye:"👋" };
+function setFace(pre, pose){ const f = $(pre + "Face"); if (!f) return; f.dataset.pose = pose; $(pre + "Badge").textContent = BADGE[pose] || BADGE.listen; }
 const STAGE_TX = {
   talk:  ["いまは聞く番", "面接官が話しています。よく聞きましょう"],
   you:   ["あなたの番", "話していいよ！　答え終わったら「答え終わった ▶」"],
@@ -633,7 +632,7 @@ const STAGE_TX = {
 function setStage(pre, st, sub){
   const box = $(pre + "Stage"); if (!box) return;
   box.className = "stage " + (st === "intro" ? "you" : st === "ready" || st === "stop" ? "think" : st);
-  $(pre + "Face").src = "matsuri/" + (POSE[st] || (st === "intro" ? "listen" : "listen")) + ".jpg";
+  setFace(pre, POSE[st] || "listen");
   const t = STAGE_TX[st] || STAGE_TX.talk;
   $(pre + "TurnHead").textContent = t[0]; $(pre + "TurnSub").textContent = sub || t[1];
   if (st !== "you" && st !== "intro") $(pre + "Left").classList.add("hidden");
@@ -745,7 +744,7 @@ function showQ(){
   const e = engine();
   $("voiceErr").textContent = e === "none" ? SR_MSG.none : srNotice;
   show("scrQ");
-  if (shigan) { setStage("q", "you", "本文だけを、ゆっくり声に出して読みましょう"); $("qStage").querySelector(".face").src = "matsuri/listen.jpg"; return; }
+  if (shigan) { setStage("q", "you", "本文だけを、ゆっくり声に出して読みましょう"); setFace("q", "listen"); return; }
   setStage("q", "talk");
   const pre = RUN.pre || []; RUN.pre = [];
   const tok = ++turnTok;
