@@ -2,7 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow">
 <title>KATEKYO 面接練習（中3・高校入試）試作</title>
 <script>
@@ -14,437 +15,620 @@
     if (sw && sw < 760 && innerWidth > sw * 1.3) z = innerWidth / sw;
     d.style.zoom = z === 1 ? "" : z.toFixed(3); d.style.setProperty("--z", z.toFixed(3));
     window.APPZ = z;
+    // せまい画面の組み方は、倍率を引いた実際の幅で決める（PC版サイトのスマホにも効くように）
+    var w = innerWidth / z, c = d.classList;
+    c.toggle("nar", w <= 480); c.toggle("tiny", w <= 345);
   }
   fit(); addEventListener("resize", fit);
 })();
 </script>
 <style>
-:root{--blue:#1d5ea8;--blue2:#e8f0fa;--ink:#1f2933;--sub:#52606d;--line:#cbd2d9;--ok:#2f7d32;--warn:#b26a00;--bad:#c0392b;--bg:#ffffff;--panel:#f4f7fb}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
-header .ttl{flex:1;font-weight:700;font-size:15px;line-height:1.3;min-width:0}
-header .ttl small{display:block;font-weight:400;font-size:11px;opacity:.9}
-header button{background:#fff;color:var(--blue);border:0;border-radius:6px;padding:6px 10px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
-body.wide main{max-width:1080px}
-main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
-h1{font-size:20px;margin:6px 0 10px}
-h2{font-size:17px;margin:18px 0 8px;border-left:5px solid var(--blue);padding-left:8px}
-h3{font-size:15px;margin:12px 0 6px}
-p{margin:6px 0}
-.note{color:var(--sub);font-size:13px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
-.box.blue{background:var(--blue2);border-color:#b7cde8}
-.btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:8px;padding:12px 14px;font-size:16px;font-weight:700;margin:8px 0;cursor:pointer;font-family:inherit}
-.btn small{display:block;font-weight:400;color:var(--sub);font-size:13px}
-.btn.main{background:var(--blue);color:#fff}
-.btn.main small{color:#e3ecf7}
-.btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row .btn{flex:1 1 140px;text-align:center}
-.sbtn{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:6px;padding:6px 10px;font-size:14px;cursor:pointer;font-family:inherit}
-label.cb{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
-label.cb input{width:22px;height:22px;flex:none;margin-top:2px}
-input[type=text],textarea,select{width:100%;font-size:16px;font-family:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}
-textarea{min-height:130px;resize:vertical}
-.err{color:var(--bad);font-weight:700;font-size:14px;min-height:1em}
+/* ===== 色はここだけで変える（2026-12-21 まっさん：KATEKYO の赤と白・間の一色は金。青は使わない） ===== */
+:root{
+  --main:#d7000f;      /* 主役の赤 */
+  --main-d:#a8000b;    /* 濃い赤（グラデーション・文字） */
+  --main-l:#fdeeee;    /* 赤の薄い地 */
+  --main-ln:#f3c3c5;   /* 赤の薄い線 */
+  --gold:#c39a3f;      /* 差し色の金 */
+  --gold-d:#75560f;    /* 金の文字 */
+  --gold-l:#fbf5e4;    /* 金の薄い地 */
+  --gold-ln:#e5d3a0;   /* 金の薄い線 */
+  --gold-hi:#ffe39a;   /* 赤い地の上の金 */
+  --go:#15803d;        /* 話す番・できた（英検のアプリと同じ緑） */
+  --go-l:#ecfdf3;--go-ln:#8ed6a8;--go-d:#0b5a2a;
+  --warn:#8a4b00;--warn-l:#fff6e0;--warn-ln:#e3a93b;   /* 注意（赤だけにたよらない。かならず ⚠ と言葉も出す） */
+  --ink:#262626;--sub:#5c5c5c;--line:#e4e1df;--soft:#f5f5f5;--page:#f8f8f8;--card:#fff;
+  --r:18px;--shadow:0 6px 24px rgba(60,20,20,.08);
+  --im:var(--main);--ia:#a87f22;--iml:#fad6d8;--ial:#f3e2b5;--it:#ffdf94;--iw:#fff;   /* アイコンの色 */
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:linear-gradient(180deg,#fbdcdd 0,var(--page) 260px) no-repeat,var(--page);font-size:16px;line-height:1.6;word-break:auto-phrase;line-break:strict;min-height:100vh;overflow-x:hidden}
 .hidden{display:none!important}
-.radio{display:flex;flex-direction:column;gap:4px}
-.radio label{display:flex;gap:8px;align-items:center;cursor:pointer}
-.radio input{width:20px;height:20px}
-/* 質問 */
-.interviewer{display:flex;gap:10px;align-items:flex-start;background:var(--blue2);border:1px solid #b7cde8;border-radius:8px;padding:12px}
-.interviewer .who{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1.1;text-align:center}
-.interviewer .say{font-size:18px;font-weight:700;line-height:1.6;min-width:0;overflow-wrap:anywhere}
-.interviewer .cat{display:block;font-size:12px;font-weight:400;color:var(--sub)}
-.prog{font-size:13px;color:var(--sub);margin:4px 0}
-.stage{display:flex;gap:12px;align-items:center;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 2px}
-.stage .face{flex:none;position:relative;width:112px;height:112px;border-radius:10px;border:3px solid #b7cde8;background:#e9eef5;transition:border-color .2s;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1}
-.stage .face .fbadge{position:absolute;right:-6px;bottom:-6px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #b7cde8;display:flex;align-items:center;justify-content:center;font-size:26px}
-.stage.you .face{border-color:var(--ok)}.stage.think .face{border-color:#c9b458}
-.turnbox{flex:1;min-width:0}
-.turn{border-radius:8px;padding:8px 10px;background:var(--blue2);color:var(--blue)}
-.turn b{display:block;font-size:19px;line-height:1.3}.turn span{display:block;font-size:13px;color:var(--sub);line-height:1.4;margin-top:2px}
-.stage.you .turn{background:#e3f4e4;color:var(--ok)}.stage.think .turn{background:#fbf5dc;color:#8a6d00}
-.tleft{margin-top:6px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.tleft b{font-size:24px;color:var(--ink);margin:0 2px}.tleft small{display:block;font-size:12px}
-.tleft.low b{color:var(--bad)}
-.btn.go{background:var(--ok);border-color:var(--ok)}
-#btnStop{position:sticky;bottom:8px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-@media(max-width:380px){.stage .face{width:92px;height:92px;font-size:52px}.stage .face .fbadge{width:38px;height:38px;font-size:22px}.turn b{font-size:17px}}
-.timer{font-size:28px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
-.timer.over{color:var(--warn)}
-.live{min-height:44px;background:#fff;border:1px dashed var(--blue);border-radius:6px;padding:8px;font-size:15px;overflow-wrap:anywhere}
-.live i{color:var(--sub)}
-.mic{text-align:center;font-weight:700;color:var(--bad)}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:4px;color:var(--sub);font-weight:400;vertical-align:middle}
-/* ふり返り */
-.ans{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.meta{font-size:13px;color:var(--sub)}
-.hint{font-size:14px;margin:4px 0;padding-left:1.2em;text-indent:-1.2em}
-.hint.good{color:var(--ok)}
-.hint.more{color:var(--warn)}
-table.kanten{width:100%;border-collapse:collapse;font-size:14px}
-table.kanten td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
-.seg{display:inline-flex;border:1px solid var(--blue);border-radius:6px;overflow:hidden}
-.seg button{border:0;background:#fff;color:var(--blue);padding:5px 9px;font-size:13px;cursor:pointer;font-family:inherit}
-.seg button+button{border-left:1px solid var(--blue)}
-.seg button.on{background:var(--blue);color:#fff}
-.seg.t button.on.x{background:var(--bad)}
-.seg.t button.on.s{background:var(--warn)}
-ol.kata{margin:4px 0;padding-left:1.4em}
-.rei{background:#fff;border-left:4px solid var(--line);padding:6px 10px;font-size:14px;color:#323f4b}
-details.fold>summary{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-details summary{cursor:pointer;font-weight:700;color:var(--blue);margin:6px 0}
-.item{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}
-.item h3{margin:0 0 6px}
-.qlist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin:5px 0;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgba(60,20,20,.08)}
+/* ロゴは logo.png の1枚だけ。差し替えるときはこのファイルを入れかえる（色・形は変えない） */
+.klogo{height:28px;width:auto;max-width:52vw;flex:none;display:block}
+header h1{font-size:15px;margin:0;font-weight:800;line-height:1.2;color:var(--main-d);min-width:0;flex:1}
+header h1 small{display:block;font-weight:600;font-size:11px;color:var(--sub)}
+header button{margin-left:auto;flex:none;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:5px 10px 5px 7px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+main{max-width:560px;margin:0 auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
+footer{max-width:560px;margin:0 auto;padding:0 16px 24px;font-size:11.5px;color:#6b6b6b;text-align:center}
+.panel{background:var(--card);border-radius:var(--r);padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.i{width:1.3em;height:1.3em;vertical-align:-.3em;display:inline-block;flex:none}
+.bt{width:34px;height:34px;flex:none;display:inline-block;vertical-align:middle}
+.w,.primary .i,.micst.on .i,.mk.on .i,.khd .i{--im:#fff;--ia:var(--gold-hi);--iml:rgba(255,255,255,.22);--ial:rgba(255,255,255,.22)}
+h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px;line-height:1.4}
+h2 .num{width:24px;height:24px;border-radius:50%;background:var(--main);color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+h3{font-size:15px;margin:14px 0 6px}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;color:var(--ink);transition:transform .08s,box-shadow .15s,background .15s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.primary{background:linear-gradient(120deg,var(--main-d),var(--main));color:#fff;border:none;font-weight:800;font-size:17px;padding:14px 18px;box-shadow:0 6px 16px rgba(168,0,11,.3)}
+button.ghost{background:#f2f0ef;border-color:transparent;color:#3d3d3d}
+button.gold{background:var(--gold-l);border:2px solid var(--gold);color:var(--gold-d);font-weight:800;font-size:16px;padding:13px 16px}
+button:disabled{opacity:.45;box-shadow:none;cursor:default}
+button.big{width:100%;display:block}
+.note{font-size:13px;color:var(--sub)}
+.err{color:var(--warn);font-size:14px;font-weight:700;margin:8px 0 0}
+.err:empty{display:none}
+.err:not(:empty){background:var(--warn-l);border:1.5px solid var(--warn-ln);border-radius:12px;padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.row button{flex:1}
+a.lnk{color:var(--main-d);cursor:pointer;text-decoration:underline;font-weight:700}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fafafa;color:var(--ink)}
+input[type=text]:focus,textarea:focus{border-color:var(--main);background:#fff}
+textarea{font-size:16px;min-height:72px;resize:vertical}
+label.lb{display:block;font-size:14px;font-weight:800;color:#3d3d3d;margin:14px 0 4px}
+details{margin-top:8px}
+details summary{cursor:pointer;color:var(--main-d);font-size:14px;font-weight:700;padding:4px 0}
+.sample,.aitag{white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:middle;line-height:1.6}
+.sample{color:#fff;background:#666}
+.aitag{color:var(--gold-d);background:var(--gold-l);border:1px solid var(--gold)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--gold-ln);background:var(--gold-l);border-radius:6px;padding:0 6px;margin-left:4px;color:var(--gold-d);font-weight:700;vertical-align:middle}
+/* 1. 入口 */
+.ehero{display:flex;gap:16px;align-items:center;margin:-18px -18px 14px;padding:18px 18px 18px 16px;background:linear-gradient(120deg,var(--main-d),var(--main));border-radius:var(--r) var(--r) 0 0}
+.ehero .hb{position:relative;flex:1;min-width:0;background:#fff;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.55;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ehero .hb::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#fff}
+.ehero .hb b{color:var(--main-d)}
+.hero h2{justify-content:center;font-size:21px;margin:0 0 4px;text-align:center}
+.hero p.lead{margin:0 0 16px;color:var(--sub);font-size:14px;text-align:center}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}
+.feats div{background:var(--main-l);border-radius:14px;padding:10px 4px;font-size:12px;color:#3d3d3d;line-height:1.35;text-align:center}
+.feats .bt{display:block;margin:0 auto 4px;width:36px;height:36px}.feats b{display:block;font-size:13px;color:var(--main-d)}
+.choices{display:grid;gap:8px}
+.choices label{display:flex;gap:10px;align-items:center;min-height:50px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;cursor:pointer;background:#fff}
+.choices input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--main)}
+.choices label:has(input:checked){border-color:var(--main);background:var(--main-l);color:var(--main-d)}
+.agree{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 4px}
+.agree ul{margin:0;padding-left:1.2em}.agree li{margin:4px 0}
+label.cb{display:flex;gap:10px;align-items:center;background:var(--gold-l);border:1.5px solid var(--gold-ln);border-radius:14px;padding:12px;margin:12px 0 0;font-size:16px;font-weight:700;cursor:pointer}
+label.cb input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--main)}
+label.cb:has(input:checked){background:#fff;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+/* 2. ホーム */
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.stat div{background:var(--main-l);border-radius:12px;padding:9px 6px;text-align:center;font-size:12px;color:#3d3d3d;line-height:1.35}
+.stat b{font-size:26px;font-weight:900;color:var(--main);line-height:1.15;font-variant-numeric:tabular-nums;margin:0 2px}
+.stat b.zero{color:var(--sub)}
+.stat span{display:block}.stat .u{display:inline;font-size:14px;font-weight:800}
+.modes{display:grid;gap:8px}
+.modes button{width:100%;text-align:left;padding:12px 14px;border:2px solid var(--line);display:flex;gap:12px;align-items:center}
+.modes button b{display:block;font-size:16px;line-height:1.4}
+.modes button small{display:block;font-size:12.5px;color:var(--sub);line-height:1.45}
+.modes button .bt{width:38px;height:38px}
+.modes button.on{border-color:var(--main);background:var(--main-l);box-shadow:0 0 0 3px rgba(215,0,15,.12)}
+.modes button>span{min-width:0}
+.tips{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tips li{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:#faf9f8;border-radius:12px;padding:9px 12px}
+.tips .i{width:22px;height:22px;vertical-align:0;margin-top:1px}
+/* 練習モード：質問の一覧 */
+.qlist h2{margin:18px 0 8px;font-size:16px}.qlist h2:first-child{margin-top:0}
+.qlist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);padding:11px 12px;margin:7px 0;font-size:15px;font-weight:600;line-height:1.5}
 .qlist button span:first-child{min-width:0;overflow-wrap:anywhere}
-.qlist .cnt{flex:none;font-size:12px;color:var(--sub)}
-.qlist .cnt.done{color:var(--ok);font-weight:700}
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th,.tbl td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
-.tbl th{background:var(--panel)}
-.tblwrap{overflow-x:auto}
-@media(max-width:600px){
-  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
-  .tbl tr:first-child{display:none}
-  .tbl tr{border:1px solid var(--line);border-radius:6px;margin:0 0 8px;padding:4px 0}
-  .tbl td{border:0;padding:2px 8px;display:flex;gap:8px}
-  .tbl td::before{content:attr(data-h);flex:none;width:7.5em;color:var(--sub);font-size:12px}
-  .tbl td>*{min-width:0}
-  .tbl td[data-h="状態と理由"]{display:block}
-  .tbl td[data-h="状態と理由"]::before{display:block;width:auto}
-}
-.ponly{display:none}
-.st{font-weight:700;white-space:nowrap}
-.st.ok{color:var(--ok)}.st.chk{color:var(--warn)}.st.hum{color:var(--bad)}
-.why{font-size:12px;color:var(--sub);margin:2px 0 0;padding-left:1em}
-a.lnk{color:var(--blue);cursor:pointer;text-decoration:underline}
-.sample{white-space:nowrap;display:inline-block;font-size:11px;color:#fff;background:#7b8794;border-radius:3px;padding:0 4px;margin-left:4px}
-.foot{font-size:12px;color:var(--sub);margin-top:24px;border-top:1px solid var(--line);padding-top:8px}
-/* 段2・ふり返りの欄 */
-.furi{margin:8px 0 4px;padding:8px;border:1px solid #b7cde8;border-radius:6px;background:#fbfdff}
-.furi label{display:block;font-weight:700;font-size:14px;margin:6px 0 2px}
-.furi textarea{min-height:60px}
-.furi .say2{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px 6px;min-height:1.6em}
-.deepbox{margin:8px 0;padding:10px;border:2px dashed #7b61c9;border-radius:8px;background:#f6f3ff}
-.deepbox.lock{border-color:var(--line);background:var(--panel)}
-.btn.ai{border-color:#7b61c9;color:#5b3fb0}
-.btn.ai.main{background:#6a4fc2;color:#fff}
-.interviewer.ai{background:#f1ecff;border-color:#cbbdf2}
-.interviewer.ai .who{background:#6a4fc2}
-.speaking{font-size:13px;color:var(--blue);font-weight:700;min-height:1.2em;margin:4px 0}
-.aitag{display:inline-block;font-size:11px;color:#fff;background:#6a4fc2;border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:middle}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#323f4b;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:92vw}
-@media print{
-  header,.noprint,.foot{display:none!important}
-  textarea{display:none!important}
-  .ponly{display:block;white-space:pre-wrap;border:1px solid #888;border-radius:4px;padding:4px 6px;min-height:1.6em;overflow-wrap:anywhere}
-  .seg.t{border:0}
-  .seg.t button:not(.on){display:none}
-  .seg.t button.on{background:none!important;color:#000!important;border:2px solid #000!important;border-radius:4px;font-weight:700;padding:0 8px}
-  main{padding:0;max-width:none}
-  .item{break-inside:avoid}
-  body{font-size:12px}
-}
-/* v3（2026-12-19 決まった形）で足した見た目 */
-.cnt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:2px 0}
-.cnt .big{font-size:26px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.2}
-.cnt .big.zero{color:var(--bad)}
-.aibox{border:2px solid #7b61c9;border-radius:8px;background:#f8f5ff;padding:10px 12px;margin:10px 0}
-.aibox .aihead{font-weight:700;color:#5b3fb0;margin:0 0 4px}
-ol.ai3{margin:4px 0;padding-left:1.4em}
-ol.ai3 li{margin:6px 0}
-ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
-.care{border:2px solid var(--warn);background:#fff8e6;border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:700}
-.care .note{font-weight:400}
-.deepq{margin:8px 0 2px;font-weight:700;color:#5b3fb0;overflow-wrap:anywhere}
-.box.green{background:#eef8f1;border-color:#9fd3b0}
-.wait{font-size:18px;font-weight:700;text-align:center;margin:30px 0 10px}
+.qlist .cnt{flex:none;font-size:12px;color:var(--sub);background:#f2f0ef;border-radius:8px;padding:2px 8px}
+.qlist .cnt.done{color:#fff;background:var(--go);font-weight:800}
+/* 3. 面接 */
+.exam{padding:12px 14px}
+.ex{display:flex;align-items:center;gap:14px}
+.av{position:relative;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#f9cfd1,#fdeeee);display:grid;place-items:center;font-size:44px;line-height:1;flex:none;box-shadow:inset 0 0 0 3px #fff,0 4px 14px rgba(168,0,11,.22)}
+.av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;transition:border-color .2s}
+.av .fbadge{position:absolute;right:-7px;bottom:-5px;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-size:18px;z-index:1}
+[data-state=talk] .av::after,[data-state=hi] .av::after{border-color:var(--main);animation:ring 1.1s ease-out infinite}
+[data-state=you] .av::after,[data-state=intro] .av::after{border-color:var(--go)}
+[data-state=think] .av::after,[data-state=ready] .av::after,[data-state=press] .av::after,[data-state=stop] .av::after{border-color:var(--gold)}
+@keyframes ring{0%{transform:scale(.95);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.exr{flex:1;min-width:0}
+.exr .nm{font-weight:800;font-size:14px;line-height:1.4}
+.exr .nm small{font-weight:600;color:var(--sub);font-size:12px;margin-left:8px}
+.status{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;line-height:1.4;margin-top:2px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none}
+[data-state=talk] .dot,[data-state=hi] .dot{background:var(--main);animation:pulse 1s infinite}
+[data-state=you] .dot,[data-state=intro] .dot{background:var(--go)}
+@keyframes pulse{50%{opacity:.35}}
+.exr .tsub{font-size:12.5px;color:var(--sub);line-height:1.45}
+.steps{display:flex;gap:3px;margin:12px 0 0;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:11px;color:#767676;font-weight:700;white-space:nowrap;line-height:1.3}
+.steps li::before{content:"";display:block;height:6px;border-radius:99px;background:#e6e2e0;margin-bottom:4px}
+.steps li.done{color:var(--gold-d)}.steps li.done::before{background:var(--gold)}
+.steps li.now{color:var(--main-d)}.steps li.now::before{background:linear-gradient(90deg,var(--main-d),var(--main))}
+.guide{border:2px solid var(--main-ln);padding:16px}
+.guide .gh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.guide .who2{font-size:12px;font-weight:800;color:var(--main-d);white-space:nowrap}
+.guide .sec{background:var(--main);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 12px;white-space:nowrap}
+.guide .cnt{font-size:13px;font-weight:700;color:var(--gold-d)}
+.guide .todo{font-size:16px;font-weight:700;margin:0;line-height:1.55}
+.qcard{margin-top:8px;border:1.5px solid var(--gold-ln);background:var(--gold-l);border-radius:14px;padding:10px 12px;font-size:18px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.qcard .ear{display:block;font-size:14px;font-weight:700;color:var(--gold-d)}
+.say{margin-top:10px;background:var(--go-l);border:1.5px solid var(--go-ln);border-radius:14px;padding:8px 12px}
+.say .lb{font-size:12px;font-weight:800;color:var(--go-d);display:block;margin:0}
+.say .en{font-weight:800;font-size:18px;line-height:1.5;color:var(--go-d)}
+.micst{margin-top:10px;font-size:14px;font-weight:700;border-radius:12px;padding:9px 12px;background:#f2f0ef;color:#555}
+.micst .ml{display:block}
+.micst.on{background:var(--go);color:#fff;font-size:22px;font-weight:900;padding:11px 14px 10px;box-shadow:0 0 0 3px #bbf0cd;line-height:1.35}
+.micst.on small{font-size:12px;font-weight:700;margin-left:6px;white-space:nowrap}
+.micst.tap{background:var(--warn-l);color:var(--warn);border:1.5px solid var(--warn-ln)}
+/* 声の大きさの波形：声を出したときだけ棒がのびる */
+.wave{display:flex;align-items:center;justify-content:space-between;height:46px;margin-top:6px;padding:0 10px;background:rgba(0,0,0,.16);border-radius:10px;overflow:hidden}
+.wave i{display:block;width:5px;height:5px;border-radius:3px;background:#fff;flex:none}
+.wave.s{height:28px;margin:0;padding:0 4px;background:none;flex:1;min-width:44px;max-width:120px;gap:2px}
+.wave.s i{width:4px;height:4px;background:var(--go)}
+.micst:not(.on) .wave,.mini:not(.on) .wave{display:none}
+.live{font-size:13px;font-weight:700;color:var(--sub);margin:8px 0 0}
+.live.heard{color:var(--go-d)}
+.again{font-size:13px;color:#4a4a4a;margin-top:8px}
+.speaking:empty{display:none}
+.speaking{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--warn);background:var(--warn-l);border:1.5px solid var(--warn-ln);border-radius:12px;padding:8px 12px}
+.hintbox{margin-top:10px;background:var(--gold-l);border:1.5px solid var(--gold-ln);border-radius:14px;padding:10px 12px;font-size:14px}
+ol.kata{margin:4px 0;padding-left:1.4em}ol.kata li{margin:3px 0}
+.donebox{margin-top:10px;border-radius:14px;padding:10px 12px;background:var(--go-l);border:1.5px solid var(--go-ln)}
+.donebox .done{font-size:16px;font-weight:800;color:var(--go-d)}
+.donebox:has(.ng){background:var(--warn-l);border-color:var(--warn-ln)}.donebox .done.ng{color:var(--warn)}
+.donebox:has(.done.wait){background:#f2f0ef;border-color:var(--line)}.donebox .done.wait{color:#555}
+.donebox p{margin:4px 0 0}
+.subbtns{margin-top:0}.subbtns button{font-size:13.5px;padding:9px 8px;flex:1 1 40%}
 .dots::after{content:"";animation:dots 1.2s steps(4) infinite}
 @keyframes dots{0%{content:""}25%{content:"・"}50%{content:"・・"}75%{content:"・・・"}}
+/* 下に固定のバー */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(248,248,248,0),rgba(248,248,248,.97) 26%)}
+.dock .wrap{width:100%;max-width:532px}
+.dock .in{display:flex;gap:8px;width:100%}
+.mini{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--main-ln);border-radius:12px;padding:6px 10px;margin-bottom:8px;font-size:13px;box-shadow:0 4px 12px rgba(60,20,20,.1)}
+.mini .mk{flex:none;font-weight:800;border-radius:9px;padding:2px 8px;background:#f2f0ef;color:#555;font-size:13px}
+.mini .mk.on{background:var(--go);color:#fff;font-size:18px;font-weight:900;padding:5px 10px}
+.mini.on{border-color:var(--go);background:var(--go-l)}
+.mini .mt{flex:1;min-width:0;font-weight:700;color:#4a4a4a;font-size:12.5px;line-height:1.35}
+.mini.on .mt{flex:0 1 auto;color:var(--go-d);text-align:right;margin-left:auto}
+.dock .lim{flex:0 0 auto;font-size:19px;font-weight:900;color:var(--ink);background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:5px 8px;min-width:66px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2;display:grid;align-content:center}
+.dock .lim small{display:block;font-size:11px;font-weight:700;color:var(--gold-d)}
+.dock .lim.low{background:var(--warn-l);border:3px solid var(--warn-ln);color:var(--warn)}.dock .lim.low small{color:var(--warn)}
+.dock .sayb{flex:0 0 auto;font-size:14px;padding:10px;border-color:var(--main-ln);color:var(--main-d);font-weight:700}
+.dock .primary,.dock .redo{flex:1;min-width:0;font-size:19px;padding:15px 8px;font-weight:800}
+.dock .redo{font-size:16px}
+.dock #btnStop{white-space:nowrap}.nar .dock .sayb{max-width:88px;line-height:1.25}.tiny #btnStop .arr{display:none}.dock .sayb .nb{white-space:nowrap}.nar .dock .sayb{padding:10px 5px}#scrIntro .say{scroll-margin-top:calc(var(--hh,64px) + 8px);scroll-margin-bottom:calc(var(--dk,150px) + 8px)}.tiny .guide .todo{font-size:14.5px;line-height:1.45}.tiny .say{margin-top:8px;padding:6px 10px}.tiny .say .en{font-size:15.5px;line-height:1.4}/* 「答え終わった ▶」が2行になって帯が高くなり、上の文を隠した（12/22 見直し12 #1 #5） */
+.dock .primary.go:not(:disabled){animation:go 1.4s ease-in-out infinite}
+@keyframes go{50%{box-shadow:0 0 0 6px rgba(215,0,15,.2),0 6px 16px rgba(168,0,11,.3)}}
+body.docked main{padding-bottom:calc(var(--dk,150px) + 16px)}
+body.docked footer{display:none}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;z-index:30;width:max-content;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+body.docked .toast{bottom:calc(var(--dk,150px) + 8px)}
+/* 4. ふり返り */
+.rhero{border-radius:22px;padding:18px 16px;color:#fff;background:linear-gradient(135deg,#8f0009 0%,var(--main) 70%,#dd2a1e 120%);position:relative;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+.rhero::after{content:"";position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}
+.rhero .top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.ring{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--gold-hi) calc(var(--p)*360deg),rgba(255,255,255,.28) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#8f0009}
+.ring div{position:relative;text-align:center;line-height:1.15}
+.ring b{font-size:26px;font-weight:900}.ring small{display:block;font-size:11px}
+.rbadge{display:inline-block;background:var(--gold-hi);color:#5a3f00;font-weight:900;font-size:12px;padding:2px 10px;border-radius:8px;margin-bottom:4px}
+.rhero h2{margin:0;font-size:20px;color:#fff}
+.rhero p{margin:4px 0 0;font-size:13.5px}
+.stamps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:1}
+.stamp{background:rgba(255,255,255,.16);border-radius:12px;padding:5px 4px;font-size:11px;font-weight:700;text-align:center;min-width:54px;flex:1;line-height:1.4}
+.stamp b{display:block;font-size:15px;white-space:nowrap}
+.rsec{font-size:16px;font-weight:900;margin:18px 2px 8px;display:flex;align-items:center;gap:6px}
+.item{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(60,20,20,.08);border:1px solid #f0eceb;margin:0 0 14px}
+.khd{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#fff;font-weight:900;font-size:15px;background:linear-gradient(110deg,var(--main-d),var(--main))}
+.khd .pt{margin-left:auto;background:rgba(255,255,255,.22);border-radius:9px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.kb{padding:12px 14px}
+.lbl{font-size:12.5px;font-weight:900;color:var(--main-d);margin:12px 0 4px;display:flex;align-items:center;gap:4px}
+.lbl:first-child{margin-top:0}
+.kb .q{background:#faf9f8;border-radius:12px;padding:8px 10px;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.ansmeta{background:var(--go-l);border:1.5px dashed var(--go-ln);border-radius:12px;padding:7px 10px;font-size:14px;color:var(--go-d);font-weight:700}
+.ansmeta.none{background:#f7f7f7;border-color:#c9c5c3;color:#5c5c5c}
+.hint{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;background:#faf9f8;border-radius:10px;padding:7px 9px;margin:6px 0 0}
+.hint .m{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;background:var(--go);line-height:1}
+.hint.more .m{background:#b45f00}
+.deepin{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--gold-l);border:1.5px solid var(--gold-ln)}
+.deepq{margin:0 0 6px;font-weight:700;color:var(--gold-d);overflow-wrap:anywhere}
+.deepin .hint{background:#fff}
+.furi{margin:12px 0 0;padding:10px 12px;border:2px solid var(--main-ln);border-radius:14px;background:#fff}
+.furi label{display:block;font-weight:700;font-size:14px;margin:8px 0 3px}
+.furi .fh{font-size:13px;color:var(--sub);margin:0}
+.rei{background:#faf9f8;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 10px;font-size:14px}
+.care{border:2px solid var(--warn-ln);background:var(--warn-l);border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:700;color:var(--warn)}
+.arcard{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.arcard b{display:block;font-size:16px;color:var(--main-d);line-height:1.4}.arcard small{display:block;font-size:13px;color:var(--sub);line-height:1.5}.arcard .bt{width:40px;height:40px}
+.panel.ai{border:2px solid var(--gold)}
+.okmsg{background:var(--go-l);border:1.5px solid var(--go-ln);color:var(--go-d);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;margin:0 0 14px}
+ol.ai3{margin:4px 0;padding-left:1.4em}ol.ai3 li{margin:6px 0}ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
+.vbtns{display:grid;gap:8px}
+.vbtns button small{display:block;font-size:12px;font-weight:600;opacity:.92}
+/* 志願理由書・面接の流れ・記録 */
 .shiganTx{min-height:180px}
-/* 答えを受け取った（文字起こしは出さない） */
-.done{font-size:17px;font-weight:700;text-align:center;margin:10px 0 4px;color:var(--ok)}
-.done.wait{color:var(--blue)}.done.ng{color:var(--warn)}
-.ansmeta{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:14px;color:var(--sub)}
-/* AIのレポート（2026-12-21：英検2級 二次面接アプリの AI レポートの形を手本に） */
-.repcard{border:2px solid #7b61c9;border-radius:8px;background:#f8f5ff;padding:10px 12px;margin:10px 0}
-.rbar{position:sticky;top:var(--hh,52px);z-index:4;display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.96);padding:6px 0}
-.sbtn.main{background:var(--blue);color:#fff;font-weight:700}
-#repBody .pg{border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px;background:#fff;font-size:15px;line-height:1.7}
-#repBody .phd{display:flex;align-items:flex-start;gap:10px;border-bottom:3px solid var(--blue);padding-bottom:6px;margin-bottom:10px}
-#repBody .phd .pt{flex:1;min-width:0}#repBody .phd .pt b{display:block;font-size:17px;line-height:1.35}#repBody .phd .pt small{display:block;font-size:12px;color:var(--sub)}
+.meta{font-size:13px;color:var(--sub)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{position:relative;background:#faf9f8;border-radius:12px;padding:9px 12px 9px 46px;font-size:14.5px}
+.flow li>i{position:absolute;left:11px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-weight:900;font-size:13px;display:grid;place-items:center}
+ul.dotl{margin:4px 0;padding:0;list-style:none;display:grid;gap:6px}
+ul.dotl li{font-size:14.5px;background:#faf9f8;border-radius:10px;padding:7px 10px 7px 28px;position:relative}
+ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(--gold-d);font-weight:900}
+.kan{display:grid;gap:8px}.kan div{border:1.5px solid var(--gold-ln);background:var(--gold-l);border-radius:12px;padding:8px 12px;font-size:14px}.kan b{display:block;color:var(--gold-d);font-size:15px}
+#recList>details{background:#fff;border-radius:16px;box-shadow:var(--shadow);margin:0 0 10px;padding:0 12px}
+#recList>details>summary{padding:14px 2px;font-size:15px;line-height:1.5}
+#recList .item{box-shadow:none;border:1.5px solid var(--main-ln)}
+#recList .panel{box-shadow:none;border:1.5px solid var(--line)}#recList .panel.ai{border:2px solid var(--gold)}
+/* 5. AIのレポート（画面で読む・印刷で A4 の PDF） */
+.arbar{position:sticky;top:var(--hh,52px);z-index:5;display:flex;gap:8px;justify-content:space-between;background:rgba(248,248,248,.96);padding:8px 0;margin:-8px 0 4px}
+.arbar button{font-size:15px;padding:10px 14px}
+#repBody .pg{background:#fff;border-radius:var(--r);padding:16px 16px 18px;margin-bottom:14px;box-shadow:var(--shadow);font-size:15px;line-height:1.65}
+#repBody .phd{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--main);padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap}
+#repBody .phd .klogo{height:22px}
+#repBody .phd .pt{flex:1 1 200px;min-width:0}#repBody .phd .pt b{display:block;font-size:16.5px;line-height:1.35}#repBody .phd .pt small{display:block;font-size:12px;color:var(--sub)}
 #repBody .phd .pw{text-align:right;font-size:12px;color:var(--sub);white-space:nowrap}#repBody .phd .pw b{display:block;color:var(--ink);font-size:13px}
-#repBody .rh{font-size:16px;font-weight:700;margin:14px 0 6px;padding-bottom:2px;border-bottom:1.5px solid #b7cde8;color:var(--blue)}
-#repBody .aiwho{font-size:13px;font-weight:700;color:#5b3fb0;margin:0 0 6px}
-#repBody .hero{background:var(--blue2);border:1.5px solid #b7cde8;border-radius:8px;padding:10px 12px;font-weight:700}
-/* 2026-12-21 まっさん「PDF のデザインをもうちょっとわかりやすく」：1枚目にまとめ（観点のマーク・まず直す1つ・質問ごとの一覧）、質問ごとはカードで「あなたの答え → ここを直す → 言い直しの例」を色と絵文字で分け、話した時間は棒で見せる。白黒で印刷しても言葉で分かる */
-#repBody .mihonban{border:2.5px solid #c07a00;background:#fff6dc;border-radius:8px;padding:8px 12px;margin:0 0 10px;font-weight:700;color:#7a4b00}
+#repBody .rh{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;margin:16px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--gold)}
+#repBody .rh .bt{width:24px;height:24px}
+#repBody .aiwho{font-size:13px;font-weight:700;color:var(--gold-d);margin:0 0 6px}
+#repBody .hero{background:var(--main-l);border:1.5px solid var(--main-ln);border-radius:12px;padding:12px 14px;font-weight:800;font-size:16px;text-align:left}
+#repBody .hero .lb{display:block;font-size:12px;color:var(--main-d);font-weight:800;margin:0 0 2px}
+#repBody .mihonban{border:2.5px solid var(--warn-ln);background:var(--warn-l);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-weight:700;color:var(--warn)}
 #repBody .mihonban small{display:block;font-weight:400;color:var(--ink);font-size:13px}
-#repBody .hero .lb{display:block;font-size:12px;color:var(--sub);font-weight:700;margin-bottom:2px}
-#repBody .kgrid{display:grid;gap:5px}
-#repBody .krow{display:grid;grid-template-columns:2.6em 10.8em 1fr;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:5px 8px;break-inside:avoid}
-#repBody .krow .kn{font-weight:700;font-size:14px;line-height:1.35}
+#repBody .kgrid{display:grid;gap:6px}
+#repBody .krow{display:grid;grid-template-columns:2.6em 10.8em 1fr;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px;break-inside:avoid}
+#repBody .krow .kn{font-weight:800;font-size:14px;line-height:1.35}
 #repBody .krow .kw{font-size:14px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
-#repBody .mkb{display:flex;align-items:center;justify-content:center;width:2.2em;height:2.2em;border-radius:50%;font-size:19px;font-weight:700;border:2px solid currentColor}
-#repBody .mkb.m1{color:#1e7a3c;background:#e6f5ea}#repBody .mkb.m2{color:var(--blue);background:var(--blue2)}#repBody .mkb.m3{color:#b35c00;background:#fff1e0}#repBody .mkb.m4{color:#7b8794;background:#f1f3f5}
-#repBody .krow .kl{display:block;font-size:11px;font-weight:400;color:var(--sub)}
-#repBody .one{border:2.5px solid #b35c00;background:#fff8ef;border-radius:8px;padding:8px 12px}#repBody .one b{display:block;font-size:16px}#repBody .one p{margin:3px 0}
-#repBody ul.ok,#repBody ul.ts{margin:4px 0;padding-left:0;list-style:none}#repBody ul.ok li,#repBody ul.ts li{padding-left:1.4em;text-indent:-1.4em;margin:3px 0}
-#repBody ul.ok li::before{content:"✓ ";font-weight:700;color:var(--ok)}#repBody ul.ts li::before{content:"▶ ";color:var(--blue)}
+#repBody .mkb{display:flex;align-items:center;justify-content:center;width:2.1em;height:2.1em;border-radius:50%;font-size:18px;font-weight:900;border:2px solid currentColor;line-height:1}
+#repBody .mkb.m1{color:#fff;background:var(--go);border-color:var(--go)}#repBody .mkb.m2{color:var(--go);background:#fff}#repBody .mkb.m3{color:#9a5200;background:var(--warn-l)}#repBody .mkb.m4{color:#6b6b6b;background:#f3f3f3}
+#repBody .krow .kl{display:block;font-size:11.5px;font-weight:600;color:var(--sub)}
+#repBody .one{border:2.5px solid var(--main);border-radius:12px;padding:9px 13px}#repBody .one b{display:block;font-size:16px;color:var(--main-d)}#repBody .one p{margin:3px 0}
+#repBody ul.ok,#repBody ul.ts{margin:4px 0;padding-left:0;list-style:none}#repBody ul.ok li,#repBody ul.ts li{padding-left:1.4em;text-indent:-1.4em;margin:4px 0}
+#repBody ul.ok li::before{content:"✓ ";font-weight:900;color:var(--go)}#repBody ul.ts li::before{content:"▶ ";color:var(--main)}
 #repBody table.ov{width:100%;border-collapse:collapse;font-size:13.5px}
-#repBody table.ov th,#repBody table.ov td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:middle}
-#repBody table.ov th{background:var(--panel);font-size:12.5px}
-#repBody .tag{display:inline-block;border-radius:4px;padding:0 6px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1.5px solid currentColor}
-#repBody .tag.ok{color:#1e7a3c}#repBody .tag.lo,#repBody .tag.hi{color:#b35c00}#repBody .tag.no{color:#7b8794}
-#repBody .q{border:1.5px solid #b7cde8;border-radius:10px;padding:0;margin:10px 0;overflow:hidden;break-inside:avoid}
-#repBody .qhd{display:flex;gap:8px;align-items:flex-start;background:var(--blue2);padding:7px 10px}
-#repBody .qnum{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-#repBody .qhd .qt{min-width:0;overflow-wrap:anywhere;font-weight:700;line-height:1.45}#repBody .qhd .qt small{display:block;font-weight:400;color:var(--sub);font-size:12px}
-#repBody .qbd{padding:6px 10px 8px}#repBody .qtop .qbd{padding-bottom:0}#repBody .qtop+.qbd{padding-top:0}#repBody .qtop{break-inside:avoid}
+#repBody table.ov th,#repBody table.ov td{border:1px solid #d9d4d1;padding:4px 6px;text-align:left;vertical-align:middle}
+#repBody table.ov th{background:var(--gold-l);font-size:12.5px;color:var(--gold-d)}
+#repBody .tag{border-radius:6px;padding:0 6px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1.5px solid currentColor;background:#fff;margin:0}
+#repBody .tag.ok{color:var(--go)}#repBody .tag.lo,#repBody .tag.hi{color:#9a5200}#repBody .tag.no{color:#666}
+.tiny #repBody table.ov{font-size:12.5px}.tiny #repBody table.ov th,.tiny #repBody table.ov td{padding:3px 4px}.tiny #repBody table.ov .tag{font-size:11.5px;padding:0 3px}/* 320px でレポートの表が横にはみ出した（12/22 テスト） */
+#repBody .q{border:1.5px solid var(--main-ln);border-radius:14px;margin:12px 0;overflow:hidden;break-inside:avoid;background:#fff}
+#repBody .qhd{display:flex;gap:9px;align-items:flex-start;background:var(--main-l);padding:8px 11px}
+#repBody .qnum{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+#repBody .qhd .qt{min-width:0;overflow-wrap:anywhere;font-weight:800;line-height:1.45}#repBody .qhd .qt small{display:block;font-weight:600;color:var(--sub);font-size:12px}
+#repBody .qbd{padding:7px 11px 9px}#repBody .qtop .qbd{padding-bottom:0}#repBody .qtop+.qbd{padding-top:0}#repBody .qtop{break-inside:avoid}
 #repBody .gauge{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px;font-size:13px}
-#repBody .gbar{position:relative;flex:0 0 140px;height:10px;border-radius:5px;background:#eef0f3;border:1px solid #d5dbe3}
-#repBody .gband{position:absolute;top:0;bottom:0;background:#bfe3c9}
+#repBody .gbar{position:relative;flex:0 0 140px;height:10px;border-radius:5px;background:#efedec;border:1px solid #d6d1ce}
+#repBody .gband{position:absolute;top:0;bottom:0;background:#a9dcb9}
 #repBody .gmark{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
-#repBody .blk{border-radius:7px;padding:5px 9px;margin:5px 0;break-inside:avoid;overflow-wrap:anywhere}
-#repBody .blk .bl{display:block;font-size:12px;font-weight:700;margin-bottom:1px}
-#repBody .blk.said{background:#f3f5f8;border:1px solid #dfe4ea}#repBody .blk.said .bl{color:var(--sub)}
-#repBody .blk.fix{background:#fff;border:1px solid #f0c99a;border-left:5px solid #d9822b}#repBody .blk.fix .bl{color:#b35c00}
-#repBody .blk.rei{background:#eef8f1;border:1px solid #b9e0c4;border-left:5px solid #2e8b4e}#repBody .blk.rei .bl{color:#1e7a3c}
-#repBody .deep{margin:8px 0 0;padding:6px 0 0 10px;border-top:1px dashed #b7cde8;border-left:3px solid #cbbdf2}
-#repBody .deep .dqt{font-weight:700;color:#5b3fb0;overflow-wrap:anywhere;margin-bottom:2px}
-#repBody .furi{margin:8px 0 0;font-size:13.5px;background:#faf8ff;border:1px solid #e3dcf7;border-radius:7px;padding:5px 9px}
-#repBody .furi b{color:#5b3fb0}
+#repBody .blk{border-radius:10px;padding:6px 10px;margin:6px 0;break-inside:avoid;overflow-wrap:anywhere}
+#repBody .blk .bl{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;margin-bottom:1px}
+#repBody .blk.said{background:#f6f5f4;border:1px solid #e0dcda}#repBody .blk.said .bl{color:#4d4d4d}
+#repBody .blk.fix{background:#fff;border:1px solid var(--main-ln);border-left:6px solid var(--main)}#repBody .blk.fix .bl{color:var(--main-d)}
+#repBody .blk.rei{background:var(--go-l);border:1px solid var(--go-ln);border-left:6px solid var(--go)}#repBody .blk.rei .bl{color:var(--go-d)}
+#repBody .deep{margin:10px 0 0;padding:8px 0 0 11px;border-top:1px dashed var(--gold);border-left:4px solid var(--gold)}
+#repBody .deep .dqt{font-weight:800;color:var(--gold-d);overflow-wrap:anywhere;margin-bottom:2px}
+#repBody .furi{margin:8px 0 0;font-size:13.5px;background:var(--gold-l);border:1px solid var(--gold-ln);border-radius:10px;padding:6px 10px}
+#repBody .furi b{color:var(--gold-d)}
 #repBody .note{font-size:12.5px}
-@media(max-width:480px){#repBody .krow{grid-template-columns:2.6em 1fr}#repBody .krow .kw{grid-column:1/-1}#repBody .gbar{flex-basis:110px}#repBody .phd{flex-wrap:wrap}#repBody .phd .pt{flex-basis:100%}#repBody .phd .pw{text-align:left;white-space:normal}}
+/* せまい画面（JS の fit() が付ける。PC版サイトで幅980pxあつかいのスマホにも付く） */
+.nar #repBody .krow{grid-template-columns:2.6em 1fr}.nar #repBody .krow .kw{grid-column:1/-1}.nar #repBody .gbar{flex-basis:110px}
+.nar #repBody .phd .pt{flex-basis:100%;order:3}.nar #repBody .phd .pw{margin-left:auto;text-align:right;white-space:normal}
+.nar .klogo{height:26px}
+.tiny header{gap:7px;padding-left:10px;padding-right:10px}.tiny .klogo{height:22px}.tiny header h1{font-size:13px}.tiny header h1 small{font-size:10px}
+.tiny main{padding-left:10px;padding-right:10px}.tiny .guide{padding:12px}.tiny .av{width:64px;height:64px;font-size:37px}.tiny .av .fbadge{width:28px;height:28px;font-size:16px}
+.tiny .dock{padding-left:10px;padding-right:10px}.tiny .dock .primary{font-size:17px;padding:14px 6px}.tiny .dock .in{gap:6px}.tiny .dock .lim{min-width:58px;font-size:17px;padding:4px 6px}.tiny .dock .sayb{font-size:12.5px;padding:8px 7px}.tiny .mini .mk.on{font-size:16px;padding:4px 8px}
+@media (prefers-reduced-motion:reduce){.av::after,.dot,.dock .primary.go{animation:none!important}}
 @media print{
-  body.printRep header,body.printRep main>section:not(#scrReport),body.printRep .noprint,body.printRep #toast{display:none!important}
+  header,footer,.dock,.noprint,.toast{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .panel,.item{box-shadow:none;break-inside:avoid}
+  body.printRep main>section:not(#scrReport){display:none!important}
   body.printRep #scrReport{display:block!important}
-  body.printRep main{padding:0;max-width:none}
-  body.printRep #repBody .pg{border:0;border-radius:0;padding:0;margin:0 0 4mm;font-size:10.5pt}
+  body.printRep #repBody .pg{box-shadow:none;border-radius:0;padding:0;margin:0 0 4mm;font-size:10.5pt}
   body.printRep #repBody .pg.p1{break-after:page}
-  body.printRep #repBody .krow{grid-template-columns:2.6em 10.8em 1fr}body.printRep #repBody .krow .kw{grid-column:auto;font-size:10pt}
+  body.printRep #repBody .phd{flex-wrap:nowrap}body.printRep #repBody .phd .pt{flex:1 1 200px;order:0}body.printRep #repBody .phd .pw{text-align:right;white-space:nowrap}
+  body.printRep #repBody .krow{grid-template-columns:2.6em 10.8em 1fr;padding:3px 8px}body.printRep #repBody .krow .kw{grid-column:auto;font-size:10pt}
   body.printRep #repBody table.ov{font-size:9.5pt}
   body.printRep #repBody .q{margin:3mm 0;break-inside:auto}body.printRep #repBody .qhd{break-after:avoid}body.printRep #repBody .gauge{break-before:avoid}
-  body.printRep #repBody .krow{padding:3px 8px}body.printRep #repBody .mkb{width:1.9em;height:1.9em;font-size:16px}body.printRep #repBody .rh{margin:10px 0 4px}
+  body.printRep #repBody .mkb{width:1.9em;height:1.9em;font-size:16px}body.printRep #repBody .rh{margin:10px 0 5px;break-after:avoid}
   body.printRep *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @page{size:A4;margin:12mm 12mm 14mm}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="b-nyushitsu" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M6.5 21V4.5a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V21"/></g><g style="stroke:var(--iw)"><path d="M3.5 21h17"/></g><g stroke="none" style="fill:var(--it)"><circle cx="14.4" cy="12.5" r="1.4"/></g></g></g></symbol><symbol id="b-koshi-report" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><rect x="4.5" y="3" width="15" height="18" rx="2"/></g><g style="stroke:var(--iw)"><path d="M8 7h8M8 10.2h8"/></g><g style="stroke:var(--it)"><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><path d="M11.6 15.3q.4-.5.8 0"/></g></g></g></symbol><symbol id="b-seiseki" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M3.5 3.5V20.5h17"/></g><g style="stroke:var(--it)"><path d="m6.5 16 4-4.5 3 2.5 5.5-6.5"/></g><g stroke="none" style="fill:var(--it)"><circle cx="19" cy="7.5" r="1.5"/></g></g></g></symbol><symbol id="b-naosu" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M4 9h16M4 14.5h5.5M14.5 14.5H20"/></g><g style="stroke:var(--it)"><path d="m9.4 19 2.6-4 2.6 4"/></g></g></g></symbol><symbol id="b-renshu" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M15 3.5 19.5 8 9 18.5H4.5V14z"/></g><g style="stroke:var(--iw)"><path d="m12.8 5.7 4.5 4.5"/></g><g style="stroke:var(--it)"><path d="M12.5 20.5c1.4-1.4 2.3 1.4 3.7 0s2.3 1.4 3.7 0"/></g></g></g></symbol><symbol id="b-tsukaikata" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/></g><g style="stroke:var(--iw)"><path d="M12 6.5V20"/></g><g stroke="none" style="fill:var(--it)"><path d="M15.2 4.8v5.4l1.6-1.2 1.6 1.2V4.6z"/></g></g></g></symbol><symbol id="b-mic" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><rect x="9" y="3" width="6" height="11" rx="3"/></g><g style="stroke:var(--iw)"><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></g><g stroke="none" style="fill:var(--it)"><circle cx="19.5" cy="4.5" r="1.8"/></g></g></g></symbol><symbol id="b-oto" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M3.5 9.5H7L11.5 5.5v13L7 14.5H3.5z"/></g><g style="stroke:var(--it)"><path d="M15 9a4 4 0 0 1 0 6M17.6 6.4a7.6 7.6 0 0 1 0 11.2"/></g></g></g></symbol><symbol id="b-guide" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v7.5a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></g><g style="stroke:var(--it)"><path d="M8 8h8M8 11.5h5"/></g></g></g></symbol><symbol id="b-hitotsuzutsu" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M4 5.5 11 12l-7 6.5z"/></g><g style="stroke:var(--it)"><path d="m13 5.5 7 6.5-7 6.5"/></g></g></g></symbol><symbol id="b-tokei" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><circle cx="12" cy="13" r="8"/><path d="M10 2.5h4M12 2.5v2.5"/></g><g style="stroke:var(--it)"><path d="M12 13V8.5M12 13l3 2"/></g></g></g></symbol><symbol id="b-report-mail" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M6.5 10.5V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6.5"/></g><g style="stroke:var(--it)"><path d="M9.5 6.5h5"/></g><g style="stroke:var(--iw)"><rect x="3" y="9.5" width="18" height="11.5" rx="2"/></g><g style="stroke:var(--iw)"><path d="m3.6 10.6 8.4 5.6 8.4-5.6"/></g></g></g></symbol><symbol id="b-yokatta" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><circle cx="12" cy="12" r="8.5"/></g><g style="stroke:var(--it)"><circle cx="12" cy="12" r="4.3"/></g></g></g></symbol><symbol id="c-koshi-report" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><rect x="4.5" y="3" width="15" height="18" rx="2" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><rect x="4.5" y="3" width="15" height="18" rx="2"/></g><g style="stroke:var(--im)"><path d="M8 7h8M8 10.2h8"/></g><g style="stroke:var(--ia)"><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><path d="M11.6 15.3q.4-.5.8 0"/></g></g></symbol><symbol id="c-naosu" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><path d="M4 9h16M4 14.5h5.5M14.5 14.5H20"/></g><g style="stroke:var(--ia)"><path d="m9.4 19 2.6-4 2.6 4"/></g></g></symbol><symbol id="c-pdf" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" stroke="none" style="fill:var(--iml)"/></g><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--ial)"><rect x="3" y="12" width="13" height="6.5" rx="1.3" stroke="none" style="fill:var(--ial)"/></g><g style="stroke:var(--im)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/></g><g style="stroke:var(--im)"><path d="M14 3v5h5"/></g><g stroke="none" style="fill:var(--ia)"><rect x="3" y="12" width="13" height="6.5" rx="1.3"/></g><g stroke="none" style="fill:var(--iw)"><text x="9.5" y="16.9" text-anchor="middle" font-size="5.2" font-weight="900" font-family="Arial,Helvetica,sans-serif" letter-spacing=".2">PDF</text></g></g></symbol><symbol id="c-mic" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><rect x="9" y="3" width="6" height="11" rx="3" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><rect x="9" y="3" width="6" height="11" rx="3"/></g><g style="stroke:var(--im)"><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></g><g stroke="none" style="fill:var(--ia)"><circle cx="19.5" cy="4.5" r="1.8"/></g></g></symbol><symbol id="c-oto" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><path d="M3.5 9.5H7L11.5 5.5v13L7 14.5H3.5z" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><path d="M3.5 9.5H7L11.5 5.5v13L7 14.5H3.5z"/></g><g style="stroke:var(--ia)"><path d="M15 9a4 4 0 0 1 0 6M17.6 6.4a7.6 7.6 0 0 1 0 11.2"/></g></g></symbol><symbol id="c-guide" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v7.5a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v7.5a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></g><g style="stroke:var(--ia)"><path d="M8 8h8M8 11.5h5"/></g></g></symbol><symbol id="c-sumi" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><circle cx="12" cy="12" r="8.5" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><circle cx="12" cy="12" r="8.5"/></g><g style="stroke:var(--ia)"><path d="m8 12.3 2.8 2.8 5.3-5.6"/></g></g></symbol><symbol id="c-tokei" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><circle cx="12" cy="13" r="8"/></g><g style="stroke:var(--im)"><circle cx="12" cy="13" r="8"/><path d="M10 2.5h4M12 2.5v2.5"/></g><g style="stroke:var(--ia)"><path d="M12 13V8.5M12 13l3 2"/></g></g></symbol><symbol id="c-shitsumon" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><circle cx="12" cy="12" r="9" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><circle cx="12" cy="12" r="9"/></g><g style="stroke:var(--ia)"><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8v.4"/></g><g stroke="none" style="fill:var(--ia)"><circle cx="12" cy="17" r="1.1"/></g></g></symbol><symbol id="c-report-mail" viewBox="0 0 24 24"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.4 1.4)" stroke="none" style="fill:var(--iml)"><rect x="3" y="9.5" width="18" height="11.5" rx="2" stroke="none" style="fill:var(--iml)"/></g><g style="stroke:var(--im)"><path d="M6.5 10.5V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6.5"/></g><g style="stroke:var(--ia)"><path d="M9.5 6.5h5"/></g><g style="stroke:var(--im)"><rect x="3" y="9.5" width="18" height="11.5" rx="2"/></g><g style="stroke:var(--im)"><path d="m3.6 10.6 8.4 5.6 8.4-5.6"/></g></g></symbol><symbol id="c-home" viewBox="0 0 24 24"><g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g style="stroke:var(--im)"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.8 10v10h12.4V10"/></g><g style="stroke:var(--ia)"><path d="M10 20v-5.5h4V20"/></g></g></symbol><symbol id="c-hint" viewBox="0 0 24 24"><g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g style="stroke:var(--im)"><path d="M12 3a6.3 6.3 0 0 0-3.8 11.3c.7.6 1 1.2 1 2.2h5.6c0-1 .3-1.6 1-2.2A6.3 6.3 0 0 0 12 3z"/></g><g style="stroke:var(--ia)"><path d="M9.6 20.6h4.8"/></g></g></symbol><symbol id="b-hint" viewBox="0 0 24 24"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 .8h10A6.2 6.2 0 0 1 23.2 7v13.4a2.8 2.8 0 0 1-2.8 2.8H7A6.2 6.2 0 0 1 .8 17V7A6.2 6.2 0 0 1 7 .8z" stroke="none" style="fill:var(--im)"/><g transform="translate(12 12) scale(.72) translate(-12 -12)"><g style="stroke:var(--iw)"><path d="M12 3a6.3 6.3 0 0 0-3.8 11.3c.7.6 1 1.2 1 2.2h5.6c0-1 .3-1.6 1-2.2A6.3 6.3 0 0 0 12 3z"/></g><g style="stroke:var(--it)"><path d="M9.6 20.6h4.8"/></g></g></g></symbol><symbol id="c-warn" viewBox="0 0 24 24"><g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g style="stroke:var(--im)"><path d="M12 3.6 21.4 20H2.6z"/></g><g style="stroke:var(--ia)"><path d="M12 9.6v4.6M12 17.2v.1"/></g></g></symbol></svg>
 <header>
-  <div class="ttl">KATEKYO 面接練習（中3・高校入試）<small id="hdSub">試作版</small></div>
-  <button id="btnHome" class="hidden" type="button">🏠 ホーム</button>
+  <img class="klogo" src="logo.png" alt="KATEKYO学院" width="560" height="96">
+  <h1>面接練習<small id="hdSub">試作版</small></h1>
+  <button id="btnHome" class="hidden" type="button"><svg class="i" aria-hidden="true"><use href="#c-home"/></svg>ホーム</button>
 </header>
 <main>
 
 <!-- 入口 -->
 <section id="scrStart">
-  <h1>高校入試の面接を、声で練習しよう</h1>
-  <p>面接官が声で質問します。話し終わると<b>「あなたの番」</b>になるので、そのまま声で答えます（答える時間のタイマーつき。0 になると自動で次へ）。答えると、面接官が<b>深掘りの質問</b>をもう1つします。答えたら、自分の言葉でふり返りを書き、<b>AIのレポート</b>（くわしい講評・PDF で保存できる）を読みます。</p>
-  <div class="box">
-    <h3>あなたのID</h3>
+  <div class="panel hero">
+    <div class="ehero"><div class="av"><span class="fman">👨‍💼</span></div><div class="hb">面接官が声で質問します。<b>本番のつもりで、声で答えましょう。</b></div></div>
+    <h2>高校入試の面接を、声で練習しよう</h2>
+    <p class="lead">話し終わると「あなたの番」。そのまま声で答えます</p>
+    <div class="feats">
+      <div><svg class="bt" aria-hidden="true"><use href="#b-renshu"/></svg><b>本番どおり</b>5問を通しで。1問だけの練習も</div>
+      <div><svg class="bt" aria-hidden="true"><use href="#b-mic"/></svg><b>深掘りの質問</b>答えのあとに、もう1つ聞かれます</div>
+      <div><svg class="bt" aria-hidden="true"><use href="#b-koshi-report"/></svg><b>AIのレポート</b>くわしい講評をPDFで保存</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2><span class="num">1</span>あなたのID</h2>
     <p class="note">先生からもらったID（記号）を入れてください。<b>名前は入れません。</b></p>
-    <input type="text" id="code" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="例：K3-7QMT">
-    <h3>受ける入試</h3>
-    <div class="radio" id="examRadio">
+    <input type="text" id="code" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="例：K3-7QMT" aria-label="あなたのID">
+    <h2 style="margin-top:20px"><span class="num">2</span>受ける入試</h2>
+    <div class="choices" id="examRadio">
       <label><input type="radio" name="exam" value="public" checked>公立高校（前期選抜）</label>
       <label><input type="radio" name="exam" value="private">私立高校（推薦）</label>
       <label><input type="radio" name="exam" value="both">両方・まだ決めていない</label>
     </div>
   </div>
-  <div class="box blue">
-    <p><b>中学生のみなさんへ：保護者の方といっしょに読んでから使ってください。</b></p>
-    <ul class="note" style="margin:4px 0;padding-left:1.2em">
+  <div class="panel">
+    <h2><span class="num">3</span>保護者の方といっしょに読む</h2>
+    <p class="note" style="margin-top:0"><b>中学生のみなさんへ：保護者の方といっしょに読んでから使ってください。</b></p>
+    <div class="agree">
+    <ul class="note">
       <li>面接官の声は、前もって作った声（AIで作成）です。深掘りの質問のうち、声を作っていない文は、端末の声で読みます。</li>
       <li>声で答えると、KATEKYO のサーバーを通って <span class="vendors">OpenAI（米国）</span>で文字になります（文字は画面には出しません。AI と先生が読みます）。深掘りの質問を選ぶのと、レポートを書くのも AI です。送るのは<b>声・答えの文字・ふり返りの文字・志願理由書の文字</b>です。名前は送りません（IDは記号です）。AIの学習には使われません。不正利用の見張りのため、最長30日 AI の会社に残ることがあります。</li>
       <li>サーバーにつながらないときは、ブラウザ（Chrome・Safari）の音声認識で文字にします（Chrome は Google、iPhone は Apple のしくみ）。</li>
-      <li>記録（使った日・答えの文字・ふり返り・AIのレポート・講評の申し込み）は、IDをつけて KATEKYO の記録シートに残り、小田木先生が読みます。最初のあいさつ（名前を言うところ）は、録音も記録もしません。</li>
+      <li>記録（使った日・答えの文字・ふり返り・AIのレポート・講評の申し込み）は、IDをつけて KATEKYO の記録シートに残り、小田木先生が読みます。最初のあいさつ（名前を言うところ）は、録音も記録もしません（声の大きさを波の形で見せるために、マイクだけ使います）。</li>
       <li id="demoNote" class="hidden"><b>いまは「見本の動き」です。</b>サーバーにつないでいないので、AIは使いません。深掘りの質問は決まった選び方で出し、レポートは決まった見本の答えに対する見本を出します。声はブラウザの音声認識で文字にします。</li>
     </ul>
+    </div>
     <label class="cb"><input type="checkbox" id="agree"><span>保護者の方の同意を得ています</span></label>
+    <div class="err" id="startErr" role="alert"></div>
+    <button class="primary big" id="btnStart" type="button" style="margin-top:14px">はじめる</button>
   </div>
-  <div class="err" id="startErr"></div>
-  <button class="btn main" id="btnStart" type="button">はじめる</button>
-  <div class="foot">KATEKYO学院・試作版（2026年12月）。質問は、多くの高校で聞かれる型です。学校ごとの面接の形（1人ずつ・何人かいっしょ・時間）は、各校の募集要項と中学校の先生の指導で確かめてください。</div>
+  <p class="note" style="padding:0 4px">KATEKYO学院・試作版（2026年12月）。質問は、多くの高校で聞かれる型です。学校ごとの面接の形（1人ずつ・何人かいっしょ・時間）は、各校の募集要項と中学校の先生の指導で確かめてください。</p>
 </section>
 
 <!-- ホーム -->
 <section id="scrHome" class="hidden">
-  <p class="note" id="homeWho"></p>
-  <div class="box" id="cntBox"></div>
-  <p class="err" id="homeMsg"></p>
-  <button class="btn main" id="goToshi" type="button">🎤 本番モード（通し5問）<small>面接官の声で5つの質問。それぞれに深掘りの質問が1つ。約10〜15分。最後にふり返りとAIのレポート</small></button>
-  <button class="btn" id="goPick" type="button">📋 練習モード（1問）<small>質問を1つ選ぶ → 深掘り → ふり返り → AIのレポート。約5分</small></button>
-  <p class="note">どちらも、答えを1つ入れたときに「1回」と数えます（1問だけでも、通し5問でも1回）。</p>
-  <button class="btn" id="goShigan" type="button">📝 志願理由書を声に出して読む<small id="shiganState">文字になって、深掘りの質問に使われます（回数には数えません）</small></button>
-  <button class="btn" id="goFlow" type="button">📘 面接の流れと答え方<small>入室から退室まで・答えの型・AIのレポートのしくみ</small></button>
-  <button class="btn" id="goRec" type="button">🗂 わたしの記録<small id="recCount"></small></button>
-  <div class="box">
-    <label class="cb" style="margin:0"><input type="checkbox" id="optSpeak"><span>面接官の質問を声で聞く</span></label>
+  <div class="panel">
+    <p class="note" id="homeWho" style="margin-top:0"></p>
+    <div id="cntBox"></div>
+    <p class="err" id="homeMsg" role="alert"></p>
+  </div>
+  <div class="panel">
+    <h2><span class="num">1</span>練習をえらぶ</h2>
+    <div class="modes">
+      <button class="on" id="goToshi" type="button"><svg class="bt" aria-hidden="true"><use href="#b-nyushitsu"/></svg><span><b>本番モード（通し5問）</b><small>入室のあいさつ → 5つの質問（それぞれ深掘り1つ）→ 退室。約10〜15分。最後にふり返りとAIのレポート</small></span></button>
+      <button id="goPick" type="button"><svg class="bt" aria-hidden="true"><use href="#b-hitotsuzutsu"/></svg><span><b>練習モード（1問）</b><small>質問を1つ選ぶ → 深掘り → ふり返り → AIのレポート。約5分</small></span></button>
+    </div>
+    <p class="note">どちらも、答えを1つ入れたときに「1回」と数えます（1問だけでも、通し5問でも1回）。</p>
+    <label class="cb"><input type="checkbox" id="optSpeak"><span>面接官の質問を声で聞く</span></label>
     <p class="note">本番の面接は、質問を耳で聞きます。声をオンにして練習しましょう（音が出せない場所では、オフにすると質問を文字で読めます）。答えるのは声だけです。</p>
   </div>
-  <div class="row"><button class="sbtn" id="btnSwitch" type="button">別の人が使う（IDを変える）</button></div>
+  <div class="panel">
+    <h2><span class="num">2</span>じゅんび・見直し</h2>
+    <div class="modes">
+      <button id="goShigan" type="button"><svg class="bt" aria-hidden="true"><use href="#b-oto"/></svg><span><b>志願理由書を声に出して読む</b><small id="shiganState">文字になって、深掘りの質問に使われます（回数には数えません）</small></span></button>
+      <button id="goFlow" type="button"><svg class="bt" aria-hidden="true"><use href="#b-tsukaikata"/></svg><span><b>面接の流れと答え方</b><small>入室から退室まで・答えの型・AIのレポートのしくみ</small></span></button>
+      <button id="goRec" type="button"><svg class="bt" aria-hidden="true"><use href="#b-seiseki"/></svg><span><b>わたしの記録</b><small id="recCount"></small></span></button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2><svg class="i" aria-hidden="true"><use href="#c-hint"/></svg>はじめる前に</h2>
+    <ul class="tips">
+      <li><svg class="i" aria-hidden="true"><use href="#c-mic"/></svg><span>声を出せる、しずかな場所で。マイクは「許可」を押します。</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#c-guide"/></svg><span>面接官が話し終わると、自動で「あなたの番」になります。緑の<b>「話していいよ！」</b>が出たら話しましょう。</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#c-tokei"/></svg><span>答え終わったら「答え終わった」。残り時間が 0 になると、自動で次へ進みます。</span></li>
+    </ul>
+    <button class="ghost big" id="btnSwitch" type="button" style="margin-top:12px;font-size:14px">別の人が使う（IDを変える）</button>
+  </div>
 </section>
 
 <!-- 質問を選ぶ -->
 <section id="scrPick" class="hidden">
-  <h1>練習モード：質問を選ぶ</h1>
-  <p class="note">数字は、これまでに答えた回数です。まだ答えていない質問から練習しましょう。答えを1つ入れたときに「1回」と数えます（選んだだけでは数えません）。</p>
-  <div id="pickList" class="qlist"></div>
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-hitotsuzutsu"/></svg>練習モード：質問を選ぶ</h2>
+    <p class="note">数字は、これまでに答えた回数です。まだ答えていない質問から練習しましょう。答えを1つ入れたときに「1回」と数えます（選んだだけでは数えません）。</p>
+  </div>
+  <div id="pickList" class="qlist panel"></div>
 </section>
 
-<!-- 質問に答える -->
+<!-- 質問に答える：面接官の札 → ガイドの札（話していいよ！・声の波形）→ 下に固定のボタン -->
 <section id="scrQ" class="hidden">
-  <div class="prog" id="qProg"></div>
-  <div class="stage" id="qStage"><div class="face" id="qFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="qBadge">👂</span></div>
-    <div class="turnbox"><div class="turn" id="qTurn"><b id="qTurnHead">いまは聞く番</b><span id="qTurnSub">面接官が話しています</span></div>
-    <div class="tleft hidden" id="qLeft">残り <b id="qLeftNum">0:00</b><small id="qLeftSub"></small></div></div></div>
-  <div class="interviewer" id="qBox"><div class="who" id="qWho">面接官</div><div class="say"><span class="cat" id="qCat"></span><span id="qText"></span><span id="qHidden" class="note hidden">（本番と同じように、耳で聞いて答えます）</span><span id="qTag"></span></div></div>
-  <div class="speaking" id="speaking"></div>
-  <div class="row" style="margin-top:6px">
-    <button class="sbtn" id="btnSay" type="button">🔊 もう一度聞く</button>
-    <button class="sbtn hidden" id="btnShowQ" type="button">📄 質問を文字で見る</button>
-    <button class="sbtn" id="btnHint" type="button">💡 答えの型を見る</button>
+  <div class="panel exam" id="qStage" data-state="talk">
+    <div class="ex">
+      <div class="av" id="qFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="qBadge">👂</span></div>
+      <div class="exr"><div class="nm">面接官<small id="qProg"></small></div>
+        <div class="status"><span class="dot"></span><span id="qTurnHead">いまは聞く番</span></div></div>
+    </div>
+    <ul class="steps" id="qSteps"></ul>
   </div>
-  <div id="qHint" class="box hidden"></div>
-
-  <div id="ansChoose">
-    <p class="note" id="chooseNote"></p>
-    <button class="btn main" id="btnVoice" type="button">🎙️ 答えはじめる<small>押すと「あなたの番」になります。答え終わったら「答え終わった」</small></button>
-    <div class="err" id="voiceErr"></div>
+  <div class="panel guide" id="qBox">
+    <div class="gh"><span class="who2" id="qWho">質問</span><span class="sec" id="qCat"></span><span id="qTag"></span></div>
+    <p class="todo" id="qTurnSub"></p>
+    <div class="qcard"><span id="qText"></span><span id="qHidden" class="ear hidden">本番と同じように、耳で聞いて答えます</span></div>
+    <div class="micst" id="qMic"><span class="ml" id="micState" role="status">いまは聞く番です</span><div class="wave" id="qWave" aria-hidden="true"></div></div>
+    <div class="speaking" id="speaking" role="alert"></div>
+    <div id="ansChoose"><p class="note" id="chooseNote"></p><div class="err" id="voiceErr" role="alert"></div></div>
+    <div id="ansVoice" class="hidden"><div class="live" id="live" role="status"></div><p class="note" style="margin-top:2px">話した言葉は、画面には出しません（AI と先生が読みます）。</p></div>
+    <div id="ansDone" class="donebox hidden"><div class="done" id="doneState" role="status"></div><p class="note" id="doneNote"></p></div>
+    <div id="qHint" class="hintbox hidden"></div>
   </div>
-
-  <div id="ansVoice" class="hidden">
-    <div class="mic" id="micState">🎙️ 準備しています…</div>
-    <div class="timer hidden" id="timer">0:00</div>
-    <div class="live" id="live"><i>（聞いています…）</i></div>
-    <p class="note">話した言葉は、画面には出しません（AI と先生が読みます）。時間が0になると、自動で次へ進みます。</p>
-    <button class="btn main" id="btnTalk" type="button" style="text-align:center">👆 タップして話しはじめる</button>
+  <div class="row subbtns">
+    <button class="ghost hidden" id="btnShowQ" type="button"><svg class="i" aria-hidden="true"><use href="#c-shitsumon"/></svg> 質問を文字で見る</button>
+    <button class="ghost" id="btnHint" type="button"><svg class="i" aria-hidden="true"><use href="#c-hint"/></svg> 答えの型を見る</button>
+    <button class="ghost" id="btnSkip" type="button">答えられない（とばす）</button>
   </div>
-
-  <button class="btn main go hidden" id="btnStop" type="button" style="text-align:center">答え終わった ▶</button>
-  <div id="ansDone" class="hidden">
-    <div class="done" id="doneState"></div>
-    <p class="note" id="doneNote"></p>
-    <button class="btn main" id="btnNext" type="button" style="text-align:center">この答えで次へ</button>
-    <div class="row"><button class="sbtn" id="btnRedo" type="button">もう一度答える</button></div>
-  </div>
-  <div class="row" style="margin-top:14px"><button class="sbtn" id="btnSkip" type="button">答えられない（とばす）</button></div>
+  <div class="dock" id="qDock"><div class="wrap">
+    <div class="mini" id="qMini"><span class="mk" id="qMk">聞く番</span><div class="wave s" id="qWaveS" aria-hidden="true"></div><span class="mt" id="qLeftSub"></span></div>
+    <div class="in"><div class="lim hidden" id="qLeft"><small id="qLeftLb">残り</small><span id="qLeftNum">0:00</span></div>
+      <button class="sayb" id="btnSay" type="button"><svg class="i" aria-hidden="true"><use href="#c-oto"/></svg><span class="nb">もう一度</span><span class="nb">聞く</span></button>
+      <button class="primary" id="btnVoice" type="button">答えはじめる</button>
+      <button class="primary go hidden" id="btnTalk" type="button">タップして話しはじめる</button>
+      <button class="primary go" id="btnStop" type="button">答え終わった<span class="arr"> ▶</span></button>
+      <button class="gold redo" id="btnRedo" type="button">もう一度答える</button>
+      <button class="primary" id="btnNext" type="button">この答えで次へ</button>
+    </div>
+  </div></div>
 </section>
 
-<!-- 本番のはじめ（あいさつ・名前を言う。ここは録音も記録もしない） -->
+<!-- 本番のはじめ（あいさつ・名前を言う。ここは録音も記録もしない。マイクは波形を見せるためだけ） -->
 <section id="scrIntro" class="hidden">
-  <div class="prog">本番モード　入室・あいさつ</div>
-  <div class="stage" id="introStage"><div class="face" id="introFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="introBadge">👂</span></div>
-    <div class="turnbox"><div class="turn" id="introTurn"><b id="introTurnHead">いまは聞く番</b><span id="introTurnSub">面接官が話しています</span></div>
-    <div class="tleft hidden" id="introLeft">残り <b id="introLeftNum">0:00</b><small id="introLeftSub"></small></div></div></div>
-  <div class="interviewer"><div class="who">面接官</div><div class="say" id="introText"></div></div>
-  <div class="speaking" id="introSpeaking"></div>
-  <div class="row" style="margin-top:6px"><button class="sbtn" id="btnIntroSay" type="button">🔊 もう一度聞く</button></div>
-  <div class="box"><p>声に出して、中学校名・受検番号・名前を言ってみましょう。<b>ここは録音せず、記録もしません。</b></p>
-  <p class="note">例：「◯◯中学校、受検番号◯番、◯◯◯◯です。よろしくお願いします。」</p></div>
-  <button class="btn main go" id="btnIntroNext" type="button" style="text-align:center">言えた ▶（質問がはじまります）</button>
+  <div class="panel exam" id="introStage" data-state="talk">
+    <div class="ex">
+      <div class="av" id="introFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="introBadge">👂</span></div>
+      <div class="exr"><div class="nm">面接官<small id="introProg">本番モード　入室</small></div>
+        <div class="status"><span class="dot"></span><span id="introTurnHead">いまは聞く番</span></div></div>
+    </div>
+    <ul class="steps" id="introSteps"></ul>
+  </div>
+  <div class="panel guide">
+    <div class="gh"><span class="who2">ガイド</span><span class="sec">入室・あいさつ</span></div>
+    <p class="todo" id="introTurnSub"></p>
+    <div class="say"><span class="lb">言ってみよう</span><div class="en">「◯◯中学校、受検番号◯番、◯◯◯◯です。よろしくお願いします。」</div></div>
+    <div class="qcard" id="introText"></div>
+    <div class="micst" id="introMic"><span class="ml" id="introMicState" role="status">いまは聞く番です</span><div class="wave" id="introWave" aria-hidden="true"></div></div>
+    <div class="live hidden" id="introLive" role="status"></div>
+    <div class="speaking" id="introSpeaking" role="alert"></div>
+    <p class="again" id="introAgain"><b>ここは録音せず、記録もしません。</b>マイクは、声の大きさを波の形で見せるためだけに使います。</p>
+  </div>
+  <div class="dock"><div class="wrap">
+    <div class="mini" id="introMini"><span class="mk" id="introMk">聞く番</span><div class="wave s" id="introWaveS" aria-hidden="true"></div><span class="mt" id="introLeftSub"></span></div>
+    <div class="in"><div class="lim hidden" id="introLeft"><small id="introLeftLb">残り</small><span id="introLeftNum">0:00</span></div>
+      <button class="sayb" id="btnIntroSay" type="button"><svg class="i" aria-hidden="true"><use href="#c-oto"/></svg><span class="nb">もう一度</span><span class="nb">聞く</span></button>
+      <button class="primary go" id="btnIntroNext" type="button">言えた ▶</button>
+    </div>
+  </div></div>
 </section>
 
-<!-- 深掘りの質問を選んでいる -->
+<!-- 深掘りの質問を選んでいる・退室 -->
 <section id="scrWait" class="hidden">
-  <div class="prog" id="waitProg"></div>
-  <div class="stage" id="waitStage"><div class="face" id="waitFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="waitBadge">👂</span></div>
-    <div class="turnbox"><div class="turn" id="waitTurn"><b id="waitTurnHead">いまは聞く番</b><span id="waitTurnSub">面接官が話しています</span></div>
-    <div class="tleft hidden" id="waitLeft">残り <b id="waitLeftNum">0:00</b><small id="waitLeftSub"></small></div></div></div>
-  <div class="interviewer" id="waitBox"><div class="who">面接官</div><div class="say"><span class="dots" id="waitText">あなたの答えを聞いて、次の質問を考えています</span></div></div>
-  <p class="note" id="waitNote"></p>
+  <div class="panel exam" id="waitStage" data-state="talk">
+    <div class="ex">
+      <div class="av" id="waitFace" role="img" aria-label="面接官" data-pose="listen"><span class="fman">👨‍💼</span><span class="fbadge" id="waitBadge">👂</span></div>
+      <div class="exr"><div class="nm">面接官<small id="waitProg"></small></div>
+        <div class="status"><span class="dot"></span><span id="waitTurnHead">いまは聞く番</span></div></div>
+    </div>
+    <ul class="steps" id="waitSteps"></ul>
+  </div>
+  <div class="panel guide" id="waitBox">
+    <div class="gh"><span class="who2">ガイド</span><span class="sec" id="waitSec">深掘り</span></div>
+    <p class="todo" id="waitTurnSub"></p>
+    <p class="note" id="waitNote"></p>
+    <div class="speaking" id="waitSpeaking"></div>
+  </div>
+  <div class="dock"><div class="wrap">
+    <div class="mini" id="waitMini"><span class="mk" id="waitMk">聞く番</span><span class="mt" id="waitLeftSub"></span></div>
+    <div class="in"><button class="primary" id="waitBtn" type="button" disabled>少し待ってください</button></div>
+  </div></div>
 </section>
 
 <!-- ふり返り・AIの講評 -->
 <section id="scrReview" class="hidden">
-  <h1 id="revTitle">ふり返り</h1>
+  <div class="rhero"><div class="top"><div class="ring" id="revRing"><div><b id="revN"></b><small>答えた質問</small></div></div>
+    <div style="min-width:0"><span class="rbadge" id="revBadge"></span><h2 id="revTitle">ふり返り</h2><p id="revLead"></p></div></div>
+    <div class="stamps" id="revStamps"></div></div>
   <div class="speaking" id="revSpeaking"></div>
-  <p class="note" id="revLead"></p>
   <div id="revList"></div>
   <div id="revAi"></div>
-  <div id="revBtns"></div>
+  <div id="revBtns" class="vbtns"></div>
 </section>
 
 <!-- 志願理由書 -->
 <section id="scrShigan" class="hidden">
-  <h1>志願理由書を声に出して読む</h1>
-  <div class="box">
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-oto"/></svg>志願理由書を声に出して読む</h2>
     <p>書いた志願理由書の<b>本文だけ</b>を、声に出して読みます。文字になって、面接の深掘りの質問に使われます（「志願理由書に書いたことを、もう少しくわしく…」など）。</p>
     <p class="note">名前・中学校名・受検番号の欄は読まないでください。写真は使いません。回数には数えません。読む練習にもなります。</p>
+    <button class="primary big" id="btnShiganRead" type="button"><svg class="i" aria-hidden="true"><use href="#c-mic"/></svg> 声に出して読む</button>
   </div>
-  <button class="btn main" id="btnShiganRead" type="button">🎙️ 声に出して読む<small>押してから読む。読み終わったら「答え終わった ▶」</small></button>
-  <h3>いま入っている志願理由書の文字</h3>
-  <p class="note">聞きまちがいは、ここで直せます。直したら「保存する」。</p>
-  <textarea id="shiganText" class="shiganTx" maxlength="1500" placeholder="まだ入っていません。「声に出して読む」か、ここに入力してください。"></textarea>
-  <p class="meta" id="shiganMeta"></p>
-  <div class="row"><button class="btn main" id="btnShiganSave" type="button" style="text-align:center">保存する</button></div>
+  <div class="panel">
+    <h2><svg class="i" aria-hidden="true"><use href="#c-naosu"/></svg>いま入っている文字</h2>
+    <p class="note">聞きまちがいは、ここで直せます。直したら「保存する」。</p>
+    <textarea id="shiganText" class="shiganTx" maxlength="1500" aria-label="志願理由書の文字" placeholder="まだ入っていません。「声に出して読む」か、ここに入力してください。"></textarea>
+    <p class="meta" id="shiganMeta"></p>
+    <button class="gold big" id="btnShiganSave" type="button">保存する</button>
+  </div>
 </section>
 
 <!-- 面接の流れ -->
 <section id="scrFlow" class="hidden">
-  <h1>面接の流れと答え方</h1>
-  <p class="note">細かい作法は、高校や中学校の指導で少しずつちがいます。<b>中学校の先生の指導を優先してください。</b></p>
-  <h2>入室から退室まで（よくある流れ）</h2>
-  <ol>
-    <li>ドアをノックする（3回）。「どうぞ」と言われたら「失礼します」と言って入る。</li>
-    <li>ドアを静かに閉め、面接官のほうを向いて一礼。</li>
-    <li>いすの横に立ち、中学校名・受検番号・名前を言う（言い方は指示に合わせる）。</li>
-    <li>「どうぞおかけください」と言われたら「失礼します」と言ってすわる。背すじをのばし、手はひざの上。</li>
-    <li>質問に答える。面接官の目を見て、はっきりした声で。</li>
-    <li>終わったら立ち上がり「ありがとうございました」と一礼。ドアの前でもう一度「失礼します」と一礼して出る。</li>
-  </ol>
-  <p class="note">高校によって、1人ずつの面接と、何人かいっしょの面接があります。各校の募集要項で確かめましょう。</p>
-  <h2>答えの型（どの質問にも使える）</h2>
-  <ol class="kata">
-    <li><b>結論</b>：聞かれたことに、最初の1文で答える。「私が◯◯高校を志望した理由は、◯◯だからです。」</li>
-    <li><b>具体例</b>：自分の体験を1つ。いつ・何をした・どうなった。数字があるとよい。</li>
-    <li><b>高校で</b>：それを高校でどう生かしたいか、で終える。</li>
-  </ol>
-  <h2>深掘りの質問</h2>
-  <p>本番の面接では、答えのあとに、その話をもう一歩くわしく聞かれます（例：「苦手な教科で、どんなところが難しいと感じますか。」）。このアプリでは、あなたの答えを AI が読んで、その質問のためによく聞かれる深掘りの質問の中から1つを選びます。</p>
-  <h2>ふり返りは「自分の言葉で書く」</h2>
-  <p>答えたあと、質問ごとに2つ書きます。<b>ここは声ではなく、文字で</b>書きましょう。</p>
-  <ul><li>本当は何を伝えたかったですか</li><li>伝えきれなかったところはありますか</li></ul>
-  <h2>AIのレポート</h2>
-  <p>練習が終わったら、AI が答えの記録を読んで、くわしいレポートを書きます（1〜2分）。画面で読めて、印刷の画面から PDF で保存できます。</p>
-  <ul>
-    <li><b>ひとこと</b>と、<b>5つの観点ごとの目安</b>（◎よくできている・○できている・△これから）</li>
-    <li><b>まず直したいポイント1つ</b>と、<b>できていたこと</b></li>
-    <li>質問ごとに：あなたの答えの要点 → ここを直す → <b>言い直しの例</b>（あなたが話したことだけで作り、足りない所は（　）になっています。自分の体験で埋めましょう）</li>
-    <li><b>次の練習で気をつけること</b>と、次に練習する1問</li>
-  </ul>
-  <p class="note">AIが見るのは、答えの中身と組み立て（質問に答えているか・結論が先か・理由と具体例があるか・長さ・志望校とのつながり・言葉づかい）だけです。気持ちや性格、合格できそうかは書きません。声を文字にするときの聞きまちがいは、直してから引いています。先生（小田木）に読んでほしいときは「講評をお願いします」を押します（2回まで）。</p>
-  <h2>5つの観点</h2>
-  <div id="flowKanten"></div>
-  <p class="note">志望校は「◯◯高校」と校名で呼びます（「本校」は面接官が自分の学校を呼ぶ言葉）。「貴校」と言うように教わったときは、中学校の指導に合わせましょう。</p>
-  <h2>困ったとき</h2>
-  <ul>
-    <li>質問が聞き取れなかったら：「申し訳ありません。もう一度お願いします。」</li>
-    <li>すぐに答えが出ないとき：「少し考えてもよろしいでしょうか。」と言って、落ち着いて考える。</li>
-    <li>知らないことを聞かれたら：知ったかぶりをせず、知っていることと自分の考えを正直に言う。</li>
-  </ul>
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-nyushitsu"/></svg>入室から退室まで（よくある流れ）</h2>
+    <p class="note">細かい作法は、高校や中学校の指導で少しずつちがいます。<b>中学校の先生の指導を優先してください。</b></p>
+    <ul class="flow">
+      <li><i>1</i>ドアをノックする（3回）。「どうぞ」と言われたら「失礼します」と言って入る。</li>
+      <li><i>2</i>ドアを静かに閉め、面接官のほうを向いて一礼。</li>
+      <li><i>3</i>いすの横に立ち、中学校名・受検番号・名前を言う（言い方は指示に合わせる）。</li>
+      <li><i>4</i>「どうぞおかけください」と言われたら「失礼します」と言ってすわる。背すじをのばし、手はひざの上。</li>
+      <li><i>5</i>質問に答える。面接官の目を見て、はっきりした声で。</li>
+      <li><i>6</i>終わったら立ち上がり「ありがとうございました」と一礼。ドアの前でもう一度「失礼します」と一礼して出る。</li>
+    </ul>
+    <p class="note">高校によって、1人ずつの面接と、何人かいっしょの面接があります。各校の募集要項で確かめましょう。</p>
+  </div>
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-hint"/></svg>答えの型（どの質問にも使える）</h2>
+    <ul class="flow">
+      <li><i>1</i><b>結論</b>：聞かれたことに、最初の1文で答える。「私が◯◯高校を志望した理由は、◯◯だからです。」</li>
+      <li><i>2</i><b>具体例</b>：自分の体験を1つ。いつ・何をした・どうなった。数字があるとよい。</li>
+      <li><i>3</i><b>高校で</b>：それを高校でどう生かしたいか、で終える。</li>
+    </ul>
+    <h3>深掘りの質問</h3>
+    <p>本番の面接では、答えのあとに、その話をもう一歩くわしく聞かれます（例：「苦手な教科で、どんなところが難しいと感じますか。」）。このアプリでは、あなたの答えを AI が読んで、その質問のためによく聞かれる深掘りの質問の中から1つを選びます。</p>
+  </div>
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-naosu"/></svg>ふり返りは「自分の言葉で書く」</h2>
+    <p>答えたあと、質問ごとに2つ書きます。<b>ここは声ではなく、文字で</b>書きましょう。</p>
+    <ul class="dotl"><li>本当は何を伝えたかったですか</li><li>伝えきれなかったところはありますか</li></ul>
+  </div>
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-koshi-report"/></svg>AIのレポート</h2>
+    <p>練習が終わったら、AI が答えの記録を読んで、くわしいレポートを書きます（1〜2分）。画面で読めて、印刷の画面から PDF で保存できます。</p>
+    <ul class="dotl">
+      <li><b>ひとこと</b>と、<b>5つの観点ごとの目安</b>（◎よくできている・○できている・△これから）</li>
+      <li><b>まず直したいポイント1つ</b>と、<b>できていたこと</b></li>
+      <li>質問ごとに：あなたの答えの要点 → ここを直す → <b>言い直しの例</b>（あなたが話したことだけで作り、足りない所は（　）になっています。自分の体験で埋めましょう）</li>
+      <li><b>次の練習で気をつけること</b>と、次に練習する1問</li>
+    </ul>
+    <p class="note">AIが見るのは、答えの中身と組み立て（質問に答えているか・結論が先か・理由と具体例があるか・長さ・志望校とのつながり・言葉づかい）だけです。気持ちや性格、合格できそうかは書きません。声を文字にするときの聞きまちがいは、直してから引いています。先生（小田木）に読んでほしいときは「講評をお願いします」を押します（2回まで）。</p>
+    <h3>5つの観点</h3>
+    <div id="flowKanten"></div>
+    <p class="note">志望校は「◯◯高校」と校名で呼びます（「本校」は面接官が自分の学校を呼ぶ言葉）。「貴校」と言うように教わったときは、中学校の指導に合わせましょう。</p>
+  </div>
+  <div class="panel">
+    <h2><svg class="bt" aria-hidden="true"><use href="#b-tsukaikata"/></svg>困ったとき</h2>
+    <ul class="dotl">
+      <li>質問が聞き取れなかったら：「申し訳ありません。もう一度お願いします。」</li>
+      <li>すぐに答えが出ないとき：「少し考えてもよろしいでしょうか。」と言って、落ち着いて考える。</li>
+      <li>知らないことを聞かれたら：知ったかぶりをせず、知っていることと自分の考えを正直に言う。</li>
+    </ul>
+  </div>
 </section>
 
 <!-- AIのレポート（画面で読む・印刷で PDF に保存。印刷ではこの画面だけ A4 に） -->
 <section id="scrReport" class="hidden">
-  <div class="rbar noprint"><button class="sbtn" id="repBack" type="button">← もどる</button><button class="sbtn main" id="repPrint" type="button">🖨 PDF で保存（印刷）</button></div>
+  <div class="arbar rbar noprint"><button class="ghost" id="repBack" type="button">◀ もどる</button><button class="primary" id="repPrint" type="button"><svg class="i" aria-hidden="true"><use href="#c-pdf"/></svg> PDF で保存（印刷）</button></div>
   <p class="note noprint" id="repHowto">「PDF で保存」を押すと印刷の画面が開きます。送り先（プリンター）を「PDF に保存」にすると、PDF になります（A4）。</p>
   <div id="repBody"></div>
 </section>
 
 <!-- わたしの記録 -->
 <section id="scrRec" class="hidden">
-  <h1>わたしの記録</h1>
-  <div id="recSummary" class="box"></div>
+  <div class="panel"><h2><svg class="bt" aria-hidden="true"><use href="#b-seiseki"/></svg>わたしの記録</h2><div id="recSummary"></div></div>
   <div id="recList"></div>
 </section>
 
 </main>
-<div id="toast" class="toast hidden"></div>
+<footer>KATEKYO学院　面接練習（中3・高校入試）試作版</footer>
+<div id="toast" class="toast hidden" role="status"></div>
 <script src="questions.js"></script>
 <script src="voices.js"></script>
 <script src="config.js"></script>
@@ -453,6 +637,8 @@ ol.ai3 li b{display:block;font-size:13px;color:var(--sub)}
 "use strict";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const ic = (n) => `<svg class="i" aria-hidden="true"><use href="#c-${n}"/></svg>`;    // 文の中の線のアイコン
+const bt = (n) => `<svg class="bt" aria-hidden="true"><use href="#b-${n}"/></svg>`;   // タイル型のアイコン
 const Q = window.KMC3_Q, QMAP = Object.fromEntries(Q.map(q => [q.id, q]));
 const KATA = window.KMC3_KATA || [];
 const EXAM = { public:"公立（前期）", private:"私立（推薦）", both:"両方・未定" };
@@ -536,9 +722,10 @@ function show(id){
   cur = id;
   for (const s of SCR) $(s).classList.toggle("hidden", s !== id);
   $("btnHome").classList.toggle("hidden", id === "scrStart" || id === "scrHome");
+  document.body.classList.toggle("docked", id === "scrQ" || id === "scrIntro" || id === "scrWait");   // 下に固定のボタンがある画面
   window.scrollTo(0, 0);
 }
-$("hdSub").textContent = DEMO ? "試作版・見本の動き（AIなし・サーバーなし）" : "試作版";
+$("hdSub").textContent = DEMO ? "見本の動き（AIなし）" : "試作版";
 $("demoNote").classList.toggle("hidden", !DEMO);
 for (const v of document.querySelectorAll(".vendors")) v.textContent = CFG.vendors;
 $("btnHome").onclick = () => {
@@ -580,8 +767,9 @@ $("btnSwitch").onclick = () => { ME = null; SRV = null; $("agree").checked = fal
 // ===== ホーム =====
 function renderCounts(){
   const c = counts();
-  let h = `<div class="cnt"><b>面接練習</b>　残り <span class="big${c.left ? "" : " zero"}">${c.left}</span> 回 <span class="note">（${c.total}回分のうち）</span></div>
-    <div class="cnt"><b>小田木先生の講評</b>　あと <span class="big${c.kouhyouLeft ? "" : " zero"}">${c.kouhyouLeft}</span> 回 <span class="note">（練習のあと「講評をお願いします」を押したときだけ）</span></div>`;
+  let h = `<div class="stat"><div><span>面接練習（${c.total}回分のうち）</span>残り<b class="${c.left ? "" : "zero"}">${c.left}</b><span class="u">回</span></div>
+    <div><span>小田木先生の講評</span>あと<b class="${c.kouhyouLeft ? "" : "zero"}">${c.kouhyouLeft}</b><span class="u">回</span></div></div>
+    <p class="note" style="margin-bottom:0">先生の講評は、練習のあと「講評をお願いします」を押したときだけ使います。</p>`;
   if (DEMO) h += `<p class="note" style="margin:6px 0 0">見本の動き：回数は、この端末の中で数えています。<a class="lnk" id="demoReset">見本の回数をもとにもどす</a></p>`;
   $("cntBox").innerHTML = h;
   if ($("demoReset")) $("demoReset").onclick = () => { if (!confirm("見本の回数を、10回・講評2回にもどしますか？（記録は消えません）")) return; DB.demo[ME.code] = { used:0, kouhyou:0, reset:Date.now() }; save(); renderCounts(); };
@@ -614,7 +802,7 @@ function speak(text, onEnd, opt){
   opt = opt || {};
   stopSpeak();
   const tok = ++speakTok, el = opt.el || $("speaking");
-  const done = (ok) => { if (tok !== speakTok) return; el.textContent = ok === false ? "🔇 声を鳴らせませんでした。「🔊 もう一度聞く」を押すか、文字で読んでください。" : ""; if (onEnd) onEnd(ok !== false); };
+  const done = (ok) => { if (tok !== speakTok) return; el.textContent = ok === false ? "声を鳴らせませんでした。「もう一度聞く」を押すか、文字で読んでください。" : ""; if (onEnd) onEnd(ok !== false); };
   if (!opt.force && !voiceOnOpt()) { el.textContent = ""; if (onEnd) onEnd(false); return; }
   const src = VOICE[text];
   if (src) {
@@ -622,7 +810,7 @@ function speak(text, onEnd, opt){
       if (!AU) AU = new Audio();
       AU.onended = () => done(true); AU.onerror = () => done(false);
       AU.src = src;
-      el.textContent = "🔊 面接官が話しています…";
+      el.textContent = "";
       const p = AU.play();
       if (p && p.catch) p.catch(() => done(false));
     } catch(e) { done(false); }
@@ -633,7 +821,7 @@ function speak(text, onEnd, opt){
     const u = new SpeechSynthesisUtterance(text); u.lang = "ja-JP"; u.rate = 0.95;
     const v = speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang)); if (v) u.voice = v;
     u.onend = () => done(true); u.onerror = () => done(false);
-    el.textContent = "🔊 面接官が話しています（端末の声）…";
+    el.textContent = "";
     speechSynthesis.speak(u);
   } catch(e) { done(false); }
 }
@@ -641,7 +829,7 @@ function speakSeq(list, onEnd, opt){
   const go = (i) => { if (i >= list.length) { if (onEnd) onEnd(true); return; } speak(list[i], (ok) => { if (!ok) { if (onEnd) onEnd(false); return; } go(i + 1); }, opt); };
   go(0);
 }
-function stopSpeak(){ speakTok++; try { if (AU) { AU.onended = AU.onerror = null; AU.pause(); } } catch(e) {} try { if (TTS) speechSynthesis.cancel(); } catch(e) {} for (const id of ["speaking","introSpeaking","revSpeaking"]) if ($(id)) $(id).textContent = ""; }
+function stopSpeak(){ speakTok++; try { if (AU) { AU.onended = AU.onerror = null; AU.pause(); } } catch(e) {} try { if (TTS) speechSynthesis.cancel(); } catch(e) {} for (const id of ["speaking","introSpeaking","waitSpeaking","revSpeaking"]) if ($(id)) $(id).textContent = ""; }
 // iPhone：端末の声は、タップの中で一度起こしておく（深掘りの質問はタップの外で読むため）
 function unlockTTS(){ try { if (TTS) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e) {} }
 
@@ -649,28 +837,47 @@ function unlockTTS(){ try { if (TTS) { const u = new SpeechSynthesisUtterance(" 
 const POSE = { talk:"talk", you:"listen", think:"think", hi:"hi", bye:"bye", listen:"listen" };
 const BADGE = { talk:"🗣️", listen:"👂", think:"🤔", hi:"🙇", bye:"👋" };
 function setFace(pre, pose){ const f = $(pre + "Face"); if (!f) return; f.dataset.pose = pose; $(pre + "Badge").textContent = BADGE[pose] || BADGE.listen; }
+// 上の札の言葉／ガイドの1行／マイクの札／下のバーの札
 const STAGE_TX = {
-  talk:  ["いまは聞く番", "面接官が話しています。よく聞きましょう"],
-  you:   ["あなたの番", "話していいよ！　答え終わったら「答え終わった ▶」"],
-  think: ["面接官が考えています…", "少し待ってください"],
-  ready: ["準備しています…", "マイクの準備ができたら「あなたの番」になります"],
-  stop:  ["止まっています", "下の案内を読んでください"],
-  hi:    ["いまは聞く番", "面接官があいさつしています"],
-  bye:   ["面接はここまでです", "おつかれさまでした"],
-  intro: ["あなたの番", "中学校名・受検番号・名前を言いましょう（録音しません）"]
+  talk:  ["いまは聞く番", "面接官の質問を、よく聞きましょう。", "いまは聞く番です（話すのは、まだ待ちます）", "聞く番", "話し終わると、あなたの番です"],
+  you:   ["あなたの番", "面接官に向かって、声で答えましょう。終わったら「答え終わった」を押します。", "話していいよ！", "話していいよ！", ""],
+  press: ["あなたの番", "質問を読んだら、下の「答えはじめる」を押しましょう。", "「答えはじめる」を押すと、マイクがつきます", "まだ話さない", "ボタンを押してから話します"],
+  tap:   ["ボタンを押してください", "下の「タップして話しはじめる」を押してください。", "下のボタンを押してから話してください", "まだ話さない", "ボタンを押してから話します"],
+  think: ["考えています…", "少し待ってください。", "", "待つ番", "少し待ってください"],
+  ready: ["準備しています…", "マイクの準備ができたら「あなたの番」になります。", "マイクを準備しています…", "準備中", "マイクを準備しています"],
+  stop:  ["止まっています", "下の案内を読んでください。", "", "まだ話さない", "案内を読んでください"],
+  hi:    ["いまは聞く番", "面接官があいさつしています。よく聞きましょう。", "いまは聞く番です（話すのは、まだ待ちます）", "聞く番", "話し終わると、あなたの番です"],
+  bye:   ["面接はここまでです", "おつかれさまでした。このあと、ふり返りに進みます。", "", "退室", "このあと、ふり返りです"],
+  intro: ["あなたの番", "中学校名・受検番号・名前を、声に出して言いましょう。", "話していいよ！", "話していいよ！", ""]
 };
+const MIC_ID = { q:"micState", intro:"introMicState" };
 function setStage(pre, st, sub){
   const box = $(pre + "Stage"); if (!box) return;
-  box.className = "stage " + (st === "intro" ? "you" : st === "ready" || st === "stop" ? "think" : st);
+  box.dataset.state = st;
   setFace(pre, POSE[st] || "listen");
-  const t = STAGE_TX[st] || STAGE_TX.talk;
+  const t = STAGE_TX[st] || STAGE_TX.talk, on = st === "you" || st === "intro";
   $(pre + "TurnHead").textContent = t[0]; $(pre + "TurnSub").textContent = sub || t[1];
-  if (st !== "you" && st !== "intro") $(pre + "Left").classList.add("hidden");
+  if (MIC_ID[pre]) {
+    const m = $(pre + "Mic"); m.classList.toggle("hidden", !t[2]); m.classList.toggle("on", on); m.classList.toggle("tap", st === "tap");
+    $(MIC_ID[pre]).innerHTML = on ? `${ic("mic")} ${esc(t[2])}<small>${st === "intro" ? "（録音しません）" : engine() === "server" ? "（録音しています）" : "（聞いています）"}</small>` : esc(t[2]);
+  }
+  $(pre + "Mini").classList.toggle("on", on);
+  $(pre + "Mk").className = "mk" + (on ? " on" : ""); $(pre + "Mk").innerHTML = (on ? ic("mic") + " " : "") + esc(t[3]);
+  if (!on) { $(pre + "LeftSub").textContent = t[4]; if ($(pre + "Left")) $(pre + "Left").classList.add("hidden"); if (WV.pre === pre) waveStop(); }
 }
 function setLeft(pre, left, sub){
-  const el = $(pre + "Left"); el.classList.remove("hidden"); el.classList.toggle("low", left <= 10);
+  const el = $(pre + "Left"), low = left <= (pre === "intro" ? 5 : 10); el.classList.remove("hidden"); el.classList.toggle("low", low);
+  $(pre + "LeftLb").textContent = low ? "あと少し" : "残り";
   $(pre + "LeftNum").textContent = fmtSec(Math.max(0, left)); $(pre + "LeftSub").textContent = sub || "";
 }
+// 段の帯：本番＝入室・問1〜問5・退室／練習＝質問・深掘り・ふり返り。志願理由書を読むときは出さない
+function setSteps(pre, now){
+  const m = RUN ? RUN.mode : "";
+  const a = m === "honban" ? ["入室"].concat(RUN.list.map((x, i) => "問" + (i + 1)), ["退室"]) : m === "renshu" ? ["質問", "深掘り", "ふり返り"] : [];
+  $(pre + "Steps").classList.toggle("hidden", !a.length);
+  $(pre + "Steps").innerHTML = a.map((t, i) => `<li class="${i < now ? "done" : i === now ? "now" : ""}"${i === now ? ' aria-current="step"' : ""}>${t}</li>`).join("");
+}
+const stepNow = () => RUN.mode === "honban" ? RUN.i + 1 : RUN.phase === "deep" ? 1 : 0;
 // 答える時間の上限：めやすの上の1.5倍（自己PR 70秒→105秒・深掘り 40秒→60秒）。0 になったら自動で次へ。志願理由書は3分
 function limitOf(sec){ return RUN && RUN.mode === "shigan" ? 180 : Math.min(180, Math.round(sec[1] * 1.5)); }
 
@@ -691,13 +898,13 @@ function beginRun(mode, list){
   if (c.left <= 0 || (c.todayLeft != null && c.todayLeft <= 0)) { goHome(); return; }
   const session = { id:newId(), code:ME.code, exam:ME.exam, mode, start:new Date().toISOString(), end:null, upd:Date.now(), items:[], review:null, kouhyou:null, charged:false, care:false, sid:"", skey:"" };
   RUN = { mode, list, i:0, phase:"main", session, saved:false, pre:[], begin:null };
-  unlockTTS();
+  unlockTTS(); acWake();
   // サーバー：回の始まりを知らせる（待たずに進める。答えを送るときに待つ）。回数に数えるのは、答えを1つ入れたとき
   if (!DEMO) {
     const run = RUN;
     run.begin = api("begin", { id:ME.code, mode, exam:ME.exam, qids:list.map(x => x.qid) }).then(r => {
       if (r.ok) { session.sid = r.sid; session.skey = r.skey; applyStatus(r.status); if (run.saved) save(); return r; }
-      if (RUN === run) { quitQ(); goHome(); $("homeMsg").textContent = "⚠️ " + (r.error || "練習を始められませんでした"); }
+      if (RUN === run) { quitQ(); goHome(); $("homeMsg").textContent = (r.error || "練習を始められませんでした"); }
       return null;
     });
   }
@@ -711,15 +918,46 @@ async function sessionReady(s){
   if (RUN && RUN.session === s && RUN.begin) { await RUN.begin; return s.sid ? s : null; }
   return null;
 }
-let introT = 0;
-function introTurn(){
-  clearInterval(introT); setStage("intro", "intro");
-  let left = 15; setLeft("intro", left, "言えたら「言えた ▶」。0 になると自動で質問がはじまります");
-  introT = setInterval(() => { if (cur !== "scrIntro") { clearInterval(introT); return; } left--; setLeft("intro", left, "言えたら「言えた ▶」。0 になると自動で質問がはじまります"); if (left <= 0) { clearInterval(introT); $("btnIntroNext").click(); } }, 1000);
+let introT = 0, introTk = 0, introHid = false;
+// 入室のあいさつ：録音も記録もしない。声の大きさの波形を見せるためだけにマイクを開け、質問の声の前に放す
+async function introTurn(){
+  clearInterval(introT); const tk = ++introTk; introHid = false; setStage("intro", "ready");
+  await Promise.race([introMic(tk), sleep(8000)]);   // マイクの「許可」を押している間は、残り時間を数えない
+  if (tk !== introTk || cur !== "scrIntro") return;
+  setStage("intro", "intro");
+  if (micLive() && !WV.tm) waveStart("intro", micStream);
+  introWaveUi(micLive());
+  const sub = "0 になると自動で質問へ";
+  let left = 15; setLeft("intro", left, sub);
+  setTimeout(() => { if (tk === introTk && cur === "scrIntro") try { document.querySelector("#scrIntro .say").scrollIntoView({ block:"nearest" }); } catch(e) {} }, 120);   // 低い画面（375×548 など）でも「言ってみよう」を帯の上に出す。残り時間が出て帯の高さが決まってから（見直し13 #1）
+  introT = setInterval(() => { if (cur !== "scrIntro" || tk !== introTk) { clearInterval(introT); return; } left--; setLeft("intro", left, sub); if (left <= 0) { clearInterval(introT); $("btnIntroNext").click(); } }, 1000);
 }
-function showIntro(){ $("introText").textContent = LINES.start || ""; show("scrIntro"); setStage("intro", "hi"); clearInterval(introT); speak(LINES.start, () => introTurn(), { el:$("introSpeaking") }); }
-$("btnIntroSay").onclick = () => { clearInterval(introT); setStage("intro", "hi"); speak(LINES.start, () => introTurn(), { el:$("introSpeaking"), force:true }); };
-$("btnIntroNext").onclick = () => { clearInterval(introT); if (!RUN) return; RUN.pre = LINES.begin ? [LINES.begin] : []; showQ(); };
+async function introMic(tk){
+  if (!CAN_GUM || engine() === "none" || (engine() === "browser" && IS_IOS)) return;
+  try { await openMic(); } catch(e) { return; }   // 許可されないとき：波形なしで進む（案内は、質問の番で出す）
+  if (tk !== introTk || cur !== "scrIntro") { if (!voiceOn) releaseMic(); return; }
+  if ($("introStage").dataset.state === "intro" && !WV.tm) { waveStart("intro", micStream); introWaveUi(true); }   // 8秒より後に許可された
+}
+// マイクを開けられないとき（許可しない・iPhone の見本の動き・許可の画面のまま）は、動かない波形を出さず、案内も切りかえる（見直し12 #2）
+function introWaveUi(on){
+  if (!on) waveShow("intro", false);
+  $("introAgain").innerHTML = on ? "<b>ここは録音せず、記録もしません。</b>マイクは、声の大きさを波の形で見せるためだけに使います。"
+    : "<b>ここは録音せず、記録もしません。</b>声に出して言ってみましょう。";
+}
+function introSpeak(force){
+  introTk++; clearInterval(introT); releaseMic(); $("introLive").classList.add("hidden");
+  setStage("intro", "hi"); speak(LINES.start, () => introTurn(), { el:$("introSpeaking"), force });
+}
+function showIntro(){ $("introText").textContent = LINES.start || ""; $("btnIntroNext").disabled = false; show("scrIntro"); setSteps("intro", 0); introSpeak(false); }
+$("btnIntroSay").onclick = () => introSpeak(true);
+$("btnIntroNext").onclick = async () => {
+  if (!RUN || cur !== "scrIntro") return;
+  const run = RUN, had = !!micStream;
+  introTk++; clearInterval(introT); stopSpeak(); releaseMic();
+  RUN.pre = LINES.begin ? [LINES.begin] : [];
+  if (had && IS_ANDROID) { $("btnIntroNext").disabled = true; setStage("intro", "talk", "質問がはじまります。"); await sleep(400); if (RUN !== run || cur !== "scrIntro") return; }   // マイクを放した直後は、声の大きさが通話の扱いのままになる（T-25）
+  showQ();
+};
 function saveRun(){
   if (!RUN || RUN.mode === "shigan" || !RUN.session.items.length) return;
   RUN.session.upd = Date.now();
@@ -735,7 +973,7 @@ function renderPick(){
     h += `<h2>${esc(c)}</h2>`;
     for (const q of Q.filter(q => q.cat === c)) {
       const n = answeredCount(q.id);
-      h += `<button type="button" data-q="${q.id}"><span>${esc(q.q)}${q.tag === "private" ? '<span class="tag">私立の推薦で多い</span>' : ""}</span><span class="cnt${n ? " done" : ""}">${n ? "✔ " + n + "回" : "まだ"}</span></button>`;
+      h += `<button type="button" data-q="${q.id}"><span>${esc(q.q)}${q.tag === "private" ? '<span class="tag">私立の推薦で多い</span>' : ""}</span><span class="cnt${n ? " done" : ""}">${n ? n + "回" : "まだ"}</span></button>`;
     }
   }
   $("pickList").innerHTML = h;
@@ -753,9 +991,10 @@ function secOf(it){ return it.qid === "_shigan" ? [40, 150] : it.deep === true |
 function showQ(){
   const it = RUN.list[RUN.i], deep = RUN.phase === "deep", text = curText(), shigan = RUN.mode === "shigan";
   $("qProg").textContent = shigan ? "志願理由書を声に出して読む" : (RUN.mode === "honban" ? `本番モード　${RUN.i + 1} / ${RUN.list.length}` : "練習モード") + (deep ? "　深掘りの質問" : "");
+  setSteps("q", stepNow());
   $("qCat").textContent = deep ? `深掘り（${it.cat}）` : it.cat;
   $("qText").textContent = text;
-  $("qWho").textContent = shigan ? "読む" : "質問";
+  $("qWho").textContent = shigan ? "読む" : deep ? "もう1つ" : "質問";
   $("qTag").innerHTML = deep ? (RUN.deepQ.by === "ai" ? '<span class="aitag">AIが選んだ質問</span>' : '<span class="sample">見本：AIではなく決まった選び方</span>') : "";
   // 本番モードで声が使えるときは、本番のように質問の文字を隠す（「質問を文字で見る」で出せる）
   const hide = RUN.mode === "honban" && voiceOnOpt() && (!!VOICE[text] || TTS);
@@ -765,16 +1004,16 @@ function showQ(){
   $("qHint").classList.add("hidden");
   $("btnHint").classList.toggle("hidden", RUN.mode !== "renshu" || deep);
   const q = QMAP[it.qid];
-  $("qHint").innerHTML = q ? `<b>答えの型</b><ol class="kata">${q.kata.map(k => `<li>${esc(k)}</li>`).join("")}</ol><p class="note">面接官が見ていること：${esc(q.aim)}</p>` : "";
+  $("qHint").innerHTML = q ? `<b>${ic("hint")} 答えの型</b><ol class="kata">${q.kata.map(k => `<li>${esc(k)}</li>`).join("")}</ol><p class="note">面接官が見ていること：${esc(q.aim)}</p>` : "";
   $("btnSay").classList.toggle("hidden", shigan);
-  $("btnSkip").textContent = shigan ? "やめる（志願理由書の画面にもどる）" : "答えられない（とばす）";
+  $("btnSkip").textContent = shigan ? "やめる（もどる）" : "答えられない（とばす）";
   const sec = secOf(deep ? { deep:true } : it);
   $("chooseNote").textContent = shigan ? "本文だけを、ゆっくり声に出して読みます（名前・中学校名の欄は読みません）。" : `「答えはじめる」を押すと、あなたの番になります。めやすは${sec[0]}〜${sec[1]}秒です。` + (RUN.mode === "honban" ? "（本番のように、ヒントなしで答えます）" : "");
   setAnsMode(shigan ? "choose" : "listen");
   const e = engine();
   $("voiceErr").textContent = e === "none" ? SR_MSG.none : srNotice;
   show("scrQ");
-  if (shigan) { setStage("q", "you", "本文だけを、ゆっくり声に出して読みましょう"); setFace("q", "listen"); return; }
+  if (shigan) { setStage("q", "press", "「答えはじめる」を押してから、本文だけを、ゆっくり声に出して読みましょう。"); return; }
   setStage("q", "talk");
   const pre = RUN.pre || []; RUN.pre = [];
   const tok = ++turnTok;
@@ -784,7 +1023,7 @@ function showQ(){
     if (ok) { beginTurn(); return; }
     // 声を鳴らさない設定・鳴らせなかった：質問を文字で出し、読んでから「答えはじめる」（見直し9 #12）
     if (hide) showQText();
-    setAnsMode("choose"); setStage("q", "you", "質問を読んだら「答えはじめる」");
+    setAnsMode("choose"); setStage("q", "press");
   });
 }
 // 面接官が話し終わったら、ボタンを押さずに「あなたの番」（録音・音声認識）をはじめる。声が使えない端末は「答えはじめる」のボタン
@@ -792,7 +1031,7 @@ let turnTok = 0, startWatch = 0;
 function beginTurn(){
   if (!RUN || cur !== "scrQ" || voiceOn) return;
   if (document.hidden) { RUN.again = true; return; }   // 隠れている間は始めない。もどったらこの質問をもう一度（見直し10 #3）
-  if (engine() === "none") { setAnsMode("choose"); setStage("q", "you", "この端末では声で答えられません"); return; }
+  if (engine() === "none") { setAnsMode("choose"); setStage("q", "stop", "この端末では、声で答えられません。"); return; }
   if (engine() === "server") startRec(); else startVoice();
 }
 function showQText(){ $("qText").classList.remove("hidden"); $("qHidden").classList.add("hidden"); $("btnShowQ").classList.add("hidden"); }
@@ -804,7 +1043,12 @@ function setAnsMode(m){
   $("ansChoose").classList.toggle("hidden", m !== "choose");
   $("ansVoice").classList.toggle("hidden", m !== "voice");
   $("ansDone").classList.toggle("hidden", m !== "done");
-  if (m !== "voice") $("btnStop").classList.add("hidden");   // 「答え終わった」は録音・認識が始まってから（startTimer）出す
+  // 下のバーの主ボタンは、いつも1つ。「答え終わった」は、録音・認識が始まるまで（startTimer）押せない
+  $("btnStop").disabled = true;
+  $("btnStop").classList.toggle("hidden", m === "choose" || m === "done");
+  $("btnTalk").classList.add("hidden");
+  $("btnVoice").classList.toggle("hidden", m !== "choose");
+  $("btnNext").classList.toggle("hidden", m !== "done"); $("btnRedo").classList.toggle("hidden", m !== "done");
   $("btnSkip").classList.toggle("hidden", m === "wait" || (m === "voice" && RUN && RUN.mode === "shigan"));
   $("btnVoice").disabled = engine() === "none";
   if (m === "choose" || m === "listen") { ansVal = ""; ansSec = null; }
@@ -813,16 +1057,17 @@ function setAnsMode(m){
 function openDone(st, note){
   if (st === "wait" && RUN && RUN.mode !== "shigan") { setAnsMode("wait"); setStage("q", "think", "声を受け取っています…"); return; }
   setAnsMode("done");
-  if (RUN && RUN.mode !== "shigan") setStage("q", st === "ok" ? "think" : "stop", st === "ng" ? "声が聞き取れませんでした" : "");
+  if (RUN && RUN.mode === "shigan") setStage("q", st === "ng" ? "stop" : "think", st === "wait" ? "声を受け取っています…" : st === "ok" ? "「この答えで次へ」を押すと、志願理由書の欄に入ります。" : "もう一度、読んでください。");
+  if (RUN && RUN.mode !== "shigan") setStage("q", st === "ok" ? "think" : "stop", st === "ng" ? "下の「もう一度答える」を押してください。" : "");
   $("btnNext").classList.toggle("hidden", st === "ng" && RUN && RUN.mode !== "shigan");
   const d = $("doneState");
   d.className = "done" + (st === "ok" ? "" : " " + st);
-  d.textContent = st === "wait" ? "⏳ 声を受け取っています…" : st === "ok" ? "✅ 答えを受け取りました" + (ansSec != null ? `（話した時間 ${fmtSec(ansSec)}）` : "") : "⚠️ 声が聞き取れませんでした";
+  d.innerHTML = st === "wait" ? ic("tokei") + " 声を受け取っています…" : st === "ok" ? ic("sumi") + " 答えを受け取りました" + (ansSec != null ? `（話した時間 ${fmtSec(ansSec)}）` : "") : ic("warn") + " 声が聞き取れませんでした";
   $("doneNote").textContent = note || "";
   $("btnNext").disabled = st !== "ok" || !ansVal;
 }
 function fmtSec(s){ s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-$("btnRedo").onclick = () => { upTok++; $("voiceErr").textContent = srNotice; if (RUN && RUN.mode !== "shigan" && engine() !== "none") { setAnsMode("listen"); beginTurn(); } else setAnsMode("choose"); };
+$("btnRedo").onclick = () => { upTok++; $("voiceErr").textContent = srNotice; if (RUN && RUN.mode !== "shigan" && engine() !== "none") { setAnsMode("listen"); beginTurn(); } else { setAnsMode("choose"); setStage("q", "press", RUN && RUN.mode === "shigan" ? "「答えはじめる」を押してから、本文だけを、ゆっくり声に出して読みましょう。" : ""); } };
 $("btnNext").onclick = () => { const t = ansVal.trim(); if (!t) return; record({ text:t, src:"voice", edited:false, sec:ansSec }); };
 $("btnSkip").onclick = () => { if (voiceOn) stopVoice(true); releaseMic(); turnTok++; record({ text:"", src:"skip", edited:false, sec:null }); };
 
@@ -854,14 +1099,14 @@ function nextMain(){
   if (RUN.i < RUN.list.length) { showQ(); return; }
   const s = RUN.session, honban = RUN.mode === "honban";
   s.end = new Date().toISOString(); saveRun();
-  releaseMic(); unwake();
+  releaseMic(true); unwake();
   if (!honban || !LINES.end) { showReview(s, true); return; }
   // 本番モードの終わり：面接官のあいさつ（退室）→ ふり返り
-  $("waitProg").textContent = "本番モード　退室"; $("waitNote").textContent = "";
-  $("waitBox").classList.add("hidden");
-  show("scrWait"); setStage("wait", "bye");
+  $("waitProg").textContent = "本番モード　退室"; $("waitNote").textContent = LINES.end;
+  $("waitSec").textContent = "退室"; $("waitBtn").textContent = "ふり返りに進みます";
+  show("scrWait"); setSteps("wait", RUN.list.length + 1); setStage("wait", "bye");
   const run = RUN;
-  speak(LINES.end, () => { if (RUN === run && cur === "scrWait") showReview(s, true); }, { el:$("waitNote") });
+  speak(LINES.end, () => { if (RUN === run && cur === "scrWait") showReview(s, true); }, { el:$("waitSpeaking") });
 }
 // 見本の動きの「1回」：答えを1つ入れたときに数える（サーバーのときはサーバーが数える）
 function chargeLocal(s){ if (!DEMO || s.charged) return; s.charged = true; demoRec().used++; save(); }
@@ -880,10 +1125,9 @@ let deepTok = 0;
 async function fetchDeep(item, idx){
   const tok = ++deepTok, run = RUN;
   $("waitProg").textContent = $("qProg").textContent;
-  $("waitText").textContent = "あなたの答えを聞いて、次の質問を考えています";
+  $("waitSec").textContent = "深掘り"; $("waitBtn").textContent = "少し待ってください";
   $("waitNote").textContent = DEMO ? "見本の動き：AIではなく、決まった選び方で質問を選びます。" : "";
-  $("waitBox").classList.add("hidden");
-  show("scrWait"); setStage("wait", "think", "あなたの答えを聞いて、次の質問を考えています");
+  show("scrWait"); setSteps("wait", stepNow()); setStage("wait", "think", "面接官が、あなたの答えを聞いて、次の質問を考えています。");
   let d;
   if (DEMO) { await sleep(700); d = sampleDeep(item); }
   else {
@@ -913,22 +1157,30 @@ function sampleDeep(item){
   else if (SHIGAN_IDS.includes(item.qid) && myShigan() && myShigan().text) return { q:k("k24").t, kata:"k24", by:"sample" };
   return { q:c.t, kata:"f" + c.i, by:"sample" };
 }
-function quitQ(){ stopVoice(true); releaseMic(); unwake(); turnTok++; stopSpeak(); upTok++; deepTok++; if (RUN) saveRun(); RUN = null; }
+function quitQ(){ introTk++; clearInterval(introT); stopVoice(true); releaseMic(true); unwake(); turnTok++; stopSpeak(); upTok++; deepTok++; if (RUN) saveRun(); RUN = null; }
 
 // レポートの上のボタンの帯は、上の帯（header）のすぐ下に止める。header は幅で1〜2行になるので高さを測る（見直し #3）
 (function(){ const h = document.querySelector("header"); if (!h) return;
   const set = () => document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
   set(); addEventListener("resize", set); if (window.ResizeObserver) new ResizeObserver(set).observe(h); })();
+// 下に固定のボタンの帯は、文字の折り返しで高さが変わる。ページの下の余白をその高さに合わせて、最後のボタン（とばす など）が帯の下に隠れないようにする（12/22 テストで見つけた）
+(function(){ const docks = [...document.querySelectorAll(".dock")]; if (!docks.length) return;
+  const set = () => { const d = docks.find(x => x.getClientRects().length > 0); if (d) document.documentElement.style.setProperty("--dk", d.offsetHeight + "px"); };
+  set(); addEventListener("resize", set); if (window.ResizeObserver) { const ro = new ResizeObserver(set); docks.forEach(d => ro.observe(d)); } })();
 
 // ===== 声で答える =====
 // サーバーがあるとき：録音 → KATEKYO のサーバー → OpenAI（gpt-transcribe）で文字に。
 // サーバーがないとき・文字にできなかったあと：ブラウザの音声認識（Web Speech API）。どちらも使えないときは、開き方（Safari・Chrome）を案内する。
 const SRC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-const CAN_REC = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const CAN_GUM = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+const CAN_REC = CAN_GUM && !!window.MediaRecorder;
 const REC_MIME = (() => { if (!CAN_REC) return ""; for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch(e) {} } return ""; })();
 // 「PC版サイト」の Android は UA に Android が出ないので、タッチのある Linux も Android とみなす（P-13・見直し9 #13）
 const IS_ANDROID = /Android/i.test(navigator.userAgent || "") || !!(navigator.userAgentData && /Android/i.test(navigator.userAgentData.platform || "")) || (/Linux/i.test(navigator.platform || "") && !/CrOS/.test(navigator.userAgent || "") && (navigator.maxTouchPoints || 0) > 0);
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "") || (/Mac/.test(navigator.platform || "") && (navigator.maxTouchPoints || 0) > 1);
 const SR_CONT = !IS_ANDROID;
+// パソコンの Chrome 135〜は、音声認識に「開いてあるマイク」を渡せる → 波形と認識が同じマイクを使う（2回取らない）。スマホは、同時に開くと認識が止まるので渡さない
+const SR_TRACK = !IS_ANDROID && !IS_IOS && CAN_GUM && ((navigator.userAgentData && navigator.userAgentData.brands) || []).some(b => b.brand === "Chromium" && Number(b.version) >= 135);
 const OPEN_HINT = "iPhone は Safari、Android・パソコンは Chrome で開いてください。";
 const SR_MSG = {
   none: "この端末（ブラウザ）では声で答えられません。" + OPEN_HINT,
@@ -947,10 +1199,72 @@ const REC_MSG = {
   fail: "録音を始められませんでした。"
 };
 const HARD = ["not-allowed", "service-not-allowed", "audio-capture", "language-not-supported"];
-let srNotice = "", trOff = false, micStream = null, mrec = null, upTok = 0;
+let srNotice = "", trOff = false, micStream = null, micWait = null, srTrack = false, noTrack = false, srGot = false, mrec = null, upTok = 0;
 let rec = null, voiceOn = false, finalTx = "", interimTx = "", srFails = 0, quick = 0, tapped = false, listening = false;
 function engine(){ if (!DEMO && CAN_REC && !trOff) return "server"; return SRC ? "browser" : "none"; }
-$("btnVoice").onclick = () => { if (engine() === "server") startRec(); else startVoice(); };
+$("btnVoice").onclick = () => { acWake(); if (engine() === "server") startRec(); else startVoice(); };
+
+// --- 声の大きさの波形（2026-12-21 まっさん「声出したよっていう波長みたいなの」）---
+// 録音と同じマイクの流れ（micStream）の音の大きさを、50ms ごとに棒の長さにする。まん中が今、外がわが少し前。だまっていれば点のまま。
+// マイクの流れを使えない形（スマホのブラウザの音声認識＝見本の動き）は、認識から「声が届いた」知らせが来るたびに棒がのびて、縮む。
+// 動かせないとき（AudioContext が止まっている・作れない）は波形を隠すだけで、録音と進行は止めない。
+const WV = { ac:null, src:null, an:null, g:null, buf:null, hist:[], tm:0, kick:0, heard:0, loud:0, pre:"" };
+const WAVE_FLOOR = 0.012;   // これより小さい音（まわりの音）では動かさない
+for (const [id, n] of [["qWave", 23], ["qWaveS", 9], ["introWave", 23], ["introWaveS", 9]]) $(id).innerHTML = "<i></i>".repeat(n);
+const waveLv = (rms) => Math.pow(Math.min(1, Math.max(0, rms - WAVE_FLOOR) / 0.14), 0.55);
+function acWake(){   // 押したときに呼ぶ（スマホは、押したときでないと動き出せない）
+  try {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    // Android は声の出口を開かない形で作る（面接官の声の大きさが変わらないように・T-25）
+    if (!WV.ac) { try { WV.ac = IS_ANDROID ? new C({ sinkId:{ type:"none" } }) : new C(); } catch(e) { WV.ac = new C(); } }
+    if (WV.ac.state !== "running") { const p = WV.ac.resume(); if (p && p.catch) p.catch(() => {}); }
+  } catch(e) {}
+}
+function waveShow(pre, on){ $(pre + "Wave").classList.toggle("hidden", !on); $(pre + "WaveS").classList.toggle("hidden", !on); }
+function waveDraw(pre){
+  for (const [id, H, m] of [[pre + "Wave", 40, 5], [pre + "WaveS", 26, 4]]) {
+    const b = $(id).children, c = (b.length - 1) / 2;
+    for (let k = 0; k < b.length; k++) b[k].style.height = Math.max(m, Math.round((WV.hist[Math.abs(k - c)] || 0) * H)) + "px";
+  }
+}
+function waveStart(pre, stream){
+  waveStop(); WV.pre = pre; WV.hist = []; WV.kick = WV.heard = WV.loud = 0;
+  if (stream) {
+    acWake();
+    try {
+      WV.src = WV.ac.createMediaStreamSource(stream); WV.an = WV.ac.createAnalyser(); WV.an.fftSize = 1024; WV.buf = new Float32Array(WV.an.fftSize);
+      WV.g = WV.ac.createGain(); WV.g.gain.value = 0; WV.src.connect(WV.an); WV.an.connect(WV.g); WV.g.connect(WV.ac.destination);
+    } catch(e) { WV.an = null; }
+    if (!WV.an) { waveShow(pre, false); return; }
+  }
+  waveShow(pre, true); waveDraw(pre);
+  const t0 = Date.now();
+  WV.tm = setInterval(() => {
+    let lv = 0;
+    if (WV.an) {
+      if (WV.ac.state !== "running") { if (Date.now() - t0 > 800) waveShow(pre, false); return; }
+      try { WV.an.getFloatTimeDomainData(WV.buf); } catch(e) { waveStop(); waveShow(pre, false); return; }
+      waveShow(pre, true);
+      let s = 0; for (const v of WV.buf) s += v * v;
+      lv = waveLv(Math.sqrt(s / WV.buf.length));
+      if (lv > 0.2) { WV.loud++; if (++WV.heard === 4) waveHeard(); }
+      if (srTrack && !srGot && WV.loud > 50) { srDeaf(); return; }
+    } else { WV.kick *= 0.86; lv = WV.kick < 0.06 ? 0 : WV.kick; }
+    WV.hist.unshift(lv); WV.hist.length = Math.min(WV.hist.length, 13);
+    waveDraw(pre);
+  }, 50);
+}
+function waveStop(){
+  clearInterval(WV.tm); WV.tm = 0;
+  for (const n of ["src", "an", "g"]) { try { if (WV[n]) WV[n].disconnect(); } catch(e) {} WV[n] = null; }
+  if (WV.pre) { WV.hist = []; waveDraw(WV.pre); }
+  try { if (WV.ac && WV.ac.state === "running") { const p = WV.ac.suspend(); if (p && p.catch) p.catch(() => {}); } } catch(e) {}
+}
+function waveKick(v){ if (WV.tm && !WV.an) WV.kick = Math.max(WV.kick, Math.min(1, v)); }
+function waveHeard(){ if (WV.pre === "q") showLive(); else { $("introLive").textContent = "声が届いています"; $("introLive").className = "live heard"; } }
+// 渡したマイクを認識が聞いていない（声は出ているのに、2.5秒たっても認識が何も返さない）→ 認識に自分でマイクを開かせる
+function srDeaf(){ noTrack = true; srTrack = false; releaseMic(true); const r = rec; if (r) { try { r.abort(); } catch(e) {} } }
+
 // 「話していいよ」（録音・認識が始まった）から数える。残り時間を出し、0 になったら自動で「答え終わった」
 function startTimer(){
   if (tStart) return;
@@ -958,13 +1272,12 @@ function startTimer(){
   const sec = secOf(RUN.phase === "deep" ? { deep:true } : RUN.list[RUN.i]), lim = limitOf(sec);
   const sub = RUN.mode === "shigan" ? "" : `めやす ${sec[0]}〜${sec[1]}秒`;
   clearTimeout(startWatch);
-  $("btnStop").classList.remove("hidden");
-  setStage("q", "you", RUN.mode === "shigan" ? "本文だけを、ゆっくり声に出して読みましょう" : "");
+  $("btnStop").disabled = false; $("btnStop").classList.remove("hidden"); $("btnTalk").classList.add("hidden");
+  setStage("q", "you", RUN.mode === "shigan" ? "本文だけを、ゆっくり声に出して読みましょう。終わったら「答え終わった」を押します。" : "");
   setLeft("q", lim, sub);
   clearInterval(tTimer);
   tTimer = setInterval(() => {
     const s = (Date.now() - tStart) / 1000;
-    $("timer").textContent = fmtSec(s);
     setLeft("q", Math.ceil(lim - s), sub);
     if (s >= lim) stopVoice(false);
   }, 250);
@@ -972,8 +1285,7 @@ function startTimer(){
 function voiceStartUi(){
   stopSpeak(); upTok++;
   voiceOn = true; tStart = 0; ansVal = ""; turnTok++;
-  setAnsMode("voice");
-  $("btnStop").classList.add("hidden");
+  setAnsMode("voice"); $("live").textContent = ""; $("live").className = "live";
   setStage("q", "ready");
   // タップなしで始めたマイク・音声認識が返らないとき（8秒）：ボタンで始める形にする（見直し9 #9）
   clearTimeout(startWatch);
@@ -984,21 +1296,31 @@ function voiceStartUi(){
     const r = rec; rec = null; if (r) { r.stopped = true; r.onDone = null; try { r.abort(); } catch(e) {} }   // 止まったままの認識を捨ててから、タップで始める（見直し10 #1）
     tapped = false; needTap();
   }, 8000);
-  $("btnTalk").classList.add("hidden");
-  $("timer").textContent = "0:00"; $("timer").classList.remove("over");
 }
 // --- 録音（サーバーで文字に）---
-// Android は、マイクを開けている間スマホを「通話」の扱いにして面接官の声の大きさが変わるので、答えるたびに放す（CHECKLIST T-25）。iPhone は開けたまま
-function releaseMic(){ if (!IS_ANDROID || !micStream) return; try { micStream.getTracks().forEach(t => t.stop()); } catch(e) {} micStream = null; }
+// Android は、マイクを開けている間スマホを「通話」の扱いにして面接官の声の大きさが変わるので、答えるたびに放す（CHECKLIST T-25）。
+// そのほかの端末の録音は、番ごとに「許可」を聞かれないように、放さずに音を切っておく（面接官が話す間は聞いていない）。練習が終わったら（all）どの端末でも放す
+const MIC_OPT = { audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } };
+function releaseMic(all){
+  waveStop();
+  if (!micStream) return;
+  const keep = !all && !IS_ANDROID && engine() === "server";
+  try { micStream.getTracks().forEach(t => { if (keep) t.enabled = false; else t.stop(); }); } catch(e) {}
+  if (!keep) micStream = null;
+}
+// マイクを開ける。入室のあいさつ・録音・波形が、同じ1本を使う（同時に2回開けない）
+function openMic(){
+  if (micLive()) { try { micStream.getTracks().forEach(t => { t.enabled = true; }); } catch(e) {} return Promise.resolve(micStream); }
+  if (!micWait) micWait = navigator.mediaDevices.getUserMedia(MIC_OPT).then(s => { micWait = null; return micStream = s; }, e => { micWait = null; throw e; });
+  return micWait;
+}
 const micLive = () => !!(micStream && micStream.getAudioTracks().some(t => t.readyState === "live"));
 async function startRec(){
   voiceStartUi();
-  $("micState").textContent = "🎙️ マイクを準備しています…";
-  $("live").innerHTML = "<i>（答え終わったら「答え終わった ▶」を押してください）</i>";
   const tk = turnTok;
-  try { if (!micLive()) micStream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } }); }
+  try { await openMic(); }
   catch(e) { if (tk === turnTok) recFail(REC_MSG[e && e.name] || REC_MSG.fail); return; }
-  if (!voiceOn || tk !== turnTok) { releaseMic(); return; }   // 待っている間に、とばす・もう一度聞く・ホーム
+  if (!voiceOn || tk !== turnTok) { if (!voiceOn) releaseMic(); return; }   // 待っている間に、とばす・もう一度聞く・ホーム
   let r;
   try { r = new MediaRecorder(micStream, REC_MIME ? { mimeType:REC_MIME } : undefined); } catch(e) { recFail(REC_MSG.fail); return; }
   const chunks = [];
@@ -1006,16 +1328,16 @@ async function startRec(){
   r.onstop = () => { r.blob = new Blob(chunks, { type:r.mimeType || REC_MIME || "audio/webm" }); releaseMic(); if (r.onDone) r.onDone(); };
   mrec = r;
   try { r.start(1000); } catch(e) { mrec = null; recFail(REC_MSG.fail); return; }
-  $("micState").textContent = "🎙️ 話してOK（録音しています）";
   startTimer();
+  waveStart("q", micStream);   // 録音と同じ流れから波形を出す（マイクは1回だけ）
 }
 // 録音が始められない → ブラウザの音声認識か、入力へ
 function recFail(msg, keep){
-  voiceOn = false; clearInterval(tTimer); clearTimeout(startWatch); mrec = null;
+  voiceOn = false; clearInterval(tTimer); clearTimeout(startWatch); mrec = null; waveStop();
   if (!keep) trOff = true;
   srNotice = msg + (keep ? "　マイクの「許可」を押してから、「答えはじめる」を押してください。" : SRC ? "　もう一度「答えはじめる」を押すと、ブラウザの音声認識を使います。" : "　" + OPEN_HINT);
   setAnsMode("choose"); $("voiceErr").textContent = srNotice;
-  if (RUN && RUN.mode !== "shigan") setStage("q", "stop", "下の案内を読んでから「答えはじめる」");
+  setStage("q", "stop", "下の案内を読んでから「答えはじめる」を押してください。");
 }
 const blobB64 = (blob) => new Promise((ok, ng) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1] || ""); fr.onerror = () => ng(fr.error); fr.readAsDataURL(blob); });
 async function uploadRec(blob){
@@ -1044,16 +1366,23 @@ async function uploadRec(blob){
     return;
   }
   trOff = true; ansSec = null; ansVal = "";
-  srNotice = "⚠️ " + (r.error || "声を受け取れませんでした") + (SRC ? "　ここからは、ブラウザの音声認識を使います（「もう一度答える」を押してください）。" : "　" + SR_MSG.none);
+  srNotice = (r.error || "声を受け取れませんでした") + (SRC ? "　ここからは、ブラウザの音声認識を使います（「もう一度答える」を押してください）。" : "　" + SR_MSG.none);
   openDone("ng", srNotice);
 }
 // --- ブラウザの音声認識（今までの形）---
-function startVoice(){
+async function startVoice(){
   if (!SRC) return;
   srNotice = ""; $("voiceErr").textContent = "";
   voiceStartUi();
-  finalTx = ""; interimTx = ""; srFails = 0; quick = 0; tapped = false; listening = false;
+  finalTx = ""; interimTx = ""; srFails = 0; quick = 0; tapped = false; listening = false; srGot = false; srTrack = false;
   showLive();
+  if (SR_TRACK && !noTrack) {
+    const tk = turnTok; let got = true;
+    try { await openMic(); } catch(e) { got = false; }   // 許可されないときは、下の認識が同じ理由で止まり、案内が出る
+    if (!voiceOn || tk !== turnTok) { if (!voiceOn) releaseMic(); return; }
+    if (rec) return;   // 待っている間に「タップして話しはじめる」で始まっていた
+    srTrack = got;
+  } else releaseMic(true);   // 認識が自分でマイクを開く形：こちらのマイクは放しておく
   openRec();
 }
 function openRec(){
@@ -1061,14 +1390,18 @@ function openRec(){
   try { r = new SRC(); } catch(e) { voiceFail(SR_MSG.fail); return; }
   r.lang = "ja-JP"; r.interimResults = true; r.continuous = SR_CONT; r.maxAlternatives = 1;
   rec = r; r.at = Date.now();
-  r.onstart = () => { if (rec !== r) return; listening = true; startTimer(); micState(); showLive(); $("btnTalk").classList.add("hidden"); };
+  r.onstart = () => { if (rec !== r) return; listening = true; startTimer(); setTap(false); showLive(); if (!WV.tm) waveStart("q", srTrack && micLive() ? micStream : null); };
+  r.onspeechstart = () => { if (rec !== r) return; srGot = true; waveKick(0.6); };
   r.onresult = (e) => {
-    let it = "";
+    const finalTx0 = finalTx; let it = "";
     for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i], t = (x && x[0] && x[0].transcript) || ""; if (x.isFinal) addFinal(t); else it += t; }
-    interimTx = it; srFails = 0; showLive();
+    const more = (finalTx + it).length - (finalTx0 + interimTx).length;
+    interimTx = it; srFails = 0; srGot = true; showLive();
+    if (more > 0) waveKick(0.45 + 0.08 * more);
   };
   r.onerror = (e) => {
     r.err = e.error;
+    if (srTrack && (e.error === "audio-capture" || e.error === "not-allowed")) { r.err = "aborted"; srDeaf(); return; }   // 渡したマイクでは始められない → 渡さずにやり直す
     if (e.error === "not-allowed" && !tapped) { r.hard = true; needTap(); return; }
     if (HARD.includes(e.error)) { r.hard = true; voiceFail(SR_MSG[e.error] || SR_MSG.fail); }
   };
@@ -1083,32 +1416,38 @@ function openRec(){
     quick = (Date.now() - r.at < 400) ? quick + 1 : 0;
     if (tapped && quick >= 2) { voiceFail(SR_MSG.fail); return; }
     if (quick >= 4) { needTap(); return; }
-    micState();
     setTimeout(() => { if (voiceOn && !rec) openRec(); }, 150);
   };
-  micState();
-  try { r.start(); } catch(e) { rec = null; if (tapped) voiceFail(SR_MSG.fail); else needTap(); }
+  try {
+    if (srTrack && micLive()) { try { r.start(micStream.getAudioTracks()[0]); } catch(e) { noTrack = true; srTrack = false; releaseMic(true); r.start(); } }
+    else r.start();
+  } catch(e) { rec = null; if (tapped) voiceFail(SR_MSG.fail); else needTap(); }
 }
 function addFinal(t){ t = String(t || "").trim(); if (!t) return; if (finalTx.endsWith(t)) return; finalTx += (finalTx ? " " : "") + t; }
-function needTap(){ if (!voiceOn) return; quick = 0; listening = false; $("btnTalk").classList.remove("hidden"); micState(); setStage("q", "ready", "下の「タップして話しはじめる」を押してください"); }
-$("btnTalk").onclick = () => { tapped = true; $("btnTalk").classList.add("hidden"); setStage("q", "ready"); micState(); if (!rec) openRec(); };
-function micState(){ $("micState").textContent = !$("btnTalk").classList.contains("hidden") ? "👆 下のボタンを押してから話してください" : listening ? "🎙️ 話してOK（聞いています）" : "🎙️ 準備しています…"; }
+// 「タップして話しはじめる」を出す・しまう
+function setTap(on){ $("btnTalk").classList.toggle("hidden", !on); $("btnStop").classList.toggle("hidden", on); }
+function needTap(){ if (!voiceOn) return; quick = 0; listening = false; srTrack = false; releaseMic(true); setStage("q", "tap"); setTap(true); }
+$("btnTalk").onclick = () => { tapped = true; setTap(false); setStage("q", "ready"); if (!rec) openRec(); };
 // 話している間も、言葉は出さない（聞きまちがいの文字を見せない）。声が届いていることだけ出す
-function showLive(){ const all = (finalTx + (interimTx ? " " + interimTx : "")).trim(); $("live").innerHTML = all ? "🟢 声が届いています" : (listening ? "<i>（聞いています…）</i>" : "<i>（準備中…）</i>"); }
+function showLive(){
+  const on = !!(finalTx + interimTx).trim() || WV.heard >= 4;
+  $("live").textContent = on ? "声が届いています" : listening ? "（聞いています…）" : ""; $("live").className = "live" + (on ? " heard" : "");
+}
 function voiceFail(msg){
   if (!voiceOn) return;
   const had = (finalTx + " " + interimTx).trim();
-  voiceOn = false; clearInterval(tTimer);
+  voiceOn = false; clearInterval(tTimer); clearTimeout(startWatch); waveStop();
   const r = rec; rec = null; if (r) { r.stopped = true; try { r.abort(); } catch(e) {} }
   srNotice = msg;
-  if (had && meaningful(had)) { ansVal = had; ansSec = tStart ? (Date.now() - tStart) / 1000 : null; openDone("ok", "⚠️ " + msg + "　ここまでの声で次へ進めます。"); }
-  else { ansVal = ""; ansSec = null; setAnsMode("choose"); $("voiceErr").textContent = msg; }
+  if (had && meaningful(had)) { ansVal = had; ansSec = tStart ? (Date.now() - tStart) / 1000 : null; openDone("ok", msg + "　ここまでの声で次へ進めます。"); }
+  else { ansVal = ""; ansSec = null; setAnsMode("choose"); $("voiceErr").textContent = msg; setStage("q", "stop", "下の案内を読んでから「答えはじめる」を押してください。"); }
+  releaseMic();
 }
 $("btnStop").onclick = () => stopVoice(false);
 // 「話し終わった」：録音なら止めてサーバーへ。音声認識なら最後の文字を少し待ってから、直せる形で見せる
 function stopVoice(hard){
   if (!voiceOn) return;
-  voiceOn = false; clearInterval(tTimer); clearTimeout(startWatch);
+  voiceOn = false; clearInterval(tTimer); clearTimeout(startWatch); waveStop();
   ansSec = tStart ? (Date.now() - tStart) / 1000 : 0;
   // 答えが決まるまでの間は「受け取っています」にして、とばす・もう一度聞くを隠す（前の答えが次の質問に入らないように・見直し9 #1）
   const run = RUN, tk = turnTok;
@@ -1130,10 +1469,10 @@ function stopVoice(hard){
     if (ansVal) openDone("ok", RUN && RUN.mode === "shigan" ? "読んだ声は、文字になって志願理由書の欄に入ります。" : "よければ「この答えで次へ」。言い直したいときは「もう一度答える」。");
     else openDone("ng", "声が小さいか、答えの言葉が聞き取れませんでした。マイクに近づいて、文で答えてください（「もう一度答える」）。思いつかないときは「答えられない（とばす）」。");
   };
-  if (!r) { finish(); return; }
+  if (!r) { releaseMic(); finish(); return; }
   r.stopped = true;
   let done = false;
-  const fin = () => { if (done) return; done = true; finish(); };
+  const fin = () => { if (done) return; done = true; if (!voiceOn) releaseMic(); finish(); };
   r.onDone = fin;
   setTimeout(fin, 1500);
   try { hard ? r.abort() : r.stop(); } catch(e) { fin(); }
@@ -1143,9 +1482,11 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     if (voiceOn && RUN && RUN.mode !== "shigan") { stopVoice(true); turnTok++; RUN.again = true; }
     else if (voiceOn) stopVoice(false);
+    else if (cur === "scrIntro" && $("introStage").dataset.state === "intro") { introTk++; clearInterval(introT); releaseMic(); introHid = true; }   // あいさつの途中：マイクを放して、もどったら言い直す
     return;
   }
   wake();
+  if (introHid && RUN && cur === "scrIntro") introTurn();
   if (RUN && RUN.again && cur === "scrQ") { RUN.again = false; toast("画面がもどったので、この質問をもう一度聞きます"); showQ(); }
 });
 // 面接の間は、画面が自動で消えないようにする（できる端末だけ）
@@ -1174,32 +1515,34 @@ function autoHints(it, deep){
   if (j > 0) return [["more", `${head}：長め。結論と具体例1つにしぼりましょう。${mey}`]];
   return [["good", `${head}：${mey}の近くです。`]];
 }
-const hintHtml = (hs) => hs.map(h => `<p class="hint ${h[0]}">${h[0] === "good" ? "○" : "△"} ${esc(h[1])}</p>`).join("");
+const hintHtml = (hs) => hs.map(h => `<p class="hint ${h[0]}"><span class="m">${h[0] === "good" ? "○" : "△"}</span><span>${esc(h[1])}</span></p>`).join("");
+const lenTag = (it, deep) => it.src === "skip" ? "とばした" : ["短め", "ちょうどよい", "長め"][lenJudge(it, deep) + 1];
 const FURI = [
   { k:"want", t:"本当は何を伝えたかったですか", ph:"例：見学で先輩が声をかけてくれて、この高校で学びたいと思ったこと" },
   { k:"missed", t:"伝えきれなかったところはありますか", ph:"例：説明会で聞いた授業の話を言いわすれた" }
 ];
 function furiHtml(it, si, ii){
   const f = it.furi || {};
-  return `<div class="furi"><p class="note" style="margin:0">✏️ <b>自分の言葉で書こう</b>（ここは声ではなく、文字で）</p>` +
+  return `<div class="furi"><p class="fh">${ic("naosu")} <b>自分の言葉で書こう</b>（ここは声ではなく、文字で）</p>` +
     FURI.map(x => `<label>${esc(x.t)}</label><textarea class="furiIn" data-s="${si}" data-i="${ii}" data-k="${x.k}" maxlength="600" placeholder="${esc(x.ph)}">${esc(f[x.k] || "")}</textarea>`).join("") + `</div>`;
 }
 const CARE_TX = "このお話は、先生に話してください。AIの深掘りと講評はしません。先生が記録を読みます。";
 function itemHtml(it, si, ii, opt){
   const q = QMAP[it.qid] || { kata:[], rei:"", aim:"" };
   // 答えの文字（声を文字にしたもの）は出さない（2026-12-21 まっさん：「志望理由」が「死亡理由」と出ると中学生は気にする）。答えた・とばした と長さだけ
-  const srcTx = (x) => x.src === "skip" ? "（答えなし）" : x.src === "type" ? "✏️ 文字で答えた（前の版）" : "🎙️ 声で答えた";
+  const srcTx = (x) => x.src === "skip" ? "（答えなし）" : x.src === "type" ? "文字で答えた（前の版）" : ic("mic") + " 声で答えた";
+  const ansBox = (x) => `<div class="ansmeta${x.src === "skip" ? " none" : ""}">${srcTx(x)}</div>`;
   const d = it.deep || {};
-  let h = `<div class="item"><h3>${esc(it.cat)}：${esc(it.q)}</h3>
-    <div class="ansmeta">${srcTx(it)}</div>${hintHtml(autoHints(it, false))}`;
+  let h = `<div class="item"><div class="khd">${ic("shitsumon")} 質問${ii + 1}　${esc(it.cat)}<span class="pt">${lenTag(it, false)}</span></div><div class="kb">
+    <p class="q" style="margin:0 0 8px">${esc(it.q)}</p>${ansBox(it)}${hintHtml(autoHints(it, false))}`;
   if (d.q) {
-    h += `<p class="deepq">深掘り：${esc(d.q)}${d.by === "ai" ? '<span class="aitag">AIが選んだ質問</span>' : '<span class="sample">見本：決まった選び方</span>'}</p>`;
-    h += d.src ? `<div class="ansmeta">${srcTx(d)}</div>${hintHtml(autoHints(d, true))}` : `<p class="note">（深掘りの質問には、まだ答えていません）</p>`;
+    h += `<div class="deepin"><p class="deepq">深掘り：${esc(d.q)}${d.by === "ai" ? '<span class="aitag">AIが選んだ質問</span>' : '<span class="sample">見本：決まった選び方</span>'}</p>`;
+    h += (d.src ? `${ansBox(d)}${hintHtml(autoHints(d, true))}` : `<p class="note">（深掘りの質問には、まだ答えていません）</p>`) + `</div>`;
   }
-  if (it.care) h += `<div class="care">${CARE_TX}</div>`;
+  if (it.care) h += `<div class="care">${ic("report-mail")} ${CARE_TX}</div>`;
   if (it.src !== "skip") h += furiHtml(it, si, ii);
   if (opt.kata) h += `<details${opt.open ? " open" : ""}><summary>答えの型と例を見る</summary><ol class="kata">${q.kata.map(k => `<li>${esc(k)}</li>`).join("")}</ol><p class="note">例（読んだら、自分の体験・自分の言葉に置きかえて）</p><div class="rei">${esc(q.rei)}</div></details>`;
-  return h + `</div>`;
+  return h + `</div></div>`;
 }
 // ふり返りの入力：この端末にすぐ保存し、サーバーには少しあとでまとめて送る
 let furiTimer = 0, furiDirty = new Set();
@@ -1221,25 +1564,26 @@ const answered = (s) => s.items.some(it => realAns(it) || (it.deep && it.deep.sr
 const hasRep = (s) => !!(s.review && (s.review.rep || s.review.mihon));
 function aiHtml(s, si){
   if (!answered(s)) return "";
-  if (s.care) return `<div class="care">${CARE_TX}</div>`;
-  if (hasRep(s)) return `<div class="repcard"><p class="aihead" style="margin:0 0 4px;font-weight:700;color:#5b3fb0">📄 AIのレポートができました${s.review.mihon ? '<span class="sample">見本</span>' : ""}</p>
-    <p class="note" style="margin:0 0 6px">${s.review.mihon ? "見本の動きなので、この回の答えではなく、決まった見本の答えに対するレポートです。" : "観点ごとの目安・まず直したいポイント・質問ごとの言い直しの例・次の練習で気をつけること。PDF で保存できます。"}</p>
-    <button class="btn ai main" type="button" data-rep="${si}" style="text-align:center">📄 レポートを開く</button></div>`;
+  if (s.care) return `<div class="care">${ic("report-mail")} ${CARE_TX}</div>`;
+  if (hasRep(s)) return `<div class="panel ai"><div class="arcard">${bt("koshi-report")}<div><b>AIのレポートができました${s.review.mihon ? '<span class="sample">見本</span>' : ""}</b>
+    <small>${s.review.mihon ? "見本の動きなので、この回の答えではなく、決まった見本の答えに対するレポートです。" : "観点ごとの目安・まず直したいポイント・質問ごとの言い直しの例・次の練習で気をつけること。PDF で保存できます。"}</small></div></div>
+    <button class="primary big" type="button" data-rep="${si}">レポートを開く</button></div>`;
   if (s.review && s.review.good) return oldReview(s.review);
-  return `<div class="box" style="border-color:#cbbdf2;background:#f6f3ff"><p><b>AIのレポート</b>：観点ごとの目安 → まず直したいポイント → 質問ごとの言い直しの例 → 次の練習で気をつけること</p><p class="note">上の2つの欄を書いてから押しましょう（書かなくても作れます）。作るのに1〜2分かかります。${DEMO ? "<br>見本の動き：AIを使わないので、決まった見本の答えに対するレポートを出します。" : ""}</p>
-    <button class="btn ai main" type="button" data-ai="${si}" style="text-align:center">${DEMO ? "📄 見本のレポートを見る" : "🤖 AIのレポートを作る"}</button><p class="err" data-aierr="${si}">${s.review && s.review.err ? esc(s.review.err) : ""}</p></div>`;
+  return `<div class="panel ai"><div class="arcard">${bt("koshi-report")}<div><b>AIのレポート</b><small>観点ごとの目安 → まず直したいポイント → 質問ごとの言い直しの例 → 次の練習で気をつけること</small></div></div>
+    <p class="note">上の2つの欄を書いてから押しましょう（書かなくても作れます）。作るのに1〜2分かかります。${DEMO ? "<br>見本の動き：AIを使わないので、決まった見本の答えに対するレポートを出します。" : ""}</p>
+    <button class="primary big" type="button" data-ai="${si}">${DEMO ? "見本のレポートを見る" : "AIのレポートを作る"}</button><p class="err" data-aierr="${si}">${s.review && s.review.err ? esc(s.review.err) : ""}</p></div>`;
 }
 // 12/21 より前の回（3行の講評）
 function oldReview(r){
   const nq = QMAP[r.next];
-  return `<div class="aibox"><p class="aihead">🤖 AIが書いた講評です（前の形）</p><ol class="ai3"><li><b>良い点</b>${esc(r.good)}</li><li><b>直す点</b>${esc(r.fix)}</li><li><b>次に練習する1問</b>${nq ? esc(nq.q) : "—"}</li></ol></div>`;
+  return `<div class="panel ai"><div class="arcard">${bt("koshi-report")}<div><b>AIが書いた講評です（前の形）</b></div></div><ol class="ai3"><li><b>良い点</b>${esc(r.good)}</li><li><b>直す点</b>${esc(r.fix)}</li><li><b>次に練習する1問</b>${nq ? esc(nq.q) : "—"}</li></ol></div>`;
 }
 function kouhyouHtml(s, si){
   if (!answered(s)) return "";
-  if (s.kouhyou) return `<div class="box green">🙋 先生の講評を申し込みました（${fmtDate(s.kouhyou)}）。${DEMO ? "（見本の動き：申し込みは送っていません）" : "小田木先生が記録を読んで、講評をお返しします。"}</div>`;
+  if (s.kouhyou) return `<div class="okmsg box green">${ic("sumi")} 先生の講評を申し込みました（${fmtDate(s.kouhyou)}）。${DEMO ? "（見本の動き：申し込みは送っていません）" : "小田木先生が記録を読んで、講評をお返しします。"}</div>`;
   const c = counts();
-  return `<div class="box"><p><b>小田木先生（教室の先生）の講評</b>：AIのレポートのほかに、先生に読んでほしいときだけ押します。<b>あと ${c.kouhyouLeft} 回</b>（${CFG.total}回分で${CFG.kouhyou}回まで）。</p>
-    <button class="btn" type="button" data-kh="${si}" ${c.kouhyouLeft <= 0 ? "disabled" : ""} style="text-align:center">🙋 講評をお願いします</button><p class="err" data-kherr="${si}"></p></div>`;
+  return `<div class="panel"><div class="arcard">${bt("report-mail")}<div><b>小田木先生（教室の先生）の講評</b><small>AIのレポートのほかに、先生に読んでほしいときだけ押します。<b style="display:inline;font-size:inherit">あと ${c.kouhyouLeft} 回</b>（${CFG.total}回分で${CFG.kouhyou}回まで）。</small></div></div>
+    <button class="gold big" type="button" data-kh="${si}" ${c.kouhyouLeft <= 0 ? "disabled" : ""}>講評をお願いします</button><p class="err" data-kherr="${si}"></p></div>`;
 }
 let aiBusy = false;
 async function askAi(si){
@@ -1251,7 +1595,7 @@ async function askAi(si){
     rerenderSession(s); return;
   }
   aiBusy = true;
-  const btn = document.querySelector(`[data-ai="${si}"]`); if (btn) { btn.disabled = true; btn.textContent = "🤖 レポートを書いています…（1〜2分）"; }
+  const btn = document.querySelector(`[data-ai="${si}"]`); if (btn) { btn.disabled = true; btn.textContent = "レポートを書いています…（1〜2分）"; }
   let r;
   if (DEMO) { await sleep(800); r = { ok:true, mihon:true }; }
   else {
@@ -1280,7 +1624,7 @@ async function askKouhyou(si){
   else { const ok = s.sid ? s : await sessionReady(s); r = ok ? await api("kouhyou", { sid:s.sid, skey:s.skey }) : { ok:false, error:"この回はサーバーに記録できていないため、申し込めません" }; if (r.ok) applyStatus(r.status); }
   khBusy = false;
   if (r.ok) { s.kouhyou = new Date().toISOString(); s.upd = Date.now(); save(); toast("小田木先生の講評を申し込みました"); rerenderSession(s); }
-  else { const e = document.querySelector(`[data-kherr="${si}"]`); if (e) e.textContent = "⚠️ " + (r.error || "申し込めませんでした"); }
+  else { const e = document.querySelector(`[data-kherr="${si}"]`); if (e) e.textContent = (r.error || "申し込めませんでした"); }
 }
 function rerenderSession(s){ if (cur === "scrReview" && REV === s) renderReviewBody(s); else if (cur === "scrRec") renderRec(); }
 document.addEventListener("click", (e) => {
@@ -1308,8 +1652,8 @@ function fmtDay(iso){ const d = new Date(iso); return isNaN(d) ? "" : `${d.getFu
 function repHtml(s, rv, o){
   const p = rv.rep || {}, nq = QMAP[rv.next];
   const who = o.mihon ? "見本" : "ID：" + esc(s.code || "");
-  const head = (t, sub) => `<div class="phd"><div class="pt"><b>${t}</b><small>${sub}</small></div><div class="pw"><b>${who}</b><small>${fmtDay(s.start)}・${esc(MODE_TX[s.mode] || "")}</small></div></div>`;
-  const H = (t) => `<div class="rh">${t}</div>`;
+  const head = (t, sub) => `<div class="phd"><img class="klogo" src="logo.png" alt="KATEKYO学院" width="560" height="96"><div class="pt"><b>${t}</b><small>${sub}</small></div><div class="pw"><b>${who}</b><small>${fmtDay(s.start)}・${esc(MODE_TX[s.mode] || "")}</small></div></div>`;
+  const H = (t, n) => `<div class="rh">${n ? bt(n) : ""}${t}</div>`;
   const MK = { "◎":"m1", "○":"m2", "△":"m3", "—":"m4" };
   const kt = (p.kanten || []).map((k, i) => `<div class="krow"><span class="mkb ${MK[k.mark] || "m4"}">${esc(k.mark)}</span><span class="kn">${["①","②","③","④","⑤"][i]} ${esc((KANTEN[i] || {}).t || "")}<span class="kl">${esc(MARK_TX[k.mark] || "")}</span></span><span class="kw">${esc(k.why)}</span></div>`).join("");
   // 話した時間：めやすの帯（緑）と、話した長さの印。言葉（ちょうどよい・短め・長め）も出すので、白黒でも分かる
@@ -1324,29 +1668,29 @@ function repHtml(s, rv, o){
   const tagOf = (x, rng) => { const sec = x.sec; return !realAns(x) ? `<span class="tag no">答えなし</span>` : sec == null ? "" : (j => `${fmtSec(sec)} <span class="tag ${j[1]}">${j[0]}</span>`)(judge(sec, rng)); };
   const blk = (c, label, t) => t ? `<div class="blk ${c}"><span class="bl">${label}</span>${esc(t)}</div>` : "";
   const ov = s.items.map((it, i) => { const d = it.deep || {}; return `<tr><td>${i + 1}</td><td>${esc(it.cat)}</td><td>${tagOf(it, secOf(it))}</td><td>${d.q ? tagOf(d, [15, 40]) || "—" : "—"}</td></tr>`; }).join("");
-  const p1 = `<section class="pg p1">${head("AIのレポート（面接練習）", "KATEKYO学院 面接練習（中3・高校入試）")}
-    ${o.mihon ? `<div class="mihonban">⚠️ これは見本のレポートです。あなたの答えのレポートではありません。<small>見本の動きでは AI を使わないので、決まった見本の答え（本番モード・5問）に対するレポートを出しています。</small></div>` : ""}
-    <p class="aiwho">🤖 AIが書いたレポートです</p>
-    ${p.headline ? `<div class="hero"><span class="lb">🌟 この回のひとこと</span>${esc(p.headline)}</div>` : ""}
-    ${p.top1 && p.top1.title ? `${H("まず直したいポイント 1つ")}<div class="one"><b>★ ${esc(p.top1.title)}</b><p>${esc(p.top1.body)}</p></div>` : ""}
-    ${H("観点ごとの目安")}<div class="kgrid">${kt}</div>
+  const p1 = `<section class="pg p1">${head("AIのレポート", "面接練習（中3・高校入試）")}
+    ${o.mihon ? `<div class="mihonban">${ic("warn")} これは見本のレポートです。あなたの答えのレポートではありません。<small>見本の動きでは AI を使わないので、決まった見本の答え（本番モード・5問）に対するレポートを出しています。</small></div>` : ""}
+    <p class="aiwho">${ic("koshi-report")} AIが書いたレポートです</p>
+    ${p.headline ? `<div class="hero"><span class="lb">この回のひとこと</span>${esc(p.headline)}</div>` : ""}
+    ${p.top1 && p.top1.title ? `${H("まず直したいポイント 1つ", "naosu")}<div class="one"><b>★ ${esc(p.top1.title)}</b><p>${esc(p.top1.body)}</p></div>` : ""}
+    ${H("観点ごとの目安", "seiseki")}<div class="kgrid">${kt}</div>
     <p class="note">◎ よくできている　○ できている　△ これから　— この回では見られない。答えの記録から AI が出した練習の目安で、合格の見込みではありません。</p>
-    ${(p.good || []).length ? `${H("できていたこと")}<ul class="ok">${p.good.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>`;
+    ${(p.good || []).length ? `${H("できていたこと", "yokatta")}<ul class="ok">${p.good.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>`;
   const qa = s.items.map((it, i) => {
     const x = (p.qa || [])[i] || {}, d = it.deep || {}, f = it.furi || {};
     let h = `<div class="q"><div class="qtop"><div class="qhd"><span class="qnum">${i + 1}</span><span class="qt"><small>${esc(it.cat)}</small>${esc(it.q)}</span></div><div class="qbd">
       ${gauge(it, secOf(it))}
-      ${blk("said", "🗣 あなたの答え（要点）", x.said)}</div></div><div class="qbd">${blk("fix", "✏️ ここを直す", x.fix)}${blk("rei", "💬 言い直しの例（声に出して練習しよう）", x.rei)}`;
-    if (d.q) h += `<div class="deep"><div class="qtop"><div class="dqt">↳ 深掘り：${esc(d.q)}</div>${gauge(d, [15, 40])}${blk("said", "🗣 あなたの答え（要点）", x.deepSaid)}</div>${blk("fix", "✏️ ここを直す", x.deepFix)}</div>`;
-    if (f.want || f.missed) h += `<div class="furi"><b>📝 あなたのふり返り</b>${f.want ? `<br>本当は伝えたかったこと：${esc(f.want)}` : ""}${f.missed ? `<br>伝えきれなかったところ：${esc(f.missed)}` : ""}</div>`;
+      ${blk("said", ic("mic") + "あなたの答え（要点）", x.said)}</div></div><div class="qbd">${blk("fix", ic("naosu") + "ここを直す", x.fix)}${blk("rei", ic("oto") + "言い直しの例（声に出して練習しよう）", x.rei)}`;
+    if (d.q) h += `<div class="deep"><div class="qtop"><div class="dqt">↳ 深掘り：${esc(d.q)}</div>${gauge(d, [15, 40])}${blk("said", ic("mic") + "あなたの答え（要点）", x.deepSaid)}</div>${blk("fix", ic("naosu") + "ここを直す", x.deepFix)}</div>`;
+    if (f.want || f.missed) h += `<div class="furi"><b>あなたのふり返り</b>${f.want ? `<br>本当は伝えたかったこと：${esc(f.want)}` : ""}${f.missed ? `<br>伝えきれなかったところ：${esc(f.missed)}` : ""}</div>`;
     return h + `</div></div>`;
   }).join("");
-  const p2 = `<section class="pg">${head("質問ごとの答え合わせ", "🗣 あなたの答え → ✏️ ここを直す → 💬 言い直しの例")}
-    ${H("話した時間（一覧）")}<table class="ov"><tr><th>#</th><th>質問</th><th>答え</th><th>深掘り</th></tr>${ov}</table>${qa}
+  const p2 = `<section class="pg">${head("質問ごとの答え合わせ", "あなたの答え → ここを直す → 言い直しの例")}
+    ${H("話した時間（一覧）", "tokei")}<table class="ov"><tr><th>#</th><th>質問</th><th>答え</th><th>深掘り</th></tr>${ov}</table>${qa}
     <p class="note">「あなたの答え（要点）」は、声を文字にしたものから AI がまとめました（聞きまちがいは直しています）。言い直しの例は、あなたが話したことだけで作っています。（　）の所は、自分の体験で埋めましょう。</p></section>`;
   const p3 = `<section class="pg">${head("次の練習に向けて", "次の練習で気をつけること・次に練習する1問")}
-    ${(p.tsugi || []).length ? `${H("次の練習で気をつけること")}<ul class="ts">${p.tsugi.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    ${nq ? `${H("次に練習する1問")}<p><b>${esc(nq.q)}</b>（${esc(nq.cat)}）</p>${!o.mihon && ME ? `<button class="btn noprint" type="button" data-next="${esc(rv.next)}">▶ 次はこの質問を練習する<small>練習モード・1回に数えます</small></button>` : ""}` : ""}
+    ${(p.tsugi || []).length ? `${H("次の練習で気をつけること", "guide")}<ul class="ts">${p.tsugi.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${nq ? `${H("次に練習する1問", "hitotsuzutsu")}<p><b>${esc(nq.q)}</b>（${esc(nq.cat)}）</p>${!o.mihon && ME ? `<button class="gold big noprint" type="button" data-next="${esc(rv.next)}">次はこの質問を練習する<small style="display:block;font-size:12px;font-weight:600">練習モード・1回に数えます</small></button>` : ""}` : ""}
     <p class="note" style="margin-top:14px">このレポートは、AI（OpenAI）が答えの記録から書いた、練習のための目安です。AIは答えの中身と組み立てだけを見ています（気持ち・性格・合否は見ていません）。答えの文を自分の言葉で言えるように練習しましょう。先生（小田木）も記録を読みます。</p></section>`;
   return p1 + p2 + p3;
 }
@@ -1361,15 +1705,19 @@ function showReview(session){
 }
 function renderReviewBody(s){
   const si = DB.sessions.indexOf(s), honban = s.mode === "honban";
-  $("revTitle").textContent = honban ? "おつかれさまでした：ふり返り" : "ふり返り";
-  $("revLead").textContent = answered(s) ? "答えは記録に残りました。答えのすぐ下の2つの欄に、自分の言葉で書きましょう。書いたら、いちばん下で「AIのレポート」を作ります。" : "答えた質問がなかったので、この回はふり返りと講評はありません。";
+  // 上の札：点数ではなく「答えた質問の数」と、質問ごとに話した時間
+  const nA = s.items.filter(realAns).length, nQ = honban ? Math.max(s.items.length, window.KMC3_TOSHI.length) : Math.max(1, s.items.length);
+  $("revBadge").textContent = MODE_TX[s.mode] || "練習"; $("revN").textContent = `${nA}/${nQ}`; $("revRing").style.setProperty("--p", nA / nQ);
+  $("revStamps").innerHTML = s.items.map((it, i) => `<div class="stamp">質問${i + 1}<b>${it.src === "skip" ? "—" : it.sec != null ? fmtSec(it.sec) : "○"}</b>${lenTag(it, false)}</div>`).join("");
+  $("revTitle").textContent = honban ? "おつかれさまでした" : "ふり返り";
+  $("revLead").textContent = answered(s) ? "質問ごとの2つの欄に、自分の言葉でふり返りを書きましょう。書いたら、いちばん下で「AIのレポート」を作ります。" : "答えた質問がなかったので、この回はふり返りと講評はありません。";
   $("revList").innerHTML = s.items.map((it, ii) => itemHtml(it, si, ii, { kata:true, open:!honban })).join("");
   $("revAi").innerHTML = aiHtml(s, si) + kouhyouHtml(s, si);
   let b = "";
   const c = counts(), can = c.left > 0 && (c.todayLeft == null || c.todayLeft > 0);
-  if (!honban && s.items.length) b += `<button class="btn" id="rvAgain" type="button" ${can ? "" : "disabled"}>同じ質問でもう一度<small>1回に数えます</small></button><button class="btn" id="rvPick" type="button" ${can ? "" : "disabled"}>ほかの質問を選ぶ</button>`;
-  if (honban) b += `<button class="btn" id="rvToshi" type="button" ${can ? "" : "disabled"}>もう一度通す（ちがう質問が出ます）<small>1回に数えます</small></button>`;
-  b += `<button class="btn" id="rvHome" type="button">ホームにもどる</button>`;
+  if (!honban && s.items.length) b += `<button class="gold" id="rvAgain" type="button" ${can ? "" : "disabled"}>同じ質問でもう一度<small>1回に数えます</small></button><button id="rvPick" type="button" ${can ? "" : "disabled"}>ほかの質問を選ぶ</button>`;
+  if (honban) b += `<button class="gold" id="rvToshi" type="button" ${can ? "" : "disabled"}>もう一度通す（ちがう質問が出ます）<small>1回に数えます</small></button>`;
+  b += `<button class="ghost" id="rvHome" type="button">ホームにもどる</button>`;
   $("revBtns").innerHTML = b;
   if ($("rvAgain")) $("rvAgain").onclick = () => startOne(s.items[0].qid);
   if ($("rvPick")) $("rvPick").onclick = renderPick;
@@ -1401,13 +1749,13 @@ async function saveShigan(text){
   renderShigan();
   if (DEMO) { toast("志願理由書を保存しました（この端末の中）"); return; }
   const r = await api("shigan", { id:ME.code, text });
-  if (r.ok) toast("志願理由書を保存しました"); else toast("⚠️ " + (r.error || "サーバーに送れませんでした（この端末には残っています）"));
+  if (r.ok) toast("志願理由書を保存しました"); else toast((r.error || "サーバーに送れませんでした（この端末には残っています）"));
 }
 $("btnShiganSave").onclick = () => saveShigan($("shiganText").value);
 
 // ===== 面接の流れ =====
 $("goFlow").onclick = () => {
-  $("flowKanten").innerHTML = `<table class="kanten">${KANTEN.map((k, i) => `<tr><td><b>${"①②③④⑤"[i]} ${esc(k.t)}</b><br><span class="note">${esc(k.d)}</span></td></tr>`).join("")}</table>`;
+  $("flowKanten").innerHTML = `<div class="kan">${KANTEN.map((k, i) => `<div><b>${"①②③④⑤"[i]} ${esc(k.t)}</b>${esc(k.d)}</div>`).join("")}</div>`;
   show("scrFlow");
 };
 
