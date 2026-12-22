@@ -3,7 +3,7 @@ let ac;
 export const audio=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac;};
 export async function record(onLevel,maxMs=5000){const a=audio();await a.resume();
  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
- try{const src=a.createMediaStreamSource(st),pr=a.createScriptProcessor(2048,1,1),mute=a.createGain();mute.gain.value=0;const ch=[];const t0=performance.now();let nf=1,voice=0,quiet=0,len=0;const dt=2048/a.sampleRate*1000;
+ try{const src=a.createMediaStreamSource(st),pr=a.createScriptProcessor(2048,1,1),mute=a.createGain();mute.gain.value=0;const ch=[];const t0=performance.now();let nf=.012,voice=0,quiet=0,len=0;const dt=2048/a.sampleRate*1000;
   await new Promise(res=>{const lim=setTimeout(res,maxMs+1500);pr.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));ch.push(d);len+=d.length;let s=0;for(const v of d)s+=v*v;s=Math.sqrt(s/d.length);onLevel?.(Math.min(1,s*5));const t=performance.now()-t0;
     if(t<350)nf=Math.min(nf,s);else{if(s>Math.max(.012,nf*3)){voice++;quiet=0;}else quiet++;}
     if((voice*dt>=90&&quiet*dt>=720)||t>maxMs){clearTimeout(lim);res();}};src.connect(pr);pr.connect(mute);mute.connect(a.destination);});
@@ -23,7 +23,8 @@ export const cut=(buf,range)=>{const a=audio(),s=Math.floor(range[0]*buf.sampleR
 const FLAG='phonics-koe-loading',CACHE='phonics-koe-model-1';
 export const crashed=()=>{try{return !!localStorage.getItem(FLAG)}catch{return false}};
 export const forgive=()=>{try{localStorage.removeItem(FLAG)}catch{}};
-export async function loadKoe(onPct){
+export async function loadKoe(onPct){try{return await load(onPct);}catch(e){forgive();throw e;}}
+async function load(onPct){
  const {Koe}=await import('./engine.mjs');
  // iPhone で 4GB ぶんの場所取りに失敗しないよう、上限を 512MB に下げる
  if(!WebAssembly.Memory.__cap){const O=WebAssembly.Memory;const P=new Proxy(O,{construct:(t,[d])=>new t(d&&d.maximum>8192?{...d,maximum:8192}:d)});P.__cap=1;WebAssembly.Memory=P;}
