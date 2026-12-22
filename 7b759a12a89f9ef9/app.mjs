@@ -39,7 +39,7 @@ function showIntro(first){head('ローマ字とのちがい');page(`<h2>同じ�
  $$('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w));$('#ok').onclick=()=>{S.intro=1;save();first?showCheck():showHome();};$('#sk')&&($('#sk').onclick=()=>{S.intro=1;S.start=0;save();showHome();});}
 // ---- 耳の問題（1問） ----
 const POS=['はじめ','まんなか','おわり'];
-const E=t=>`<b class="en">${t}</b>`,phAt=(x,i)=>x.ph[i].join('+').replace('AO','AA');
+const E=t=>`<b class="en">${t}</b>`,phAt=(x,i)=>x.ph[i].join('+').replace(/^AO$/,'AA');
 // 1文字ぶん多い・少ないだけの単語（stop と top）。in＝どちらに多いか、i＝その場所
 const extraAt=(a,b)=>{const [l,m]=a.ch.length>b.ch.length?[a,b]:[b,a];if(l.ch.length-m.ch.length!==1)return null;for(let i=0;i<l.ch.length;i++){const k=l.ch.map((_,j)=>j).filter(j=>j!==i);if(l.ph[i].length&&k.every((j,n)=>phAt(l,j)===phAt(m,n)))return {in:l===a?'a':'b',i,c:l.ch[i]};}return null;};
 // 音のちがう所（同じ数の札のときだけ）。つづりが同じで音だけちがう所があれば、そこを先に見せる
