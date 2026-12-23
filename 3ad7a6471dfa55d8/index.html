@@ -335,6 +335,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
   body.printRep #scrReport{display:block!important}
   body.printRep #repBody .pg{box-shadow:none;border-radius:0;padding:0;margin:0 0 4mm;font-size:10.5pt}
   body.printRep #repBody .pg.p1{break-after:page}
+  body.printRep #repBody .pg:last-child{break-inside:avoid}   /* 最後の「次の練習に向けて」は割らない（注意書きが1行だけ次の紙に出るため・12/23） */
   body.printRep #repBody .phd{flex-wrap:nowrap}body.printRep #repBody .phd .pt{flex:1 1 200px;order:0}body.printRep #repBody .phd .pw{text-align:right;white-space:nowrap}
   body.printRep #repBody .krow{grid-template-columns:2.6em 10.8em 1fr;padding:3px 8px}body.printRep #repBody .krow .kw{grid-column:auto;font-size:10pt}
   body.printRep #repBody table.ov{font-size:9.5pt}
