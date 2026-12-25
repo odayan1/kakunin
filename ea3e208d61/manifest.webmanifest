@@ -1,0 +1,21 @@
+{
+ "name": "ドパテストモード｜Q-UP塾 公共・政経",
+ "short_name": "ドパテスト",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#063a41",
+ "theme_color": "#063a41",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
