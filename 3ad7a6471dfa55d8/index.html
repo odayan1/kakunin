@@ -161,6 +161,8 @@ label.cb:has(input:checked){background:#fff;border-color:var(--gold);box-shadow:
 .qcard{margin-top:8px;border:1.5px solid var(--gold-ln);background:var(--gold-l);border-radius:14px;padding:10px 12px;font-size:18px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
 .qcard .ear{display:block;font-size:14px;font-weight:700;color:var(--gold-d)}
 .say{margin-top:10px;background:var(--go-l);border:1.5px solid var(--go-ln);border-radius:14px;padding:8px 12px}
+#waitSay{margin:10px 0 12px}
+@media (max-height:600px){#waitStage[data-state=thanks]~#waitBox #waitTurnSub{display:none}}
 .say .lb{font-size:12px;font-weight:800;color:var(--go-d);display:block;margin:0}
 .say .en{font-weight:800;font-size:18px;line-height:1.5;color:var(--go-d)}
 .micst{margin-top:10px;font-size:14px;font-weight:700;border-radius:12px;padding:9px 12px;background:#f2f0ef;color:#555}
@@ -223,8 +225,8 @@ body.docked .toast{bottom:calc(var(--dk,150px) + 8px)}
 .rbadge{display:inline-block;background:var(--gold-hi);color:#5a3f00;font-weight:900;font-size:12px;padding:2px 10px;border-radius:8px;margin-bottom:4px}
 .rhero h2{margin:0;font-size:20px;color:#fff}
 .rhero p{margin:4px 0 0;font-size:13.5px}
-.stamps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:1}
-.stamp{background:rgba(255,255,255,.16);border-radius:12px;padding:5px 4px;font-size:11px;font-weight:700;text-align:center;min-width:54px;flex:1;line-height:1.4}
+.stamps{display:flex;gap:6px;margin-top:0;flex-wrap:wrap;position:relative;z-index:1}
+.stamp{background:#f6f5f4;border:1px solid var(--line);border-radius:12px;padding:5px 4px;font-size:11px;font-weight:700;text-align:center;min-width:54px;flex:1;line-height:1.4}
 .stamp b{display:block;font-size:15px;white-space:nowrap}
 .rsec{font-size:16px;font-weight:900;margin:18px 2px 8px;display:flex;align-items:center;gap:6px}
 .item{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(60,20,20,.08);border:1px solid #f0eceb;margin:0 0 14px}
@@ -279,8 +281,15 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 #repBody .rh{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;margin:16px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--gold)}
 #repBody .rh .bt{width:24px;height:24px}
 #repBody .aiwho{font-size:13px;font-weight:700;color:var(--gold-d);margin:0 0 6px}
-#repBody .hero{background:var(--main-l);border:1.5px solid var(--main-ln);border-radius:12px;padding:12px 14px;font-weight:800;font-size:16px;text-align:left}
-#repBody .hero .lb{display:block;font-size:12px;color:var(--main-d);font-weight:800;margin:0 0 2px}
+/* 総評（レポートの頭と、ふり返りの画面のいちばん上） */
+.sohyo{border:2.5px solid var(--main);border-radius:14px;background:#fff;overflow:hidden;margin:0 0 12px;text-align:left}
+.sohyo .shd{display:flex;align-items:center;gap:8px;background:var(--main);color:#fff;font-weight:800;font-size:17px;padding:7px 13px}.sohyo .shd .bt{width:24px;height:24px}
+.sohyo .shl{margin:0;padding:11px 14px 9px;background:var(--main-l);font-weight:800;font-size:16.5px;line-height:1.55;overflow-wrap:anywhere}
+.sohyo .sr{padding:8px 14px;border-top:1px solid var(--main-ln);break-inside:avoid}.sohyo .sr>b{display:block;font-size:13px;color:var(--main-d)}.sohyo .sr p{margin:1px 0 0;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.sohyo .sr.s2>b{color:var(--go-d)}.sohyo .sr.s4{background:var(--gold-l);border-top:2px solid var(--gold)}.sohyo .sr.s4>b{color:var(--gold-d)}.sohyo .sr p.st{font-weight:800;font-size:16px}
+#revSohyo .aiwho,#recList .aiwho{font-size:13px;font-weight:700;color:var(--gold-d);margin:0 0 6px}
+.rtime{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 6px}
+#repBody .tsuna{margin:0;overflow-wrap:anywhere}#repBody .nashi{margin:2px 0 6px}
 #repBody .mihonban{border:2.5px solid var(--warn-ln);background:var(--warn-l);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-weight:700;color:var(--warn)}
 #repBody .mihonban small{display:block;font-weight:400;color:var(--ink);font-size:13px}
 #repBody .kgrid{display:grid;gap:6px}
@@ -290,7 +299,6 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 #repBody .mkb{display:flex;align-items:center;justify-content:center;width:2.1em;height:2.1em;border-radius:50%;font-size:18px;font-weight:900;border:2px solid currentColor;line-height:1}
 #repBody .mkb.m1{color:#fff;background:var(--go);border-color:var(--go)}#repBody .mkb.m2{color:var(--go);background:#fff}#repBody .mkb.m3{color:#9a5200;background:var(--warn-l)}#repBody .mkb.m4{color:#6b6b6b;background:#f3f3f3}
 #repBody .krow .kl{display:block;font-size:11.5px;font-weight:600;color:var(--sub)}
-#repBody .one{border:2.5px solid var(--main);border-radius:12px;padding:9px 13px}#repBody .one b{display:block;font-size:16px;color:var(--main-d)}#repBody .one p{margin:3px 0}
 #repBody ul.ok,#repBody ul.ts{margin:4px 0;padding-left:0;list-style:none}#repBody ul.ok li,#repBody ul.ts li{padding-left:1.4em;text-indent:-1.4em;margin:4px 0}
 #repBody ul.ok li::before{content:"✓ ";font-weight:900;color:var(--go)}#repBody ul.ts li::before{content:"▶ ";color:var(--main)}
 #repBody table.ov{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -304,13 +312,11 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 #repBody .qnum{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
 #repBody .qhd .qt{min-width:0;overflow-wrap:anywhere;font-weight:800;line-height:1.45}#repBody .qhd .qt small{display:block;font-weight:600;color:var(--sub);font-size:12px}
 #repBody .qbd{padding:7px 11px 9px}#repBody .qtop .qbd{padding-bottom:0}#repBody .qtop+.qbd{padding-top:0}#repBody .qtop{break-inside:avoid}
-#repBody .gauge{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px;font-size:13px}
-#repBody .gbar{position:relative;flex:0 0 140px;height:10px;border-radius:5px;background:#efedec;border:1px solid #d6d1ce}
-#repBody .gband{position:absolute;top:0;bottom:0;background:#a9dcb9}
-#repBody .gmark{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
 #repBody .blk{border-radius:10px;padding:6px 10px;margin:6px 0;break-inside:avoid;overflow-wrap:anywhere}
 #repBody .blk .bl{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;margin-bottom:1px}
 #repBody .blk.said{background:#f6f5f4;border:1px solid #e0dcda}#repBody .blk.said .bl{color:#4d4d4d}
+#repBody .blk.naka{background:#fff;border:1px solid var(--gold-ln);border-left:6px solid var(--gold)}#repBody .blk.naka .bl{color:var(--gold-d)}
+#repBody .blk.kiku{background:var(--gold-l);border:1px dashed var(--gold)}#repBody .blk.kiku .bl{color:var(--gold-d)}
 #repBody .blk.fix{background:#fff;border:1px solid var(--main-ln);border-left:6px solid var(--main)}#repBody .blk.fix .bl{color:var(--main-d)}
 #repBody .blk.rei{background:var(--go-l);border:1px solid var(--go-ln);border-left:6px solid var(--go)}#repBody .blk.rei .bl{color:var(--go-d)}
 #repBody .deep{margin:10px 0 0;padding:8px 0 0 11px;border-top:1px dashed var(--gold);border-left:4px solid var(--gold)}
@@ -319,7 +325,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 #repBody .furi b{color:var(--gold-d)}
 #repBody .note{font-size:12.5px}
 /* せまい画面（JS の fit() が付ける。PC版サイトで幅980pxあつかいのスマホにも付く） */
-.nar #repBody .krow{grid-template-columns:2.6em 1fr}.nar #repBody .krow .kw{grid-column:1/-1}.nar #repBody .gbar{flex-basis:110px}
+.nar #repBody .krow{grid-template-columns:2.6em 1fr}.nar #repBody .krow .kw{grid-column:1/-1}
 .nar #repBody .phd .pt{flex-basis:100%;order:3}.nar #repBody .phd .pw{margin-left:auto;text-align:right;white-space:normal}
 .nar .klogo{height:26px}
 .tiny header{gap:7px;padding-left:10px;padding-right:10px}.tiny .klogo{height:22px}.tiny header h1{font-size:13px}.tiny header h1 small{font-size:10px}
@@ -334,13 +340,14 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
   body.printRep main>section:not(#scrReport){display:none!important}
   body.printRep #scrReport{display:block!important}
   body.printRep #repBody .pg{box-shadow:none;border-radius:0;padding:0;margin:0 0 4mm;font-size:10.5pt}
-  body.printRep #repBody .pg.p1{break-after:page}
+  body.printRep #repBody .phd{break-inside:avoid;break-after:avoid}   /* 1枚目は総評から観点まで。長くてこぼれても、次の紙を白く残さない（12/26） */
   body.printRep #repBody .pg:last-child{break-inside:avoid}   /* 最後の「次の練習に向けて」は割らない（注意書きが1行だけ次の紙に出るため・12/23） */
   body.printRep #repBody .phd{flex-wrap:nowrap}body.printRep #repBody .phd .pt{flex:1 1 200px;order:0}body.printRep #repBody .phd .pw{text-align:right;white-space:nowrap}
-  body.printRep #repBody .krow{grid-template-columns:2.6em 10.8em 1fr;padding:3px 8px}body.printRep #repBody .krow .kw{grid-column:auto;font-size:10pt}
+  body.printRep #repBody .krow{grid-template-columns:2.6em 10.8em 1fr;padding:2px 8px}body.printRep #repBody .kgrid{gap:4px}body.printRep #repBody .krow .kw{grid-column:auto;font-size:10pt;line-height:1.4}
+  body.printRep .sohyo .sr{padding:4px 12px}body.printRep .sohyo .sr p{font-size:10.5pt;line-height:1.45}body.printRep .sohyo .shl{font-size:12pt;padding:7px 12px 6px}body.printRep .sohyo .shd{padding:4px 12px}body.printRep .sohyo{margin-bottom:8px}
   body.printRep #repBody table.ov{font-size:9.5pt}
-  body.printRep #repBody .q{margin:3mm 0;break-inside:auto}body.printRep #repBody .qhd{break-after:avoid}body.printRep #repBody .gauge{break-before:avoid}
-  body.printRep #repBody .mkb{width:1.9em;height:1.9em;font-size:16px}body.printRep #repBody .rh{margin:10px 0 5px;break-after:avoid}
+  body.printRep #repBody .q{margin:3mm 0;break-inside:auto}body.printRep #repBody .qhd{break-after:avoid}
+  body.printRep #repBody .mkb{width:1.9em;height:1.9em;font-size:16px}body.printRep #repBody .rh{margin:8px 0 4px;padding-bottom:2px;break-after:avoid}body.printRep #repBody .p1 .phd{margin-bottom:6px}body.printRep #repBody .p1 .mihonban{margin-bottom:6px;padding:5px 12px}body.printRep #repBody .p1 .aiwho{margin-bottom:3px}body.printRep #repBody .p1 .note{margin:5px 0 0;line-height:1.4}body.printRep #repBody .p1 .tsuna{line-height:1.5}
   body.printRep *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @page{size:A4;margin:12mm 12mm 14mm}
@@ -522,6 +529,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
   </div>
   <div class="panel guide" id="waitBox">
     <div class="gh"><span class="who2">ガイド</span><span class="sec" id="waitSec">深掘り</span></div>
+    <div class="say hidden" id="waitSay"><span class="lb">言ってみよう（録音しません）</span><div class="en">「ありがとうございました。失礼します。」</div></div>
     <p class="todo" id="waitTurnSub"></p>
     <p class="note" id="waitNote"></p>
     <div class="speaking" id="waitSpeaking"></div>
@@ -536,10 +544,12 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 <section id="scrReview" class="hidden">
   <div class="rhero"><div class="top"><div class="ring" id="revRing"><div><b id="revN"></b><small>答えた質問</small></div></div>
     <div style="min-width:0"><span class="rbadge" id="revBadge"></span><h2 id="revTitle">ふり返り</h2><p id="revLead"></p></div></div>
-    <div class="stamps" id="revStamps"></div></div>
+    </div>
   <div class="speaking" id="revSpeaking"></div>
+  <div id="revSohyo"></div>
   <div id="revList"></div>
   <div id="revAi"></div>
+  <div class="panel" id="revTime"><p class="rtime">参考：話した時間（めやすは20〜45秒・自己PRは1分くらい）</p><div class="stamps" id="revStamps"></div></div>
   <div id="revBtns" class="vbtns"></div>
 </section>
 
@@ -571,7 +581,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
       <li><i>3</i>いすの横に立ち、中学校名・受検番号・名前を言う（言い方は指示に合わせる）。</li>
       <li><i>4</i>「どうぞおかけください」と言われたら「失礼します」と言ってすわる。背すじをのばし、手はひざの上。</li>
       <li><i>5</i>質問に答える。面接官の目を見て、はっきりした声で。</li>
-      <li><i>6</i>終わったら立ち上がり「ありがとうございました」と一礼。ドアの前でもう一度「失礼します」と一礼して出る。</li>
+      <li><i>6</i>終わったら立ち上がり「ありがとうございました」と一礼。ドアの前でもう一度「失礼します」と一礼して出る（本番モードでは、終わりにまとめて声に出します）。</li>
     </ul>
     <p class="note">高校によって、1人ずつの面接と、何人かいっしょの面接があります。各校の募集要項で確かめましょう。</p>
   </div>
@@ -594,12 +604,12 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
     <h2><svg class="bt" aria-hidden="true"><use href="#b-koshi-report"/></svg>AIのレポート</h2>
     <p>練習が終わったら、AI が答えの記録を読んで、くわしいレポートを書きます（1〜2分）。画面で読めて、印刷の画面から PDF で保存できます。</p>
     <ul class="dotl">
-      <li><b>ひとこと</b>と、<b>5つの観点ごとの目安</b>（◎よくできている・○できている・△これから）</li>
-      <li><b>まず直したいポイント1つ</b>と、<b>できていたこと</b></li>
-      <li>質問ごとに：あなたの答えの要点 → ここを直す → <b>言い直しの例</b>（あなたが話したことだけで作り、足りない所は（　）になっています。自分の体験で埋めましょう）</li>
-      <li><b>次の練習で気をつけること</b>と、次に練習する1問</li>
+      <li>はじめに<b>総評</b>：面接官に伝わったこと → 良かった中身 → まだ足りない中身 → 次に足すこと1つ</li>
+      <li><b>5つの観点ごとの目安</b>（◎よくできている・○できている・△これから）</li>
+      <li>質問ごとに：あなたの答えの要点 → <b>中身の講評</b> → 面接官がさらに聞きたくなること → ここを足す → <b>言い直しの例</b>（あなたが話したことだけで作り、足りない所は（　）になっています。自分の体験で埋めましょう）</li>
+      <li><b>次の練習までにやっておくこと</b>と、次に練習する1問。話した時間は、参考として終わりに出ます</li>
     </ul>
-    <p class="note">AIが見るのは、答えの中身と組み立て（質問に答えているか・結論が先か・理由と具体例があるか・長さ・志望校とのつながり・言葉づかい）だけです。気持ちや性格、合格できそうかは書きません。声を文字にするときの聞きまちがいは、直してから引いています。先生（小田木）に読んでほしいときは「講評をお願いします」を押します（2回まで）。</p>
+    <p class="note">AIが見るのは、答えの中身と組み立て（質問に答えているか・理由や体験、学んだことが言えているか・志望校とのつながり・言葉づかい）だけです。気持ちや性格、合格できそうかは書きません。声を文字にするときの聞きまちがいは、直してから引いています。先生（小田木）に読んでほしいときは「講評をお願いします」を押します（2回まで）。</p>
     <h3>5つの観点</h3>
     <div id="flowKanten"></div>
     <p class="note">志望校は「◯◯高校」と校名で呼びます（「本校」は面接官が自分の学校を呼ぶ言葉）。「貴校」と言うように教わったときは、中学校の指導に合わせましょう。</p>
@@ -647,12 +657,14 @@ const CFG = Object.assign({ gasUrl:"", total:10, kouhyou:2, vendors:"OpenAI（�
 const DEMO = !CFG.gasUrl;   // サーバーなし＝見本の動き（AI を使わず、決まった文で動く）
 const SHIGAN_IDS = ["shibou", "inshou", "gakka", "houshin"];   // 志願理由書を深掘りに使う質問
 const KANTEN = [
-  { k:"k1", t:"質問に答えている", d:"最初の1文で、聞かれたことに答えた（結論から）" },
+  { k:"k1", t:"質問に答えている", d:"聞かれたことに合う中身で答えている" },
   { k:"k2", t:"具体的", d:"自分の体験・場面・数字が入っている" },
+  { k:"k6", t:"理由と学び", d:"なぜそう思うか、体験から何を学んだかまで言えている" },
   { k:"k3", t:"志望校とのつながり", d:"「この高校だから」「高校でこうしたい」につながっている" },
-  { k:"k4", t:"長さ", d:"質問ごとのめやすの時間（多くは20〜45秒、自己PRは1分）" },
   { k:"k5", t:"言葉づかい", d:"です・ます。「〜とか」「〜みたいな」「めっちゃ」を使わない" }
 ];
+// レポートの観点の名前（k で引く）。k4「長さ」は 12/25 より前のレポートにだけある
+const KNAME = Object.assign({ k4:"長さ（参考）" }, Object.fromEntries(KANTEN.map(k => [k.k, k.t])));
 // つらい話の言葉（決まり5：深掘りを止めて「先生に話してください」。サーバーでも同じものを見る＋AI も見る）
 const CARE_RE = /死にたい|しにたい|死のうと|消えたい|きえたい|自殺|自傷|自分を傷つけ|リスカ|リストカット|いじめられ|イジメられ|苛められ|いじめを受け|イジメを受け|いじめにあ|イジメにあ|虐待|なぐられ|殴られ|たたかれ|叩かれ|暴力をふるわれ|暴力を振るわれ|暴力を受け|不登校|学校に行けな|学校へ行けな|学校を休みがち|家に帰りたくな|眠れない日が続|助けてほしい|だれにも相談でき|誰にも相談でき/;   // ふつうの答えに出る「助けて」「つらくて」だけでは止めない（Code.gs と同じ文。test.mjs が確かめる）
 // 中身のある答えか（2026-12-21 まっさん「何も中身のない答えなのに、答えてある風に出ちゃってる」）。1語ずつ見て、つなぎ言葉（えーと・あのー・はい）だけの語と、無音で文字起こしが作りがちな文を除き、2文字に満たなければ「聞き取れなかった」と同じに扱う（Code.gs と同じ。test.mjs が確かめる）
@@ -848,7 +860,8 @@ const STAGE_TX = {
   ready: ["準備しています…", "マイクの準備ができたら「あなたの番」になります。", "マイクを準備しています…", "準備中", "マイクを準備しています"],
   stop:  ["止まっています", "下の案内を読んでください。", "", "まだ話さない", "案内を読んでください"],
   hi:    ["いまは聞く番", "面接官があいさつしています。よく聞きましょう。", "いまは聞く番です（話すのは、まだ待ちます）", "聞く番", "話し終わると、あなたの番です"],
-  bye:   ["面接はここまでです", "おつかれさまでした。このあと、ふり返りに進みます。", "", "退室", "このあと、ふり返りです"],
+  bye:   ["いまは聞く番", "面接官の終わりのあいさつを聞きましょう。", "", "聞く番", "話し終わると、あなたの番です"],
+  thanks:["あなたの番", "面接官に向かって、お礼を声に出して言いましょう。", "", "話していいよ！", ""],
   intro: ["あなたの番", "中学校名・受検番号・名前を、声に出して言いましょう。", "話していいよ！", "話していいよ！", ""]
 };
 const MIC_ID = { q:"micState", intro:"introMicState" };
@@ -856,7 +869,7 @@ function setStage(pre, st, sub){
   const box = $(pre + "Stage"); if (!box) return;
   box.dataset.state = st;
   setFace(pre, POSE[st] || "listen");
-  const t = STAGE_TX[st] || STAGE_TX.talk, on = st === "you" || st === "intro";
+  const t = STAGE_TX[st] || STAGE_TX.talk, on = st === "you" || st === "intro" || st === "thanks";
   $(pre + "TurnHead").textContent = t[0]; $(pre + "TurnSub").textContent = sub || t[1];
   if (MIC_ID[pre]) {
     const m = $(pre + "Mic"); m.classList.toggle("hidden", !t[2]); m.classList.toggle("on", on); m.classList.toggle("tap", st === "tap");
@@ -1102,13 +1115,27 @@ function nextMain(){
   s.end = new Date().toISOString(); saveRun();
   releaseMic(true); unwake();
   if (!honban || !LINES.end) { showReview(s, true); return; }
-  // 本番モードの終わり：面接官のあいさつ（退室）→ ふり返り
-  $("waitProg").textContent = "本番モード　退室"; $("waitNote").textContent = LINES.end;
-  $("waitSec").textContent = "退室"; $("waitBtn").textContent = "ふり返りに進みます";
+  // 本番モードの終わり：面接官のあいさつ → 生徒が「ありがとうございました。失礼します。」と言う番（録音・記録・送信はしない）→ ふり返り
+  waitReset(); $("waitProg").textContent = "本番モード　退室"; $("waitNote").textContent = LINES.end;
+  $("waitSec").textContent = "退室"; $("waitBtn").textContent = "言えた ▶ ふり返りへ";
   show("scrWait"); setSteps("wait", RUN.list.length + 1); setStage("wait", "bye");
   const run = RUN;
-  speak(LINES.end, () => { if (RUN === run && cur === "scrWait") showReview(s, true); }, { el:$("waitSpeaking") });
+  speak(LINES.end, () => { if (RUN === run && cur === "scrWait") thanksTurn(run, s); }, { el:$("waitSpeaking") });
 }
+// 退室のあいさつを言う番。押すか、0 になるとふり返りへ
+let thanksT = 0;
+const thanksSec = () => window.thanksSecT || 12;   // thanksSecT はテスト用
+function thanksTurn(run, s){
+  const live = () => RUN === run && cur === "scrWait", go = () => { clearInterval(thanksT); if (live()) showReview(s, true); };
+  setStage("wait", "thanks"); $("waitSay").classList.remove("hidden");
+  $("waitNote").textContent = "面接官：「" + LINES.end + "」"; $("waitSpeaking").textContent = "";   // 声が出なかった人にも、終わりの言葉が文字で残る
+  let left = thanksSec(); const tx = () => { $("waitLeftSub").textContent = `あと ${left} 秒で自動でふり返りへ`; }; tx();
+  $("waitBtn").disabled = false; $("waitBtn").onclick = go;
+  clearInterval(thanksT);
+  thanksT = setInterval(() => { if (!live()) { clearInterval(thanksT); return; } left--; tx(); if (left <= 0) go(); }, 1000);
+}
+// 待つ画面（深掘りを選んでいる・退室のはじめ）にもどす：主ボタンは押せない・「言ってみよう」は隠す
+function waitReset(){ clearInterval(thanksT); $("waitBtn").disabled = true; $("waitBtn").onclick = null; $("waitSay").classList.add("hidden"); }
 // 見本の動きの「1回」：答えを1つ入れたときに数える（サーバーのときはサーバーが数える）
 function chargeLocal(s){ if (!DEMO || s.charged) return; s.charged = true; demoRec().used++; save(); }
 let sendWarned = false;
@@ -1125,7 +1152,7 @@ async function sendAnswer(s, idx){
 let deepTok = 0;
 async function fetchDeep(item, idx){
   const tok = ++deepTok, run = RUN;
-  $("waitProg").textContent = $("qProg").textContent;
+  waitReset(); $("waitProg").textContent = $("qProg").textContent;
   $("waitSec").textContent = "深掘り"; $("waitBtn").textContent = "少し待ってください";
   $("waitNote").textContent = DEMO ? "見本の動き：AIではなく、決まった選び方で質問を選びます。" : "";
   show("scrWait"); setSteps("wait", stepNow()); setStage("wait", "think", "面接官が、あなたの答えを聞いて、次の質問を考えています。");
@@ -1146,6 +1173,10 @@ async function fetchDeep(item, idx){
   RUN.phase = "deep"; RUN.deepQ = item.deep;
   showQ();
 }
+// 「特にありません」「行けませんでした」「まだ決まっていないです」だけの答えか（見本の動き用。サーバーでは AI が見分ける）。「試合には勝てていません」「まだ終わっていません」は、ふつうの答え
+const NAI_RE = (() => { const V = "(?:決まって|決めて|考えて|入って|行って|やって|して|読んで|参加して)い?", W = "入り|行け|行き|読み|見|分かり|わかり|思いつき|あり";
+  return new RegExp(`(?:(?:${V}|${W})ません(?:でした)?|(?:${V}|分から|わから|思いつか|行け|読ま|見|(?:特に|とくに|こと[はが]|あまり|ニュース[はが]|本[はが]|^))(?:ない|なかった))(?:です|と思います|んですけど|ですね)*$`); })();
+const naiAns = (t) => { t = String(t || "").replace(/[。、\s]+$/, ""); return NAI_RE.test(t) && !/(です|ます|でした|ました)[。、\s]|悪い|後悔|休ん|休み|ほか/.test(t); };
 // 見本の動き：短い答え → その質問の深掘りの中で、場面・具体的なことを聞く文／志望理由で志願理由書がある → 志願理由書から／その質問の深掘りの1つ目
 function sampleDeep(item){
   const q = QMAP[item.qid], k = (id) => KATA.find(x => x.id === id);
@@ -1153,6 +1184,11 @@ function sampleDeep(item){
   const res = (RUN ? RUN.list.map(x => x.qid) : []).filter(id => id !== item.qid && QMAP[id] && QMAP[id].ov).map(id => new RegExp(QMAP[id].ov));
   const all = (q.fk || []).map((t, i) => ({ t, i })), ok = all.filter(c => !res.some(r => r.test(c.t))), fk = ok.length ? ok : all;
   if (!fk.length) return { none:true };
+  // 「特にありません」「まだ決まっていません」だけの答え：その答えを前提にした深掘りは聞かず、re の質問に変える（サーバーの r0 と同じ）
+  const ns = RUN ? RUN.session.items : [];
+  const re = q.re || (item.qid === "chiiki" ? q.fk[2] : "");   // 地域の活動は、もとの深掘りの3つ目が「ない」の人にも聞ける
+  if (re && item.chars < 45 && naiAns(item.text) && !res.some(r => r.test(re))
+    && !(RUN ? RUN.list : []).some(x => x.qid !== item.qid && QMAP[x.qid] && QMAP[x.qid].q === re) && !ns.some(x => x !== item && x.deep && x.deep.q === re)) return { q:re, kata:"r0", by:"sample" };
   let c = fk[0];
   if (item.chars < 45) { const j = fk.find(x => /場面|具体的|どんなことをしましたか/.test(x.t)); if (j) c = j; }
   else if (SHIGAN_IDS.includes(item.qid) && myShigan() && myShigan().text) return { q:k("k24").t, kata:"k24", by:"sample" };
@@ -1507,16 +1543,8 @@ function lenJudge(it, deep){
   const sec = secOf(deep ? { deep:true } : it), tol = deep ? [0.6, 1.5] : tolOf(it), v = it.sec != null ? it.sec : it.chars / 5;
   return v < sec[0] * tol[0] ? -1 : v > sec[1] * tol[1] ? 1 : 0;
 }
-// 画面に出すのは長さ（話した時間）だけ。言葉づかいなど、文字から見るものは AI のレポート（聞きまちがいを直してから見る）にまかせる
-function autoHints(it, deep){
-  if (it.src === "skip") return [["more", deep ? "答えられなかった深掘りの質問です。元の答えに、理由か具体例を1つ足すつもりで考えておきましょう。" : "答えられなかった質問です。「答えの型」と「例」を読んで、自分の答えを考えておきましょう。"]];
-  const sec = secOf(deep ? { deep:true } : it), j = lenJudge(it, deep), mey = `めやす（${sec[0]}〜${sec[1]}秒）`;
-  const head = it.sec != null ? `話した時間 ${fmtSec(it.sec)}` : "話した時間";
-  if (j < 0) return [["more", `${head}：短め。理由か具体例を1つ足すと、${mey}に近づきます。`]];
-  if (j > 0) return [["more", `${head}：長め。結論と具体例1つにしぼりましょう。${mey}`]];
-  return [["good", `${head}：${mey}の近くです。`]];
-}
-const hintHtml = (hs) => hs.map(h => `<p class="hint ${h[0]}"><span class="m">${h[0] === "good" ? "○" : "△"}</span><span>${esc(h[1])}</span></p>`).join("");
+// 質問ごとの札には、とばしたときの案内だけを出す。話した時間は参考なので、画面の後ろの「参考」だけに出す（2026-12-25 まっさん「長さは参考程度」）。中身・言葉づかいは AI のレポートにまかせる
+const skipHint = (it, deep) => it.src !== "skip" ? "" : `<p class="hint more"><span class="m">△</span><span>${deep ? "答えられなかった深掘りの質問です。元の答えに、理由か具体例を1つ足すつもりで考えておきましょう。" : "答えられなかった質問です。「答えの型」と「例」を読んで、自分の答えを考えておきましょう。"}</span></p>`;
 const lenTag = (it, deep) => it.src === "skip" ? "とばした" : ["短め", "ちょうどよい", "長め"][lenJudge(it, deep) + 1];
 const FURI = [
   { k:"want", t:"本当は何を伝えたかったですか", ph:"例：見学で先輩が声をかけてくれて、この高校で学びたいと思ったこと" },
@@ -1534,11 +1562,11 @@ function itemHtml(it, si, ii, opt){
   const srcTx = (x) => x.src === "skip" ? "（答えなし）" : x.src === "type" ? "文字で答えた（前の版）" : ic("mic") + " 声で答えた";
   const ansBox = (x) => `<div class="ansmeta${x.src === "skip" ? " none" : ""}">${srcTx(x)}</div>`;
   const d = it.deep || {};
-  let h = `<div class="item"><div class="khd">${ic("shitsumon")} 質問${ii + 1}　${esc(it.cat)}<span class="pt">${lenTag(it, false)}</span></div><div class="kb">
-    <p class="q" style="margin:0 0 8px">${esc(it.q)}</p>${ansBox(it)}${hintHtml(autoHints(it, false))}`;
+  let h = `<div class="item"><div class="khd">${ic("shitsumon")} 質問${ii + 1}　${esc(it.cat)}${it.src === "skip" ? '<span class="pt">とばした</span>' : ""}</div><div class="kb">
+    <p class="q" style="margin:0 0 8px">${esc(it.q)}</p>${ansBox(it)}${skipHint(it, false)}`;
   if (d.q) {
     h += `<div class="deepin"><p class="deepq">深掘り：${esc(d.q)}${d.by === "ai" ? '<span class="aitag">AIが選んだ質問</span>' : '<span class="sample">見本：決まった選び方</span>'}</p>`;
-    h += (d.src ? `${ansBox(d)}${hintHtml(autoHints(d, true))}` : `<p class="note">（深掘りの質問には、まだ答えていません）</p>`) + `</div>`;
+    h += (d.src ? `${ansBox(d)}${skipHint(d, true)}` : `<p class="note">（深掘りの質問には、まだ答えていません）</p>`) + `</div>`;
   }
   if (it.care) h += `<div class="care">${ic("report-mail")} ${CARE_TX}</div>`;
   if (it.src !== "skip") h += furiHtml(it, si, ii);
@@ -1567,10 +1595,10 @@ function aiHtml(s, si){
   if (!answered(s)) return "";
   if (s.care) return `<div class="care">${ic("report-mail")} ${CARE_TX}</div>`;
   if (hasRep(s)) return `<div class="panel ai"><div class="arcard">${bt("koshi-report")}<div><b>AIのレポートができました${s.review.mihon ? '<span class="sample">見本</span>' : ""}</b>
-    <small>${s.review.mihon ? "見本の動きなので、この回の答えではなく、決まった見本の答えに対するレポートです。" : "観点ごとの目安・まず直したいポイント・質問ごとの言い直しの例・次の練習で気をつけること。PDF で保存できます。"}</small></div></div>
+    <small>${s.review.mihon ? "見本の動きなので、この回の答えではなく、決まった見本の答えに対するレポートです。" : "総評・質問ごとの中身の講評と言い直しの例・次の練習までにやっておくこと。PDF で保存できます。"}</small></div></div>
     <button class="primary big" type="button" data-rep="${si}">レポートを開く</button></div>`;
   if (s.review && s.review.good) return oldReview(s.review);
-  return `<div class="panel ai"><div class="arcard">${bt("koshi-report")}<div><b>AIのレポート</b><small>観点ごとの目安 → まず直したいポイント → 質問ごとの言い直しの例 → 次の練習で気をつけること</small></div></div>
+  return `<div class="panel ai"><div class="arcard">${bt("koshi-report")}<div><b>AIのレポート</b><small>総評 → 質問ごとの中身の講評と言い直しの例 → 次の練習までにやっておくこと</small></div></div>
     <p class="note">上の2つの欄を書いてから押しましょう（書かなくても作れます）。作るのに1〜2分かかります。${DEMO ? "<br>見本の動き：AIを使わないので、決まった見本の答えに対するレポートを出します。" : ""}</p>
     <button class="primary big" type="button" data-ai="${si}">${DEMO ? "見本のレポートを見る" : "AIのレポートを作る"}</button><p class="err" data-aierr="${si}">${s.review && s.review.err ? esc(s.review.err) : ""}</p></div>`;
 }
@@ -1585,6 +1613,24 @@ function kouhyouHtml(s, si){
   const c = counts();
   return `<div class="panel"><div class="arcard">${bt("report-mail")}<div><b>小田木先生（教室の先生）の講評</b><small>AIのレポートのほかに、先生に読んでほしいときだけ押します。<b style="display:inline;font-size:inherit">あと ${c.kouhyouLeft} 回</b>（${CFG.total}回分で${CFG.kouhyou}回まで）。</small></div></div>
     <button class="gold big" type="button" data-kh="${si}" ${c.kouhyouLeft <= 0 ? "disabled" : ""}>講評をお願いします</button><p class="err" data-kherr="${si}"></p></div>`;
+}
+// 総評：レポートの1ページ目と、ふり返りの画面のいちばん上に出す。12/25 より前のサーバーの返事（sohyo がない）は「この回のひとこと」と「まず直したいポイント」で出す
+function sohyoHtml(p){
+  const so = p.sohyo, t1 = p.top1 && p.top1.title ? p.top1 : null;
+  if (!p.headline && !t1) return "";
+  const row = (c, label, t) => t ? `<div class="sr ${c}"><b>${label}</b><p>${esc(t)}</p></div>` : "";
+  return `<div class="sohyo"><div class="shd">${bt("koshi-report")}<span>${so ? "総評" : "この回のひとこと"}</span></div>
+    ${p.headline ? `<p class="shl">${esc(p.headline)}</p>` : ""}
+    ${so ? row("s1", "面接官に伝わったこと", so.tsutawatta) + row("s2", "良かった中身", so.yokatta) + row("s3", "まだ足りない中身", so.tarinai) : ""}
+    ${t1 ? `<div class="sr s4"><b>${so ? "次に足すこと 1つ" : "まず直したいポイント 1つ"}</b><p class="st">★ ${esc(t1.title)}</p><p>${esc(t1.body)}</p></div>` : ""}</div>`;
+}
+const repOf = (s) => s.review && s.review.mihon ? ((window.KMC3_MIHON || {}).review || {}).rep || {} : (s.review && s.review.rep) || {};
+function revSohyoHtml(s, si){
+  if (s.care || !hasRep(s)) return "";
+  const m = s.review.mihon;
+  return `<div class="panel ai"><p class="aiwho">${ic("koshi-report")} AIが書いたレポートです${m ? '<span class="sample">見本</span>' : ""}</p>
+    ${m ? '<p class="note">見本の動きなので、この回の答えではなく、決まった見本の答えに対するレポートです。</p>' : ""}${sohyoHtml(repOf(s))}
+    <button class="primary big" type="button" data-rep="${si}">質問ごとの講評を読む（レポートを開く）</button></div>`;
 }
 let aiBusy = false;
 async function askAi(si){
@@ -1656,42 +1702,39 @@ function repHtml(s, rv, o){
   const head = (t, sub) => `<div class="phd"><img class="klogo" src="logo.png" alt="KATEKYO学院" width="560" height="96"><div class="pt"><b>${t}</b><small>${sub}</small></div><div class="pw"><b>${who}</b><small>${fmtDay(s.start)}・${esc(MODE_TX[s.mode] || "")}</small></div></div>`;
   const H = (t, n) => `<div class="rh">${n ? bt(n) : ""}${t}</div>`;
   const MK = { "◎":"m1", "○":"m2", "△":"m3", "—":"m4" };
-  const kt = (p.kanten || []).map((k, i) => `<div class="krow"><span class="mkb ${MK[k.mark] || "m4"}">${esc(k.mark)}</span><span class="kn">${["①","②","③","④","⑤"][i]} ${esc((KANTEN[i] || {}).t || "")}<span class="kl">${esc(MARK_TX[k.mark] || "")}</span></span><span class="kw">${esc(k.why)}</span></div>`).join("");
-  // 話した時間：めやすの帯（緑）と、話した長さの印。言葉（ちょうどよい・短め・長め）も出すので、白黒でも分かる
+  const kt = (p.kanten || []).slice().sort((a, b) => (a.k === "k4") - (b.k === "k4")).map((k, i) => `<div class="krow"><span class="mkb ${MK[k.mark] || "m4"}">${esc(k.mark)}</span><span class="kn">${["①","②","③","④","⑤"][i]} ${esc(KNAME[k.k] || "")}<span class="kl">${esc(MARK_TX[k.mark] || "")}</span></span><span class="kw">${esc(k.why)}</span></div>`).join("");
+  // 話した時間は「参考」。いちばん後ろの表だけに出す（2026-12-25 まっさん「答えてる長さは参考程度」）
   const judge = (sec, rng) => sec < rng[0] ? ["短め", "lo"] : sec > rng[1] ? ["長め", "hi"] : ["ちょうどよい", "ok"];
-  const gauge = (x, rng) => {
-    const src = x.src, sec = x.sec;
-    if (!realAns(x)) return `<div class="gauge"><span class="tag no">${src === "skip" ? "答えなし" : "答えなし（聞き取れず）"}</span></div>`;
-    if (sec == null) return `<div class="gauge">めやす ${rng[0]}〜${rng[1]}秒</div>`;
-    const max = Math.max(rng[1] * 1.6, sec * 1.05), L = (v) => (Math.min(v, max) / max * 100).toFixed(1) + "%", j = judge(sec, rng);
-    return `<div class="gauge"><span class="gbar"><span class="gband" style="left:${L(rng[0])};width:${L(rng[1] - rng[0])}"></span><span class="gmark" style="left:${L(sec)}"></span></span><span>話した時間 <b>${fmtSec(sec)}</b> <span class="tag ${j[1]}">${j[0]}</span>（めやす ${rng[0]}〜${rng[1]}秒）</span></div>`;
-  };
+  const none = (x) => realAns(x) ? "" : `<p class="nashi"><span class="tag no">${x.src === "skip" ? "答えなし" : "答えなし（聞き取れず）"}</span></p>`;
   const tagOf = (x, rng) => { const sec = x.sec; return !realAns(x) ? `<span class="tag no">答えなし</span>` : sec == null ? "" : (j => `${fmtSec(sec)} <span class="tag ${j[1]}">${j[0]}</span>`)(judge(sec, rng)); };
   const blk = (c, label, t) => t ? `<div class="blk ${c}"><span class="bl">${label}</span>${esc(t)}</div>` : "";
   const ov = s.items.map((it, i) => { const d = it.deep || {}; return `<tr><td>${i + 1}</td><td>${esc(it.cat)}</td><td>${tagOf(it, secOf(it))}</td><td>${d.q ? tagOf(d, [15, 40]) || "—" : "—"}</td></tr>`; }).join("");
   const p1 = `<section class="pg p1">${head("AIのレポート", "面接練習（中3・高校入試）")}
     ${o.mihon ? `<div class="mihonban">${ic("warn")} これは見本のレポートです。あなたの答えのレポートではありません。<small>見本の動きでは AI を使わないので、決まった見本の答え（本番モード・5問）に対するレポートを出しています。</small></div>` : ""}
     <p class="aiwho">${ic("koshi-report")} AIが書いたレポートです</p>
-    ${p.headline ? `<div class="hero"><span class="lb">この回のひとこと</span>${esc(p.headline)}</div>` : ""}
-    ${p.top1 && p.top1.title ? `${H("まず直したいポイント 1つ", "naosu")}<div class="one"><b>★ ${esc(p.top1.title)}</b><p>${esc(p.top1.body)}</p></div>` : ""}
+    ${sohyoHtml(p)}
+    ${p.tsunagari ? `${H("答えどうしのつながり", "hitotsuzutsu")}<p class="tsuna">${esc(p.tsunagari)}</p>` : ""}
     ${H("観点ごとの目安", "seiseki")}<div class="kgrid">${kt}</div>
     <p class="note">◎ よくできている　○ できている　△ これから　— この回では見られない。答えの記録から AI が出した練習の目安で、合格の見込みではありません。</p>
     ${(p.good || []).length ? `${H("できていたこと", "yokatta")}<ul class="ok">${p.good.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>`;
+  const fixT = p.sohyo ? "ここを足す" : "ここを直す";
   const qa = s.items.map((it, i) => {
     const x = (p.qa || [])[i] || {}, d = it.deep || {}, f = it.furi || {};
     let h = `<div class="q"><div class="qtop"><div class="qhd"><span class="qnum">${i + 1}</span><span class="qt"><small>${esc(it.cat)}</small>${esc(it.q)}</span></div><div class="qbd">
-      ${gauge(it, secOf(it))}
-      ${blk("said", ic("mic") + "あなたの答え（要点）", x.said)}</div></div><div class="qbd">${blk("fix", ic("naosu") + "ここを直す", x.fix)}${blk("rei", ic("oto") + "言い直しの例（声に出して練習しよう）", x.rei)}`;
-    if (d.q) h += `<div class="deep"><div class="qtop"><div class="dqt">↳ 深掘り：${esc(d.q)}</div>${gauge(d, [15, 40])}${blk("said", ic("mic") + "あなたの答え（要点）", x.deepSaid)}</div>${blk("fix", ic("naosu") + "ここを直す", x.deepFix)}</div>`;
+      ${none(it)}
+      ${blk("said", ic("mic") + "あなたの答え（要点）", x.said)}</div></div><div class="qbd">${blk("naka", ic("hint") + "中身の講評", x.naka)}${blk("kiku", ic("shitsumon") + "面接官がさらに聞きたくなること", x.kiku)}${blk("fix", ic("naosu") + fixT, x.fix)}${blk("rei", ic("oto") + "言い直しの例（声に出して練習しよう）", x.rei)}`;
+    if (d.q) h += `<div class="deep"><div class="qtop"><div class="dqt">↳ 深掘り：${esc(d.q)}</div>${none(d)}${blk("said", ic("mic") + "あなたの答え（要点）", x.deepSaid)}</div>${p.sohyo ? blk("naka", ic("hint") + "中身の講評", x.deepFix) : blk("fix", ic("naosu") + fixT, x.deepFix)}</div>`;
     if (f.want || f.missed) h += `<div class="furi"><b>あなたのふり返り</b>${f.want ? `<br>本当は伝えたかったこと：${esc(f.want)}` : ""}${f.missed ? `<br>伝えきれなかったところ：${esc(f.missed)}` : ""}</div>`;
     return h + `</div></div>`;
   }).join("");
-  const p2 = `<section class="pg">${head("質問ごとの答え合わせ", "あなたの答え → ここを直す → 言い直しの例")}
-    ${H("話した時間（一覧）", "tokei")}<table class="ov"><tr><th>#</th><th>質問</th><th>答え</th><th>深掘り</th></tr>${ov}</table>${qa}
-    <p class="note">「あなたの答え（要点）」は、声を文字にしたものから AI がまとめました（聞きまちがいは直しています）。言い直しの例は、あなたが話したことだけで作っています。（　）の所は、自分の体験で埋めましょう。</p></section>`;
-  const p3 = `<section class="pg">${head("次の練習に向けて", "次の練習で気をつけること・次に練習する1問")}
-    ${(p.tsugi || []).length ? `${H("次の練習で気をつけること", "guide")}<ul class="ts">${p.tsugi.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  const p2 = `<section class="pg">${head("質問ごとの講評", p.sohyo ? "あなたの答え → 中身の講評 → ここを足す → 言い直しの例" : "あなたの答え → ここを直す → 言い直しの例")}
+    ${qa}
+    <p class="note">「あなたの答え（要点）」は、声を文字にしたものから AI がまとめました（聞きまちがいは直しています）。言い直しの例は、あなたが話したことと、ふり返りなどに書いたことだけで作っています。（　）の所は、自分の体験で埋めましょう。</p></section>`;
+  const p3 = `<section class="pg">${head("次の練習に向けて", "やっておくこと・次に練習する1問")}
+    ${(p.tsugi || []).length ? `${H(p.sohyo ? "次の練習までにやっておくこと" : "次の練習で気をつけること", "guide")}<ul class="ts">${p.tsugi.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${nq ? `${H("次に練習する1問", "hitotsuzutsu")}<p><b>${esc(nq.q)}</b>（${esc(nq.cat)}）</p>${!o.mihon && ME ? `<button class="gold big noprint" type="button" data-next="${esc(rv.next)}">次はこの質問を練習する<small style="display:block;font-size:12px;font-weight:600">練習モード・1回に数えます</small></button>` : ""}` : ""}
+    ${H("参考：話した時間", "tokei")}<table class="ov"><tr><th>#</th><th>質問</th><th>答え</th><th>深掘り</th></tr>${ov}</table>
+    <p class="note">長さは参考です。めやすは、答えが20〜45秒（自己PRは1分くらい）、深掘りが15〜40秒。まず中身をよくして、長さはそのあとで見ましょう。</p>
     <p class="note" style="margin-top:14px">このレポートは、AI（OpenAI）が答えの記録から書いた、練習のための目安です。AIは答えの中身と組み立てだけを見ています（気持ち・性格・合否は見ていません）。答えの文を自分の言葉で言えるように練習しましょう。先生（小田木）も記録を読みます。</p></section>`;
   return p1 + p2 + p3;
 }
@@ -1711,9 +1754,10 @@ function renderReviewBody(s){
   $("revBadge").textContent = MODE_TX[s.mode] || "練習"; $("revN").textContent = `${nA}/${nQ}`; $("revRing").style.setProperty("--p", nA / nQ);
   $("revStamps").innerHTML = s.items.map((it, i) => `<div class="stamp">質問${i + 1}<b>${it.src === "skip" ? "—" : it.sec != null ? fmtSec(it.sec) : "○"}</b>${lenTag(it, false)}</div>`).join("");
   $("revTitle").textContent = honban ? "おつかれさまでした" : "ふり返り";
-  $("revLead").textContent = answered(s) ? "質問ごとの2つの欄に、自分の言葉でふり返りを書きましょう。書いたら、いちばん下で「AIのレポート」を作ります。" : "答えた質問がなかったので、この回はふり返りと講評はありません。";
+  $("revLead").textContent = hasRep(s) && !s.care ? "AIのレポートができました。まず下の総評を読みましょう。" : answered(s) ? "質問ごとの2つの欄に、自分の言葉でふり返りを書きましょう。書いたら、いちばん下で「AIのレポート」を作ります。" : "答えた質問がなかったので、この回はふり返りと講評はありません。";
   $("revList").innerHTML = s.items.map((it, ii) => itemHtml(it, si, ii, { kata:true, open:!honban })).join("");
-  $("revAi").innerHTML = aiHtml(s, si) + kouhyouHtml(s, si);
+  $("revSohyo").innerHTML = revSohyoHtml(s, si);
+  $("revAi").innerHTML = (hasRep(s) && !s.care ? "" : aiHtml(s, si)) + kouhyouHtml(s, si);   // レポートができたら、いちばん上の総評から開く
   let b = "";
   const c = counts(), can = c.left > 0 && (c.todayLeft == null || c.todayLeft > 0);
   if (!honban && s.items.length) b += `<button class="gold" id="rvAgain" type="button" ${can ? "" : "disabled"}>同じ質問でもう一度<small>1回に数えます</small></button><button id="rvPick" type="button" ${can ? "" : "disabled"}>ほかの質問を選ぶ</button>`;
@@ -1775,7 +1819,7 @@ function renderRec(){
   $("recList").innerHTML = ss.map(s => {
     const si = DB.sessions.indexOf(s);
     const tag = hasRep(s) || (s.review && s.review.good) ? "・AIのレポートあり" : "", kh = s.kouhyou ? "・小田木先生の講評を申込" : "";
-    return `<details data-sid="${esc(s.id)}"${REC_OPEN.has(s.id) ? " open" : ""}><summary>${fmtDate(s.start)}　${MODE_TX[s.mode] || ""}（${s.items.length}問${tag}${kh}）</summary>${s.items.map((it, ii) => itemHtml(it, si, ii, { kata:false })).join("")}${aiHtml(s, si)}${kouhyouHtml(s, si)}</details>`;
+    return `<details data-sid="${esc(s.id)}"${REC_OPEN.has(s.id) ? " open" : ""}><summary>${fmtDate(s.start)}　${MODE_TX[s.mode] || ""}（${s.items.length}問${tag}${kh}）</summary>${revSohyoHtml(s, si)}${s.items.map((it, ii) => itemHtml(it, si, ii, { kata:false })).join("")}${hasRep(s) && !s.care ? "" : aiHtml(s, si)}${kouhyouHtml(s, si)}</details>`;
   }).join("");
   if (cur !== "scrRec") show("scrRec");
 }
