@@ -131,12 +131,15 @@ label.cb:has(input:checked){background:#fff;border-color:var(--gold);box-shadow:
 .exam{padding:12px 14px}
 .ex{display:flex;align-items:center;gap:14px}
 .av{position:relative;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#f9cfd1,#fdeeee);display:grid;place-items:center;font-size:44px;line-height:1;flex:none;box-shadow:inset 0 0 0 3px #fff,0 4px 14px rgba(168,0,11,.22)}
+.av .fman{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden}.av .fman img{width:100%;height:100%;object-fit:cover;display:block}
+.exam .av{width:124px;height:124px}
+@media (max-height:620px){.exam .av{width:88px;height:88px}}
 .av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;transition:border-color .2s}
 .av .fbadge{position:absolute;right:-7px;bottom:-5px;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-size:18px;z-index:1}
 [data-state=talk] .av::after,[data-state=hi] .av::after{border-color:var(--main);animation:ring 1.1s ease-out infinite}
 [data-state=you] .av::after,[data-state=intro] .av::after{border-color:var(--go)}
 [data-state=think] .av::after,[data-state=ready] .av::after,[data-state=press] .av::after,[data-state=stop] .av::after{border-color:var(--gold)}
-@keyframes ring{0%{transform:scale(.95);opacity:1}100%{transform:scale(1.18);opacity:0}}
+@keyframes ring{0%{transform:scale(.95);opacity:1}100%{transform:scale(1.07);opacity:0}}
 .exr{flex:1;min-width:0}
 .exr .nm{font-weight:800;font-size:14px;line-height:1.4}
 .exr .nm small{font-weight:600;color:var(--sub);font-size:12px;margin-left:8px}
@@ -195,6 +198,9 @@ ol.kata{margin:4px 0;padding-left:1.4em}ol.kata li{margin:3px 0}
 #chkFix ul{margin:4px 0 0;padding-left:1.2em}#chkFix li{margin:3px 0}#chkFix .ghost,#openWarn .ghost{margin-top:8px;font-size:14px;padding:9px 12px}
 .urlbox{display:block;margin-top:6px;font-size:12px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;color:#4a4a4a}
 #openTip{margin:0 4px 10px;line-height:1.6}
+#idPanel{scroll-margin-top:calc(var(--hh,52px) + 8px)}
+.who{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 8px}.who .ghost{flex:none;font-size:13px;padding:8px 12px;min-height:40px}.who select{font:inherit;padding:7px 8px;border:1px solid #cfc6c4;border-radius:10px;background:#fff;color:inherit;max-width:70%;min-height:40px}
+#scrCheck .who{padding:0 4px}
 #openWarn{border:2px solid var(--warn-ln);background:var(--warn-l)}
 #scrCheck .dock .ghost{flex:0 0 auto;font-size:15px;padding:12px 10px;background:#fff;border:1.5px solid var(--main-ln);color:var(--main-d);font-weight:700}
 .mini.on{border-color:var(--go);background:var(--go-l)}
@@ -328,7 +334,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 .nar #repBody .phd .pt{flex-basis:100%;order:3}.nar #repBody .phd .pw{margin-left:auto;text-align:right;white-space:normal}
 .nar .klogo{height:26px}
 .tiny header{gap:7px;padding-left:10px;padding-right:10px}.tiny .klogo{height:22px}.tiny header h1{font-size:13px}.tiny header h1 small{font-size:10px}
-.tiny main{padding-left:10px;padding-right:10px}.tiny .guide{padding:12px}.tiny .av{width:64px;height:64px;font-size:37px}.tiny .av .fbadge{width:28px;height:28px;font-size:16px}
+.tiny main{padding-left:10px;padding-right:10px}.tiny .guide{padding:12px}.tiny .av{width:64px;height:64px;font-size:37px}.tiny .exam .av{width:84px;height:84px}.tiny .av .fbadge{width:28px;height:28px;font-size:16px}
 .tiny .dock{padding-left:10px;padding-right:10px}.tiny .dock .primary{font-size:17px;padding:14px 6px}.tiny .dock .in{gap:6px}.tiny .dock .lim{min-width:58px;font-size:17px;padding:4px 6px}.tiny .dock .sayb{font-size:12.5px;padding:8px 7px}.tiny .mini .mk.on{font-size:16px;padding:4px 8px}
 @media (prefers-reduced-motion:reduce){.av::after,.dot,.dock .primary.go{animation:none!important}}
 @media print{
@@ -365,7 +371,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 <section id="scrStart">
   <div class="panel hidden" id="openWarn" role="alert"></div>
   <p class="note hidden" id="openTip"><b>iPhone のかたへ：</b>チャットや LINE のリンクから開いたときは、コンパスの印（Safari で開く）を押して、開き直してください。そのままだと、録音が始まらないことがあります。</p>
-  <div class="panel hero">
+  <div class="panel hero" id="hero">
     <div class="ehero"><div class="av"><span class="fman">👨‍💼</span></div><div class="hb">面接官が声で質問します。<b>本番のつもりで、声で答えましょう。</b></div></div>
     <h2>高校入試の面接を、声で練習しよう</h2>
     <p class="lead">話し終わると「あなたの番」。そのまま声で答えます</p>
@@ -375,9 +381,11 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
       <div><svg class="bt" aria-hidden="true"><use href="#b-koshi-report"/></svg><b>AIのレポート</b>くわしい講評をPDFで保存</div>
     </div>
   </div>
-  <div class="panel">
+  <!-- 覚えている ID で入る間（2026-12-29 まっさん「スマホ覚えといてくれないの」「いつも覚えて、開いたらすぐ入る」） -->
+  <div class="panel hidden" id="autoIn"><p class="todo" role="status" style="margin-top:0">ID <b id="autoId"></b> で入っています…</p><button class="ghost" id="autoSwitch" type="button">ちがう ID で入る</button></div>
+  <div class="panel" id="idPanel">
     <h2><span class="num">1</span>あなたのID</h2>
-    <p class="note">先生からもらったID（記号）を入れてください。<b>名前は入れません。</b></p>
+    <p class="note">先生からもらったID（記号）を入れてください。<b>名前は入れません。</b>入れたIDは、この端末が覚えます（次からは、開くだけで入れます）。</p>
     <input type="text" id="code" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="例：K3-7QMT" aria-label="あなたのID">
     <h2 style="margin-top:20px"><span class="num">2</span>受ける入試</h2>
     <div class="choices" id="examRadio">
@@ -394,6 +402,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
     <ul class="note">
       <li>あなたの答えは、AI（<span class="vendors">OpenAI（米国）</span>）が読んで、深掘りの質問とレポートを作ります。送るのは<b>声・答えの文字・ふり返りの文字・志願理由書の文字</b>です。名前は送りません（IDは記号です）。AIの学習には使われません。不正な利用を防ぐため、最長30日 AI の会社に残ることがあります。</li>
       <li>答えの文字・ふり返り・レポートなどの記録は、IDをつけて残り、小田木先生が読みます。録音は残しません。</li>
+      <li>IDは、この端末が覚えます。ほかの人も使う端末では、入ったあとの「ちがう ID で入る」を押すと、覚えたIDが消えます。</li>
       <li>最初のあいさつ（名前を言うところ）と「音声チェック」の声は、送らず、残しません。</li>
       <li>声をサーバーで文字にできないときは、ブラウザの音声認識を使います（Chrome は Google、iPhone は Apple のしくみ）。</li>
       <li>面接官の声は、前もって作った声（AIで作成）です。声を作っていない文は、端末の声で読みます。</li>
@@ -405,7 +414,8 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 <!-- ホーム -->
 <section id="scrHome" class="hidden">
   <div class="panel">
-    <p class="note" id="homeWho" style="margin-top:0"></p>
+    <div class="who"><span id="homeWho"></span><button class="ghost" id="btnSwitch" type="button">ちがう ID で入る</button></div>
+    <label class="who"><span>受ける入試</span><select id="homeExam"></select></label>
     <div id="cntBox"></div>
     <p class="err" id="homeMsg" role="alert"></p>
   </div>
@@ -435,7 +445,6 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
       <li><svg class="i" aria-hidden="true"><use href="#c-guide"/></svg><span>面接官が話し終わると、自動で「あなたの番」になります。緑の<b>「話していいよ！」</b>が出たら話しましょう。</span></li>
       <li><svg class="i" aria-hidden="true"><use href="#c-tokei"/></svg><span>答え終わったら「答え終わった」。残り時間が 0 になると、自動で次へ進みます。</span></li>
     </ul>
-    <button class="ghost big" id="btnSwitch" type="button" style="margin-top:12px;font-size:14px">別の人が使う（IDを変える）</button>
   </div>
 </section>
 
@@ -450,6 +459,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
 
 <!-- 音声チェック（2026-12-28 まっさん「音声チェックして、それで、始める」）。声は端末の中で聞き直すだけ：サーバーに送らない・保存しない・回数に数えない -->
 <section id="scrCheck" class="hidden">
+  <div class="who hidden" id="chkWho"><span id="chkId"></span><button class="ghost" id="chkSwitch" type="button">ちがう ID で入る</button></div>
   <div class="panel">
     <h2><svg class="bt" aria-hidden="true"><use href="#b-mic"/></svg>音声チェック</h2>
     <p class="note" id="chkNote">ここで話す声は、<b>この端末の中で聞き直すだけ</b>です。送らず、残しません。回数にも数えません。</p>
@@ -465,6 +475,7 @@ ul.dotl li::before{content:"▸";position:absolute;left:10px;top:7px;color:var(-
     <button class="ghost hidden" id="chkAgain" type="button">自分の声をもう一度聞く</button>
     <button class="ghost hidden" id="chkSkip" type="button">チェックをとばして始める</button>
   </div>
+  <p class="note hidden" id="chkTip" style="padding:0 4px">チャットや LINE のリンクから開いたときは、コンパスの印（Safari で開く）を押して、開き直してください。</p>
   <div class="dock"><div class="wrap">
     <div class="mini on hidden" id="chkMini"><span class="mk on" role="status"><svg class="i" aria-hidden="true"><use href="#c-mic"/></svg> 話していいよ！<small>この端末だけで録音中</small></span><div class="wave" id="chkWaveS" aria-hidden="true"></div><span class="mt" id="chkLeft"></span></div>
     <div class="in"><button class="ghost hidden" id="chkNo" type="button">聞こえない</button><button class="primary" id="chkYes" type="button">声を鳴らす</button></div>
@@ -772,32 +783,63 @@ $("btnHome").onclick = () => {
 };
 
 // ===== 入口 =====
-$("code").value = "";   // 前の人の ID を入れておかない（教室の共用端末で記録が混ざらないように）
+// ID は端末が覚えて、次に開いたらすぐ入る（2026-12-29 まっさん「いつも覚えて、開いたらすぐ入る」。12/21 の「前の人の ID を入れておかない」は、この決定で置きかわった）。
+// 覚えるのは、サーバーが受け付けた ID だけ。「ちがう ID で入る」・受け付けない ID（済でない・止めた）で消す。前の版が残した DB.last.code は使わない（前の人の ID かもしれない）
+const IDK = DEMO ? "kmc3_id_demo" : "kmc3_id";
+function keepId(c){ try { if (c) localStorage.setItem(IDK, c); else localStorage.removeItem(IDK); } catch(e) {} }
+function keptId(){ try { return normCode(localStorage.getItem(IDK)); } catch(e) { return ""; } }
+const badId = (r) => !!r && !r.ok && /^(noid|consent)$/.test(r.code || "");
+$("code").value = "";
 for (const r of document.querySelectorAll('input[name=exam]')) r.checked = (r.value === (DB.last.exam || "public"));
 function normCode(s){ return String(s || "").normalize("NFKC").replace(/[\s\-ー－]+/g, "").toUpperCase().slice(0, 12); }
-let starting = false;
-$("btnStart").onclick = async () => {
+let starting = false, enTk = 0;
+function autoUi(code){ $("autoId").textContent = code; $("autoIn").classList.toggle("hidden", !code); for (const id of ["idPanel", "hero"]) $(id).classList.toggle("hidden", !!code); }   // 確かめている間は、小さい画面でも文が見えるように紹介をしまう
+$("btnStart").onclick = () => {
   if (starting) return;
   const code = normCode($("code").value);
   $("startErr").textContent = "";
   if (!code) { $("startErr").textContent = "先生からもらったIDを入れてください"; $("code").focus(); return; }
-  const exam = (document.querySelector('input[name=exam]:checked') || {}).value || "public";
+  enterAs(code, (document.querySelector('input[name=exam]:checked') || {}).value || "public", false);
+};
+// auto＝覚えている ID で、開いたときに入る
+async function enterAs(code, exam, auto){
+  const tk = ++enTk;
   if (!DEMO) {
-    starting = true; $("btnStart").disabled = true; $("startErr").textContent = "";
-    $("btnStart").textContent = "確かめています…";
-    const r = await api("status", { id:code });
-    starting = false; $("btnStart").disabled = false; $("btnStart").textContent = "はじめる";
-    if (!r.ok) { $("startErr").textContent = r.error || "IDを確かめられませんでした"; return; }
+    starting = true; $("btnStart").disabled = true; $("btnStart").textContent = "確かめています…";
+    if (auto) autoUi(code);
+    let r = await api("status", { id:code }, auto ? 20000 : 0);
+    if (tk !== enTk) return;   // 待つ間に「ちがう ID で入る」を押した
+    starting = false; $("btnStart").disabled = false; $("btnStart").textContent = "はじめる"; autoUi("");
+    if (!r.ok) {
+      if (badId(r) && code === keptId()) keepId("");
+      if (auto) $("code").value = badId(r) ? "" : code;   // 通信の失敗では忘れない：入れたままにして、「はじめる」を押せばやり直せる
+      $("startErr").textContent = (auto && badId(r) ? `覚えていたID（${code}）では入れませんでした。` : "") + (r.error || "IDを確かめられませんでした") + (auto && !badId(r) ? "。「はじめる」を押すと、もう一度ためします。" : "");
+      if (auto) { const h = $("startErr").getBoundingClientRect().bottom - $("idPanel").getBoundingClientRect().top; $(h < innerHeight - 70 ? "idPanel" : "startErr").scrollIntoView({ block:h < innerHeight - 70 ? "start" : "center" }); }
+      return;
+    }
     SRV = r;
   }
   ME = { code, exam };
-  DB.last.code = code; DB.last.exam = exam; save();
+  DB.last.code = ""; DB.last.exam = exam; save(); keepId(code);
   $("optSpeak").checked = DB.last.speak !== false;
-  // ID のすぐあとに音声チェック（今日もう練習できないときは出さない）
+  // ID のすぐあとに音声チェック（ページを開いて1回・今日もう練習できないときは出さない）
   const c = counts();
   if (chkOk || c.left <= 0 || (c.todayLeft != null && c.todayLeft <= 0)) goHome(); else openCheck(goHome);
+}
+// 覚えた ID を消して、入力欄にもどる（msg＝サーバーが受け付けなくなったときのわけ）
+function switchId(msg){
+  enTk++; starting = false; $("btnStart").disabled = false; $("btnStart").textContent = "はじめる";
+  if (cur === "scrCheck") { chkQuit(); CHK.go = null; }
+  if (!ME || ME.code === keptId()) keepId("");   // ほかのタブで入り直した別の ID は消さない
+  autoUi(""); chkOk = false; srNotice = ""; ME = null; SRV = null; $("code").value = ""; $("startErr").textContent = msg || "";
+  show("scrStart"); $("idPanel").scrollIntoView({ block:"start" });
+}
+for (const id of ["btnSwitch", "chkSwitch", "autoSwitch"]) $(id).onclick = () => {
+  const c = ME ? ME.code : keptId();   // 押しまちがえで、覚えていた ID が分からなくならないように、消す前に見せる
+  if (confirm(`ID（${c}）をこの端末から消して、入口にもどります。\n次に入るときは、もう一度IDを入れます。よいですか？`)) switchId("");
 };
-$("btnSwitch").onclick = () => { chkOk = false; srNotice = ""; ME = null; SRV = null; $("code").value = ""; show("scrStart"); };
+$("homeExam").innerHTML = Object.keys(EXAM).map(k => `<option value="${k}">${esc(EXAM[k])}</option>`).join("");
+$("homeExam").onchange = () => { if (!ME) return; ME.exam = DB.last.exam = $("homeExam").value; for (const r of document.querySelectorAll('input[name=exam]')) r.checked = r.value === ME.exam; save(); };
 
 // ===== ホーム =====
 function renderCounts(){
@@ -816,14 +858,15 @@ function goHome(){
   if (!ME) { show("scrStart"); return; }
   RUN = null; unwake();
   const ss = mySessions().filter(answered), n = ss.reduce((a, s) => a + s.items.filter(realAns).length, 0);
-  $("homeWho").innerHTML = `ID：<b>${esc(ME.code)}</b>　受ける入試：${esc(EXAM[ME.exam])}`;
+  $("homeWho").innerHTML = `ID：<b>${esc(ME.code)}</b>`; $("homeExam").value = ME.exam;
   $("recCount").textContent = ss.length ? `練習 ${ss.length}回・答えた質問 ${n}` : "まだ記録はありません";
   $("optSpeak").checked = DB.last.speak !== false;
   const sg = myShigan();
   $("shiganState").textContent = sg && sg.text ? `入っています（${sg.text.length}字）。読みなおすと入れかわります` : "文字になって、深掘りの質問に使われます（回数には数えません）";
   renderCounts();
   show("scrHome");
-  if (!DEMO) api("status", { id:ME.code }).then(r => { if (r.ok && ME) { SRV = r; if (cur === "scrHome") renderCounts(); } });
+  const me = ME;
+  if (!DEMO) api("status", { id:me.code }).then(r => { if (ME !== me) return; if (r.ok) { SRV = r; if (cur === "scrHome") renderCounts(); } else if (badId(r) && cur === "scrHome") switchId(r.error); });
 }
 $("optSpeak").onchange = () => { DB.last.speak = $("optSpeak").checked; save(); };
 
@@ -891,7 +934,20 @@ function stopSpeak(){ speakTok++; clearTimeout(spTm); clearInterval(spTm); try {
 // 深掘りの文にぜんぶ声があるときは、端末の声を使わないので起こさない（iPhone で、はじめの声とぶつからないように）
 function unlockTTS(){ try { if (TTS && !(IS_IOS && KATA.every(k => VOICE[k.t]))) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e) {} }
 
-// ===== 面接官（絵文字）と「聞く番／あなたの番」（2026-12-21 まっさん「英検の二次試験のアプリのように」→ 同日「絵文字にして・男性の声のままで」）=====
+// 面接官の顔（2026-12-29 まっさん「6枚がランダムに出る感じで」「固定した顔のままでいい（口の動き・まばたき・うなずき・おじぎはつけない）」）。絵は kao/ の6枚。
+// 1回の練習の間は同じ人。次の練習では、前とちがう人にする。絵を読みこめないときは、絵文字のまま
+const KAO = ["a", "b", "c", "d", "e", "f"].map(k => "kao/" + k + ".jpg");
+for (const u of KAO) { const im = new Image(); im.src = u; }   // 先に読んでおく
+let kao = -1;
+function pickKao(keep){
+  let last = -1; try { last = Number(localStorage.getItem("kmc3_kao") || -1); } catch(e) {}
+  const c = KAO.map((_, i) => i).filter(i => i !== last);
+  kao = c[Math.floor(Math.random() * c.length)];
+  if (keep) try { localStorage.setItem("kmc3_kao", kao); } catch(e) {}
+  for (const f of document.querySelectorAll(".fman")) { const im = new Image(); im.alt = ""; im.onload = () => { if (im.src.endsWith(KAO[kao])) f.replaceChildren(im); }; im.src = KAO[kao]; }
+}
+pickKao(false);
+// ===== 面接官と「聞く番／あなたの番」（2026-12-21 まっさん「英検の二次試験のアプリのように」→ 同日「絵文字にして・男性の声のままで」）=====
 const POSE = { talk:"talk", you:"listen", think:"think", hi:"hi", bye:"bye", listen:"listen" };
 const BADGE = { talk:"🗣️", listen:"👂", think:"🤔", hi:"🙇", bye:"👋" };
 function setFace(pre, pose){ const f = $(pre + "Face"); if (!f) return; f.dataset.pose = pose; $(pre + "Badge").textContent = BADGE[pose] || BADGE.listen; }
@@ -960,11 +1016,14 @@ function beginRun(mode, list){
   if (c.left <= 0 || (c.todayLeft != null && c.todayLeft <= 0)) { goHome(); return; }
   const session = { id:newId(), code:ME.code, exam:ME.exam, mode, start:new Date().toISOString(), end:null, upd:Date.now(), items:[], review:null, kouhyou:null, charged:false, care:false, sid:"", skey:"" };
   RUN = { mode, list, i:0, phase:"main", session, saved:false, pre:[], begin:null };
+  pickKao(true);
   unlockTTS(); acWake();
   // サーバー：回の始まりを知らせる（待たずに進める。答えを送るときに待つ）。回数に数えるのは、答えを1つ入れたとき
   if (!DEMO) {
     const run = RUN;
-    run.begin = api("begin", { id:ME.code, mode, exam:ME.exam, qids:list.map(x => x.qid) }).then(r => {
+    const body = { id:ME.code, mode, exam:ME.exam, qids:list.map(x => x.qid) }, t0 = Date.now();
+    // 始めた直後に通信が一瞬切れただけなら、もう1回だけ送る（1問目の答えを送れなくならないように・12/29）
+    run.begin = api("begin", body).then(async r => { if (!r.ok && r.code === "net" && Date.now() - t0 < 15000 && RUN === run) { await sleep(800); if (RUN === run) r = await api("begin", body); } return r; }).then(r => {
       if (r.ok) { session.sid = r.sid; session.skey = r.skey; applyStatus(r.status); if (run.saved) save(); return r; }
       if (RUN === run) { quitQ(); goHome(); $("homeMsg").textContent = (r.error || "練習を始められませんでした"); }
       return null;
@@ -1383,7 +1442,7 @@ function voiceStartUi(){
   const tk = turnTok;
   startWatch = setTimeout(() => {
     if (!voiceOn || tStart || tk !== turnTok) return;
-    if (mrec === null && engine() === "server") { voiceOn = false; releaseMic(); recFail("マイクを始められませんでした。", true); return; }
+    if (mrec === null && engine() === "server") { voiceOn = false; releaseMic(); lateTk = tk; chkWas = chkOk; recFail("マイクを始められませんでした。", true); return; }
     const r = rec; rec = null; if (r) { r.stopped = true; r.onDone = null; try { r.abort(); } catch(e) {} }   // 止まったままの認識を捨ててから、タップで始める（見直し10 #1）
     tapped = false; needTap();
   }, 8000);
@@ -1395,7 +1454,7 @@ function voiceStartUi(){
 //   取り直しに時間がかかった（＝また「許可」の画面が出た）端末では、番ごとに聞かれないように、前のとおり開けたままにする（iosKeep）。
 // パソコンは、番ごとに「許可」を聞かれないように、放さずに音を切っておく（面接官が話す間は聞いていない）。練習が終わったら（all）どの端末でも放す
 const MIC_OPT = { audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } };
-let iosKeep = false, micGot = 0;
+let iosKeep = false, micGot = 0, lateTk = -1, chkWas = false;
 function audioKind(t){ if (!IS_IOS) return; try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch(e) {} }
 function releaseMic(all){
   waveStop();
@@ -1421,13 +1480,37 @@ function openMic(){
   }
   return w.p;
 }
+// iPhone：マイクを開けた直後は、まだ音が来ていないことがある（1回目に多い見込み）。音が流れはじめてから「話していいよ」を出す（出だしが録れないのを防ぐ・12/29）。
+// 1.2秒たっても音がまったく来なければ、1回だけ開け直す。それでも来ない端末では、次からは待たない
+let flowSkip = false;
+async function micFlow(){
+  let a = null, b = null, g = null;
+  try {
+    acWake(); const ac = WV.ac, t = micStream.getAudioTracks()[0], buf = new Float32Array(1024), t0 = Date.now();
+    a = ac.createMediaStreamSource(micStream); b = ac.createAnalyser(); b.fftSize = 1024; g = ac.createGain(); g.gain.value = 0; a.connect(b); b.connect(g); g.connect(ac.destination);
+    for (;;) {
+      if (ac.state === "running") { b.getFloatTimeDomainData(buf); if (buf.some(v => v !== 0)) return "ok"; }
+      else if (!t.muted && Date.now() - t0 > 400) return "";   // 音を測れない端末：待たずに進む
+      if (Date.now() - t0 >= 1200) return "none";
+      await sleep(40);
+    }
+  } catch(e) { return ""; }
+  finally { for (const n of [a, b, g]) try { if (n) n.disconnect(); } catch(e) {} }
+}
+async function micReady(off){
+  await openMic();
+  if (!IS_IOS || flowSkip || off() || await micFlow() !== "none" || off()) return;
+  releaseMic(true); await openMic();
+  if (!off() && await micFlow() === "none") flowSkip = true;
+}
 const micLive = () => !!(micStream && micStream.getAudioTracks().some(t => t.readyState === "live"));
 async function startRec(){
   voiceStartUi();
   const tk = turnTok;
-  try { await openMic(); }
+  try { await micReady(() => !voiceOn || tk !== turnTok); }
   catch(e) { if (tk === turnTok) recFail(REC_MSG[e && e.name] || REC_MSG.fail, false, e && e.name); return; }
-  if (!voiceOn || tk !== turnTok) { if (!voiceOn) releaseMic(); return; }   // 待っている間に、とばす・もう一度聞く・ホーム
+  if (!voiceOn && lateTk === tk && tk === turnTok && cur === "scrQ" && !document.hidden) { flowSkip = true; const k = chkWas; await startRec(); if (voiceOn && k) chkOk = true; return; }   // 8秒より後に「許可」を押した：もう1回押さなくても、そのまま始める（12/29）
+  if (!voiceOn || tk !== turnTok) { if (!voiceOn && !(cur === "scrCheck" && (CHK.pend || CHK.rec)) && cur !== "scrIntro") releaseMic(cur !== "scrQ"); return; }   // 待っている間に、とばす・もう一度聞く・ホーム（音声チェック・次の回の入室が同じマイクを使っていたら、止めない）
   let r;
   try { r = new MediaRecorder(micStream, REC_MIME ? { mimeType:REC_MIME } : undefined); } catch(e) { recFail(REC_MSG.fail); return; }
   const chunks = [];
@@ -1457,7 +1540,7 @@ const CHK_HINT = "続くときは、ホームの「音声チェック」で確�
 function recFail(msg, keep, why){
   voiceOn = false; clearInterval(tTimer); clearTimeout(startWatch); mrec = null; waveStop(); chkOk = false;
   const sw = keep || (IS_IOS && (why === "cut" || /NotAllowed|Security/.test(why || ""))) ? false : swTr();
-  srNotice = msg + (IS_IOS && !keep && !sw ? "　もう一度「答えはじめる」を押してください。" + CHK_HINT : keep ? "　マイクの「許可」を押してから、「答えはじめる」を押してください。" : SRC ? "　もう一度「答えはじめる」を押すと、ブラウザの音声認識を使います。" : "　" + OPEN_HINT);
+  srNotice = msg + (IS_IOS && !keep && !sw ? "　もう一度「答えはじめる」を押してください。" + CHK_HINT : keep ? "　マイクの「許可」を押してください。始まらないときは「答えはじめる」を押してください。" : SRC ? "　もう一度「答えはじめる」を押すと、ブラウザの音声認識を使います。" : "　" + OPEN_HINT);
   setAnsMode("choose"); $("voiceErr").textContent = srNotice;
   setStage("q", "stop", "下の案内を読んでから「答えはじめる」を押してください。");
 }
@@ -1632,7 +1715,7 @@ let chkOk = false;
 const CHK = { go:null, step:"", heard:false, tk:0, url:"", rec:null, tm:0, wt:0, lk:0, pend:0 };
 function withCheck(go){ if (chkOk) go(); else openCheck(go); }
 $("goCheck").onclick = () => openCheck(null);
-function openCheck(go){ chkQuit(); acWake(); CHK.go = go; CHK.heard = false; show("scrCheck"); if (!CAN_REC && !SRC) chkSet("none"); else if (voiceOnOpt()) chkSet("v0"); else chkToMic(); }
+function openCheck(go){ chkQuit(); acWake(); CHK.go = go; CHK.heard = false; $("chkId").innerHTML = ME ? `ID：<b>${esc(ME.code)}</b>` : ""; $("chkWho").classList.toggle("hidden", !ME || go !== goHome); $("chkTip").classList.toggle("hidden", !(IS_IOS && !navigator.standalone && go === goHome));   /* 覚えた ID で入ると、入口の開き方の案内を通らない */ if (IN_APP) { $("chkTip").innerHTML = "いまは、ほかのアプリの中で開いています。録音がうまく動かないときは、リンクをコピーして、Safari のアドレスの所に貼ってください。<br>" + copyHtml(); wireCopy($("chkTip")); } show("scrCheck"); if (!CAN_REC && !SRC) chkSet("none"); else if (voiceOnOpt()) chkSet("v0"); else chkToMic(); }
 function chkToMic(){ if (CAN_REC) chkSet("m0"); else chkDone(); }   // 録音はできないが音声認識は使えるブラウザ：先に確かめられないことを伝えて始める
 function chkDrop(){ if (CHK.url) { try { if (AU) AU.removeAttribute && AU.removeAttribute("src"); URL.revokeObjectURL(CHK.url); } catch(e) {} CHK.url = ""; } }
 function chkQuit(){
@@ -1707,7 +1790,7 @@ async function chkMic(){
   // 8秒たっても返事がない：許可の画面に気づいていないかもしれない（あとから許可すれば、そのまま録り始める）
   clearTimeout(CHK.wt); CHK.wt = setTimeout(() => { if (!off() && CHK.step === "m1" && !CHK.rec) { chkSet("mng", "マイクの返事がありません。「許可」を聞く小さな画面が出ていたら「許可」を、出ていなければ「もう一度ためす」を押してください。"); chkFix("deny"); } }, 8000);
   CHK.pend++;
-  try { await openMic(); CHK.pend--; }
+  try { await micReady(off); CHK.pend--; }
   catch(e) { CHK.pend--; if (off()) return; const nm = e && e.name; chkSet("mng", REC_MSG[nm] || REC_MSG.fail); chkFix(/NotAllowed|Security/.test(nm || "") ? "deny" : "fail"); return; }
   if (off()) { if (!voiceOn && !CHK.pend && !(cur === "scrCheck" && CHK.step === "m2") && !(cur === "scrIntro" && /ready|intro/.test($("introStage").dataset.state))) releaseMic(true); return; }   // 待つ間にホームなどへ移った。押し直したあとの同じ待ちなら、放さない
   clearTimeout(CHK.wt);
@@ -2057,6 +2140,7 @@ window.addEventListener("storage", (e) => { if (e.key === LS) reloadShared(); })
 show("scrStart");
 // 見本のレポートだけを開く（まっさん・社長に見せる用）：?mihon=1
 if (/[?&]mihon=1/.test(location.search) && window.KMC3_MIHON) openReport({ review:{ mihon:true } });
+else if (keptId()) enterAs(keptId(), DB.last.exam || "public", true);
 </script>
 </body>
 </html>
